@@ -124,6 +124,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-14-scripts-readme",
+      "summary": "docs(artifact): document evaluate_native_integration.py in scripts README (#20)",
+      "input_digest": "sha256:8439b37dad8874ad07c3c63f0979dc00d9b52e16e29a5c7b1c85e07a419ec24c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
