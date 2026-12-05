@@ -132,6 +132,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-15-spec-readme",
+      "summary": "docs(specs): author repository-grounded living specs README for Studies A-F (#20)",
+      "input_digest": "sha256:ef0290770a6c95b7c7247ee58856c34045a3c5e1a8234a717f39d654c460f028",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
