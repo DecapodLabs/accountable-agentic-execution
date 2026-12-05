@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0.0",
+  "baseline": {
+    "accepted_commit": "91c1fac2cdaad8a6df623e746f60c975fe358f3a"
+  },
+  "change": {
+    "id": "change_01M92VA1KWCNM0PZSHQHKXGQXB",
+    "base_commit": "91c1fac2cdaad8a6df623e746f60c975fe358f3a",
+    "target_base": "origin/main"
+  },
+  "claims": {
+    "claim-study-f-protocol-and-guards": {
+      "statement": "Study F pre-registers matched baseline/CLI/host-native arms across six mandatory scenario classes with schema and script guards that fail closed on mixed data_kind, blocked-as-success inflation, false success, and unimproved or weaker native governance.",
+      "falsifier": "Any mixed synthetic_fixture/pilot/empirical dataset passes aggregation, any blocked/budget_exhausted/unrelated-green run is counted as verified_complete, or native equal/worse burden or weaker governance fails to trigger falsifier_evaluation.falsified=true.",
+      "status": "supported",
+      "proof_refs": [
+        "artifact/scripts/evaluate_native_integration.py:synthetic-dry-run-ok",
+        "artifact/tests/test_native_integration.py:10-of-10-passed",
+        "make-check:13-tests-passed"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "ckpt-01-gitignore",
+      "summary": "chore(decapod): add .decapod/managed ignore rules for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:5004c73921e75e4d96eed1f231e12f2625c1f39f1ac251ec742d2613a53331f9",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    }
+  ],
+  "intents": {
+    "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB": {
+      "acceptance_criteria": [],
+      "assumptions": [],
+      "boundaries": [
+        "Current claimed task and isolated work branch"
+      ],
+      "constraints": [
+        "root"
+      ],
+      "created_sequence": 1,
+      "id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+      "instruction_origin": {
+        "source_ref": "caller:unverified"
+      },
+      "out_of_scope": [],
+      "proof_requirements": [],
+      "raw_intent": "Specify and falsify native vs model-mediated governance integration (#20)",
+      "refined_intent": "Specify and falsify native vs model-mediated governance integration (#20)",
+      "status": "refined",
+      "updated_sequence": 3
+    }
+  },
+  "sections": {
+    "plan": {
+      "constraints": {
+        "file_touch_budget": null,
+        "forbidden_paths": []
+      },
+      "deferred_questions": [],
+      "human_questions": [],
+      "intent": "Extend the research protocol, JSON schemas, reproducibility harness, and unit tests with pre-registered Study F (native_vs_model_mediated) comparing static-instruction baseline, model-mediated CLI/RPC, and stratified host-native invocation while preserving strict synthetic_fixture vs pilot/empirical boundaries and explicit falsifiers.",
+      "phases": [],
+      "proof_hooks": [
+        "make check",
+        "python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture",
+        "decapod validate"
+      ],
+      "schema_version": "1.1.0",
+      "state": "APPROVED",
+      "stop_conditions": [],
+      "title": "Specify and falsify native vs model-mediated governance integration (#20)",
+      "todo_ids": [
+        "cicd_01m92v9cv566rjf1"
+      ],
+      "unknowns": [],
+      "unresolved_contradictions": [],
+      "updated_at": "1796465977Z"
+    },
+    "trajectory": {
+      "active_boundaries": [
+        "Current claimed task and isolated work branch"
+      ],
+      "artifact_hash": "sha256:3a782b71783e12209c2eb3f4c4d4668d307d8cae1de9c51f812ede9394f5ff7f",
+      "checks": [
+        {
+          "name": "make-check",
+          "status": "passed"
+        },
+        {
+          "name": "pre-build-validate",
+          "status": "passed"
+        },
+        {
+          "name": "study-f-synthetic-dry-run",
+          "status": "passed"
+        },
+        {
+          "name": "study-f-unit-tests",
+          "status": "passed"
+        }
+      ],
+      "current_phase": "verification",
+      "custody": {
+        "events": [
+          {
+            "event_id": "event:2",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "created",
+            "sequence": 2
+          },
+          {
+            "event_id": "event:3",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "refined",
+            "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M92VA1R3WW024V7CX4M1WEMR",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01M92VA1R3WW024V7CX4M1WEMR",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
+          }
+        ],
+        "knowledge_candidates": [],
+        "next_sequence": 5,
+        "schema_version": "1.1.0",
+        "trajectories": {
+          "branch_01M92VA1R3WW024V7CX4M1WEMR": {
+            "evidence_only": true,
+            "id": "branch_01M92VA1R3WW024V7CX4M1WEMR",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  ".decapod/config.toml",
+                  "Makefile",
+                  "docs/protocol-manifest.json",
+                  "docs/agent-governance-interoperability.md",
+                  "docs/experiment-plan.md",
+                  "docs/implementation-claim-matrix.md",
+                  "artifact/scripts/validate_artifact.py",
+                  "artifact/tests/test_study_boundaries.py"
+                ],
+                "proof_refs": [],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              },
+              {
+                "action": "verification",
+                "command": "make check",
+                "custody_event_id": "event:5",
+                "observations": [
+                  "docs/native-integration-protocol.md",
+                  "docs/protocol-manifest.json",
+                  "docs/agent-governance-interoperability.md",
+                  "docs/experiment-plan.md",
+                  "docs/implementation-claim-matrix.md",
+                  "artifact/schemas/native-integration-run.schema.json",
+                  "artifact/schemas/native-integration-report.schema.json",
+                  "artifact/scripts/evaluate_native_integration.py",
+                  "artifact/scripts/validate_artifact.py",
+                  "artifact/fixtures/native-integration/synthetic-matched-3arm.json",
+                  "artifact/tests/test_native_integration.py",
+                  "artifact/README.md",
+                  "artifact/scripts/README.md",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  ".decapod/managed/specs/SEMANTICS.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/SECURITY.md",
+                  ".decapod/managed/specs/README.md",
+                  "make check: validated 1 task package, 546 synthetic run records, 1 observational record, 13 unit tests OK, JSON syntax OK, site HTML 21 ids / 24 links OK",
+                  "test_native_integration.py: 10/10 positive and negative control tests passed",
+                  "evaluate_native_integration.py: matched 3-arm synthetic_fixture dry-run emitted native-integration-report.v1 with is_empirical_observation=false"
+                ],
+                "proof_refs": [
+                  "make-check",
+                  "study-f-unit-tests",
+                  "study-f-synthetic-dry-run",
+                  "pre-build-validate"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "validation_findings": [
+                  "Live pilot and empirical Study F model runs remain pending future protocol freeze and authorization; checked-in fixtures are strictly synthetic_fixture non-observations"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "declared_commands": [
+        "make check",
+        "python3 -B -m unittest artifact/tests/test_native_integration.py -v",
+        "python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture"
+      ],
+      "destination": "pull request",
+      "evidence": [
+        "evaluate_native_integration.py: matched 3-arm synthetic_fixture dry-run emitted native-integration-report.v1 with is_empirical_observation=false",
+        "make check: validated 1 task package, 546 synthetic run records, 1 observational record, 13 unit tests OK, JSON syntax OK, site HTML 21 ids / 24 links OK",
+        "test_native_integration.py: 10/10 positive and negative control tests passed"
+      ],
+      "inspected_files": [
+        ".decapod/config.toml",
+        "Makefile",
+        "artifact/scripts/validate_artifact.py",
+        "artifact/tests/test_study_boundaries.py",
+        "docs/agent-governance-interoperability.md",
+        "docs/experiment-plan.md",
+        "docs/implementation-claim-matrix.md",
+        "docs/protocol-manifest.json"
+      ],
+      "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+      "modified_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/README.md",
+        ".decapod/managed/specs/SECURITY.md",
+        ".decapod/managed/specs/SEMANTICS.md",
+        ".decapod/managed/specs/VALIDATION.md",
+        "artifact/README.md",
+        "artifact/fixtures/native-integration/synthetic-matched-3arm.json",
+        "artifact/schemas/native-integration-report.schema.json",
+        "artifact/schemas/native-integration-run.schema.json",
+        "artifact/scripts/README.md",
+        "artifact/scripts/evaluate_native_integration.py",
+        "artifact/scripts/validate_artifact.py",
+        "artifact/tests/test_native_integration.py",
+        "docs/agent-governance-interoperability.md",
+        "docs/experiment-plan.md",
+        "docs/implementation-claim-matrix.md",
+        "docs/native-integration-protocol.md",
+        "docs/protocol-manifest.json"
+      ],
+      "next_transitions": [
+        "Refine plan and declare falsifiable checks"
+      ],
+      "repo_scope": [
+        "root"
+      ],
+      "run_id": "branch_01M92VA1R3WW024V7CX4M1WEMR",
+      "schema_version": "1.1.0",
+      "shortcut_risk_signals": [],
+      "task_id": "cicd_01m92v9cv566rjf1",
+      "tool_calls": [],
+      "unresolved_assumptions": [
+        "Live pilot and empirical Study F model runs remain pending future protocol freeze and authorization; checked-in fixtures are strictly synthetic_fixture non-observations"
+      ]
+    }
+  },
+  "legacy_digests": {
+    ".decapod/governance/plan.json": "sha256:1bccaae0c74f878c4bd960468d0bfb39c3949d4fa38e7b3a0edde16d2b424d07"
+  }
+}
