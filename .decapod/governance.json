@@ -204,6 +204,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-24-decapod-override",
+      "summary": "chore(decapod): refresh OVERRIDE.md anchors for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:983744f0a9eb0da0e1270540042ff196aa92adabc444f72f79c8566c047ab336",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
