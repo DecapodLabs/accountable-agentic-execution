@@ -500,6 +500,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-61-hermetic-architecture-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/ARCHITECTURE.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:c9c7bf68427b9eea536499020a37a40b4647c241ce139bdc7aa2b7520e0545bf",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
