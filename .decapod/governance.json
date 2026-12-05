@@ -636,6 +636,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-78-ci-security-md",
+      "summary": "fix(ci): update .decapod/managed/specs/SECURITY.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:b57bbbc4c491a62d24a8e90594e5baa2a6c1437941aa223e65faf5b132992804",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
