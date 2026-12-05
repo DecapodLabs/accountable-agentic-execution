@@ -308,6 +308,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-37-spec-operations-sections",
+      "summary": "fix(specs): add required SLO, monitoring, and incident sections to OPERATIONS.md (#20)",
+      "input_digest": "sha256:0b664c58750a9254284950de73d8e02062d8ec73c5571a23fe73babb5f2edad5",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {

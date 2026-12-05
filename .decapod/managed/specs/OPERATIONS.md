@@ -22,6 +22,23 @@ This repository produces static academic artifacts (LaTeX PDF, GitHub Pages land
 - No automated script in `artifact/scripts/` invokes paid LLM APIs without explicit real-run confirmation, immutable protocol tags, and frozen manifests.
 - Raw trajectory `.jsonl` logs are excluded from Git via `.gitignore`; only schemas, verification code, conspicuously labeled synthetic fixtures, and sanitized statistical summaries are committed.
 
+## Service Level Objectives
+
+| SLI | Target | Measurement |
+| --- | --- | --- |
+| Local verification runtime (`make check` + Study F dry-run) | < 5 seconds | Deterministic local execution under `python3 -B` |
+| Fail-closed integrity (zero silent data-kind or study leakage) | 100% pass on negative-control tests | `artifact/tests/test_study_boundaries.py` + `test_native_integration.py` |
+
+## Monitoring
+
+- Every PR is checked by `.github/workflows/decapod-validate.yml` (`decapod validate`) and local `repo.pr-readiness.v1` proof commands (`artifact-validate`, `site-validate`, `study-f-dry-run`, `unit-tests`).
+- Static Pages builds are monitored via GitHub Actions status on `.github/workflows/deploy-pages.yml`.
+
+## Incident Response
+
+- **Contaminated dataset or inflated metric discovered:** Immediately halt publication/PR merge, add a failing regression negative-control test under `artifact/tests/`, repair the guard in `artifact/scripts/`, checkpoint, and re-run `decapod validate`.
+- **Stale specs or manifest drift:** Update authored prose in `.decapod/managed/specs/*.md`, run `decapod rpc --op specs.refresh`, checkpoint, and re-run `decapod validate`.
+
 <!-- decapod:capability-overlay:background-processing:start -->
 
 Generated capability obligations: `background-processing` is declared for this project. These are decisions and proof requirements, not claims of implemented behavior. Resolve each against project source and tests; record unsupported or non-applicable mechanisms explicitly.
