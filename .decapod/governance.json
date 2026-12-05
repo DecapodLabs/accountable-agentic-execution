@@ -652,6 +652,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-80-ci-validation-md",
+      "summary": "fix(ci): update .decapod/managed/specs/VALIDATION.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:9676c961f6a3b866263534819a43f8d10cc76f2b116376d1603cf5ae0a4cfac5",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
