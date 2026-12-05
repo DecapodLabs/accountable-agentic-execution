@@ -244,6 +244,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-29-gemini-md",
+      "summary": "chore(decapod): refresh GEMINI.md entrypoint for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:b6430498b8ab9037ca4ab8c44dab177faa86a9f733ce7e0c9e95390d316eff6f",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
