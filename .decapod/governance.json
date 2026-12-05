@@ -148,6 +148,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-17-spec-arch",
+      "summary": "docs(specs): author Study F verification architecture and ADRs (#20)",
+      "input_digest": "sha256:b11292bc849a2c2738625fa07285e6461f72bfc6ffa63f7f6b9acf71c23a551a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {

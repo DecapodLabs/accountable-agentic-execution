@@ -1,0 +1,98 @@
+# Architecture
+
+## Repository Topology
+
+`accountable-agentic-execution` is a static-artifact, standard-library Python + Markdown + LaTeX research repository. There is no long-running server or database at runtime; durability resides in versioned JSON schemas, deterministic Python validation harnesses, Git history, and Decapod governance state.
+
+```mermaid
+flowchart LR
+  P[Protocol Docs\ndocs/*.md + protocol-manifest.json] --> S[JSON Schemas\nartifact/schemas/*.schema.json]
+  F[Fixtures & Records\nartifact/fixtures + baselines + decapod-runs] --> V[Fail-Closed Verifiers\nvalidate_artifact.py\nvalidate_study_separation.py\nevaluate_native_integration.py]
+  S --> V
+  V --> T[Deterministic Unit Tests\nartifact/tests/test_*.py]
+  V --> R[Comparison Reports\nnative-integration-report.v1]
+  P --> W[Static Paper & Site\npaper/ + pages/index.html]
+```
+
+## Subsystems and Source-Grounded Ownership
+
+1. **Protocol Specification Layer (`docs/`):**
+   - `docs/protocol-manifest.json`: Canonical machine-readable manifest declaring Studies A–F (`walk_away_alignment`, `handoff_continuity`, `concurrent_fleet`, `tool_switch_continuity`, `longitudinal_case_study`, `native_vs_model_mediated`), `data_kinds`, `evidence_classes`, and execution authorization flags (all confirmatory flags currently `false`).
+   - `docs/native-integration-protocol.md`: Pre-registered Study F specification defining matched arms (`arm_baseline_static`, `arm_model_mediated_cli`, stratified `arm_host_native_embedded`), 7 fixed controls, confounding disclosure rules, 6 mandatory scenario classes, exact metrics, anti-inflation rules, and integration-scoped falsifier.
+   - `docs/agent-governance-interoperability.md`, `docs/experiment-plan.md`, `docs/implementation-claim-matrix.md`: Interoperability profile, overall experiment plan, and implementation-to-claim boundary audit.
+2. **Schema Contract Layer (`artifact/schemas/`):**
+   - Studies A–E: `task.schema.json`, `run-record.schema.json`, `observational-record.schema.json`.
+   - Study F: `native-integration-run.schema.json` (`native-integration-run.v1`) and `native-integration-report.schema.json` (`native-integration-report.v1`).
+3. **Verification & Evaluation Harness (`artifact/scripts/`):**
+   - `validate_artifact.py`: Whole-tree validator verifying task packages, Study A–D records, Study F bundles/records (delegating to `evaluate_native_integration`), single-`kind` purity across the artifact tree, and Study E observational isolation.
+   - `validate_study_separation.py`: Strict single-study / single-kind / single-evidence-class boundary checker.
+   - `evaluate_native_integration.py`: Fail-closed Study F verifier, matched-block control checker, descriptive-only confounding isolator, kernel-latency quarantiner, and per-stratum falsifier evaluator.
+   - `validate_site.py`: Verifies `pages/index.html` retains pre-results and synthetic-data boundaries and valid local links.
+4. **Deterministic Test Suite (`artifact/tests/`):**
+   - `test_study_boundaries.py`: Verifies Study B–D fleet fixtures remain synthetic and mixed studies fail closed.
+   - `test_native_integration.py`: 10 positive and negative-control tests exercising Study F matched 3-arm dry-run, 4-mechanism stratification, `not_run` descriptive separation, mixed `data_kind` rejection, anti-inflation guards, false-success and narrated-refusal guards, undisclosed-confounding rejection, and both burden and governance falsifiers.
+
+## Data Flow (Study F Evaluation Pipeline)
+
+```mermaid
+sequenceDiagram
+  participant Caller
+  participant Loader as load_records_from_path
+  participant Guard as validate_run_record
+  participant Eval as evaluate_dataset
+  Caller->>Loader: Input JSON file or directory + --data-kind
+  Loader->>Guard: Validate bundle/record fields, versions, arm strata, anti-inflation
+  Guard-->>Eval: Verified single-data-kind records (or fail-closed ValidationError)
+  Eval->>Eval: Check 6 scenario classes & block_id fixed controls
+  Eval->>Eval: Quarantine isolated_kernel_ipc_overhead_ms
+  Eval->>Eval: Evaluate per-stratum falsifier (only if matched_causal)
+  Eval-->>Caller: native-integration-report.v1 JSON
+```
+
+## Architectural Decisions
+
+| ADR | Decision | Rationale |
+| --- | --- | --- |
+| ADR-001 | Pure Python standard library for all artifact verifiers | Zero external dependency friction for reproducibility auditors running `make check` offline |
+| ADR-002 | Separate `native-integration-run.v1` and `native-integration-bundle.v1` contracts while mirroring `kind == data_kind` | Preserves Studies A–E untouched while letting `validate_study_separation.py` and `validate_artifact.py` enforce whole-tree single-kind isolation |
+| ADR-003 | Quarantine `isolated_kernel_ipc_overhead_ms` outside workflow-burden falsifier logic | Prevents isolated microbenchmarks from being misread as end-to-end agent efficacy |
+
+<!-- decapod:capability-overlay:persistent-state:start -->
+
+Generated capability obligations: `persistent-state` is declared for this project. These are decisions and proof requirements, not claims of implemented behavior. Resolve each against project source and tests; record unsupported or non-applicable mechanisms explicitly.
+
+## Persistent State Architecture Overlay
+
+### State Ownership
+- Each entity type MUST have a designated state owner
+- State ownership boundaries MUST be explicitly documented
+- Cross-boundary state access MUST go through defined interfaces
+
+### Transaction Boundaries
+- Multi-entity mutation atomicity and partial-failure treatment MUST be documented and proven for the selected store
+- Transaction boundaries MUST be documented in ARCHITECTURE.md
+- Document compensation or other partial-failure treatment if distributed operations exist
+
+### Storage Abstraction
+- Storage ownership, consistency behavior, and access boundaries MUST be explicit
+- Portability or swappable implementations are project decisions, not universal requirements
+- Migration and rollback treatment MUST match the selected storage technology
+<!-- decapod:capability-overlay:persistent-state:end -->
+
+<!-- decapod:codebase-contract:start -->
+
+## Codebase Contract Snapshot
+
+- Core modules (0): none detected
+- Plugin/extension modules (0): none detected
+- Build manifests (1): `Makefile`
+<!-- decapod:codebase-contract:end -->
+
+<!-- decapod:codebase-attestation:start -->
+
+## Codebase Attestation
+
+- Repository signal fingerprint: `8765bf99a3de0b54cd502ee41007ec09cb6f7f88a85dfedc693a4fc83eb84a90`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
+- Refreshed from the current codebase by `decapod rpc --op specs.refresh`
+<!-- decapod:codebase-attestation:end -->
