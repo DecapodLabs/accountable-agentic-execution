@@ -268,6 +268,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-32-retire-legacy-plan",
+      "summary": "chore(decapod): retire legacy plan.json migrated into .decapod/governance.json (#20)",
+      "input_digest": "sha256:1c327f01d19c91dc2b22cbc238f45ab401407d0ca029bb41e04e1ffd0a7b2b41",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
