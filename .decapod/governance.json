@@ -492,6 +492,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-60-hermetic--manifest-json",
+      "summary": "fix(hermetic): update .decapod/managed/.manifest.json for clean-env native proof execution (#20)",
+      "input_digest": "sha256:d5e221785b096b502cbcd78bf0697f34263e77852a2e5cf82d751ae458810f97",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
