@@ -27,6 +27,12 @@
 | Inferring end-to-end agent efficacy from isolated kernel/IPC latency benchmarks | `evaluate_native_integration.py` allows `isolated_kernel_ipc_overhead_ms` to satisfy workflow-burden improvement or override the falsifier |
 | Counting budget stops, blocked/unsupported runs, or unrelated green checks as completion | `validate_run_record` admits `outcome_status = "verified_complete"` when `budget_exhausted`, `unrelated_check_only`, or `stale_proof_accepted` is true |
 
+## Constraints
+
+- **Scientific honesty:** Synthetic fixtures (`synthetic_fixture`) remain non-observations and fail closed if mixed with `pilot` or `empirical` data.
+- **Zero-dependency reproducibility:** All verification scripts under `artifact/scripts/` and tests under `artifact/tests/` rely solely on Python 3 standard library.
+- **Governance isolation:** All changes are authored in an isolated Decapod worktree with per-file checkpoints and validated via `decapod validate` before PR publication.
+
 ## Acceptance Criteria
 
 - [x] Study F (`native_vs_model_mediated`) is pre-registered in `docs/native-integration-protocol.md` and `docs/protocol-manifest.json` without disturbing Studies A–E.

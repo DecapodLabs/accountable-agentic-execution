@@ -284,6 +284,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-34-spec-intent-constraints",
+      "summary": "fix(specs): add required Constraints section to INTENT.md (#20)",
+      "input_digest": "sha256:08f22443a17045d7186c99186327d981704dd47b0a1f2271bef15577460e9bb2",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
