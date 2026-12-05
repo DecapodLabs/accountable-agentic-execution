@@ -516,6 +516,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-63-hermetic-interfaces-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/INTERFACES.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:8c9ebe238a40ea2741b91d29fa0d369f323ddd13c5314e03f6436e4faca11ac5",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
