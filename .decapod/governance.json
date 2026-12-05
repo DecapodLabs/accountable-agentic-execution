@@ -484,6 +484,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-59-hermetic-config-toml",
+      "summary": "fix(hermetic): update .decapod/config.toml for clean-env native proof execution (#20)",
+      "input_digest": "sha256:ee8fe3f31533aef27ea0c65386680c08a8bdb609a8e214c8b801d19f98e1db4f",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
