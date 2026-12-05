@@ -58,7 +58,7 @@ class NativeIntegrationStudyTests(unittest.TestCase):
 
     def test_positive_cli_dry_run_and_study_separation(self) -> None:
         result = subprocess.run(
-            ["python3", "-B", str(EVALUATOR_CLI), "--input", str(FIXTURE_FILE), "--data-kind", "synthetic_fixture"],
+            [sys.executable, "-B", str(EVALUATOR_CLI), "--input", str(FIXTURE_FILE), "--data-kind", "synthetic_fixture"],
             text=True,
             capture_output=True,
         )
@@ -73,7 +73,7 @@ class NativeIntegrationStudyTests(unittest.TestCase):
             (tmp / FIXTURE_FILE.name).write_bytes(FIXTURE_FILE.read_bytes())
             ok = subprocess.run(
                 [
-                    "python3",
+                    sys.executable,
                     "-B",
                     str(SEPARATION_CLI),
                     "--input",
@@ -94,7 +94,7 @@ class NativeIntegrationStudyTests(unittest.TestCase):
             (tmp / handoff.name).write_bytes(handoff.read_bytes())
             mixed = subprocess.run(
                 [
-                    "python3",
+                    sys.executable,
                     "-B",
                     str(SEPARATION_CLI),
                     "--input",

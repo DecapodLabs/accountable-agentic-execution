@@ -388,6 +388,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-47-test-sys-executable",
+      "summary": "fix(tests): use sys.executable in Study F CLI subprocess tests for hermetic runs (#20)",
+      "input_digest": "sha256:316224df406afb4c106e95381e097740a2cfeb4e20553ef85e8b5b5c1ee6acd5",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
