@@ -10,7 +10,8 @@
     "commit": "207e9a37e57ee970e881942de2994abea2cd737c",
     "tag": "v0.66.3",
     "audit": "docs/implementation-claim-matrix.md",
-    "interoperability_profile": "docs/agent-governance-interoperability.md"
+    "interoperability_profile": "docs/agent-governance-interoperability.md",
+    "native_integration_protocol": "docs/native-integration-protocol.md"
   },
   "design": {
     "primary_type": "paired_two_cell_walk_away",
@@ -23,7 +24,7 @@
     "secondary_cells": ["CN", "CP", "DN", "DP"],
     "secondary_ablation": "checklist_only"
   },
-  "questions": ["RQ1", "RQ2", "RQ3", "RQ4", "RQ5", "RQ6", "RQ7", "RQ8", "RQ9", "RQ10", "RQ11", "RQ12"],
+  "questions": ["RQ1", "RQ2", "RQ3", "RQ4", "RQ5", "RQ6", "RQ7", "RQ8", "RQ9", "RQ10", "RQ11", "RQ12", "RQ13"],
   "studies": {
     "walk_away_alignment": {"label": "Study A", "role": "primary_controlled", "status": "harness_validation"},
     "handoff_continuity": {"label": "Study B", "role": "prospective_controlled", "status": "schema_only"},
@@ -35,7 +36,30 @@
       "pairwise_relationships": ["duplicate", "independent", "dependent", "similar_but_distinct"]
     },
     "tool_switch_continuity": {"label": "Study D", "role": "prospective_controlled", "status": "schema_only"},
-    "longitudinal_case_study": {"label": "Study E", "role": "observational", "status": "repository_fact_extractor_only"}
+    "longitudinal_case_study": {"label": "Study E", "role": "observational", "status": "repository_fact_extractor_only"},
+    "native_vs_model_mediated": {
+      "label": "Study F",
+      "role": "prospective_controlled",
+      "status": "harness_validation",
+      "protocol": "docs/native-integration-protocol.md",
+      "question": "Does moving executable governance from model-mediated CLI/RPC invocation into an agent's trusted native runtime improve accountable execution without changing the underlying four-primitive governance semantics?",
+      "arms": ["arm_baseline_static", "arm_model_mediated_cli", "arm_host_native_embedded"],
+      "native_mechanisms": [
+        "pre_bundled_subprocess",
+        "in_process_native_library",
+        "cooperative_hook",
+        "independently_enforced_tool_boundary"
+      ],
+      "scenario_classes": [
+        "normal_governed_change",
+        "failed_check_repair",
+        "permission_separated_cold_continuation",
+        "stale_proof_rejection",
+        "conflicting_custody",
+        "attempted_policy_downgrade"
+      ],
+      "falsifier": "Native invocation does not improve applicable workflow burden or causes weaker/incorrect governance judgments under comparable conditions (challenges the integration hypothesis without automatically disproving Intent, Custody, Trajectory, and Proof)."
+    }
   },
   "data_kinds": ["synthetic_fixture", "pilot", "empirical"],
   "evidence_classes": ["controlled", "observational"],
@@ -55,5 +79,6 @@
   "synthetic_fixture_boundary": "Legacy three-condition files and aggregates remain synthetic_fixture and cannot be aggregated with pilot or empirical records.",
   "study_boundary": "Aggregation must select exactly one study_id; longitudinal observational records cannot enter controlled summaries and one study's metrics cannot enter another study's headline result.",
   "fleet_execution_authorized": false,
+  "native_integration_execution_authorized": false,
   "cloud_boundary": "The inspected public Decapod crate is local-first; cloud backend execution is unavailable and remote federation is future work."
 }

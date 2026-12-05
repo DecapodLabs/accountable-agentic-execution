@@ -36,6 +36,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-03-protocol-manifest",
+      "summary": "docs(study-f): register Study F native_vs_model_mediated in protocol-manifest.json (#20)",
+      "input_digest": "sha256:f2bf7d751bff8568d86db42ddd55fb443d3b6a90da5289efb0c258a1847c63e6",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
