@@ -1,0 +1,80 @@
+# Operations
+
+## Operational Model
+
+This repository produces static academic artifacts (LaTeX PDF, GitHub Pages landing page, protocol specifications, JSON Schemas, and Python verification scripts). There are no production daemons, databases, queues, or hosted APIs operated by this repository.
+
+## Reproducible Local Verification Workflow
+
+1. Acquire a Decapod session and work inside a todo-scoped isolated worktree under `.decapod/workspaces/`.
+2. Execute `make check` to run `validate_artifact.py`, `unittest discover -s artifact/tests`, JSON syntax validation across `artifact/` and `docs/protocol-manifest.json`, and `validate_site.py`.
+3. Execute `python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture` to exercise Study F dry-run reporting.
+4. Refresh living-spec attestations with `decapod rpc --op specs.refresh`, record per-commit checkpoints via `decapod govern artifacts checkpoint`, and run `decapod validate` before opening a pull request.
+
+## CI Workflows
+
+- `.github/workflows/decapod-validate.yml`: Runs `decapod init --proof` and `decapod validate` on pushes and PRs to `main`.
+- `.github/workflows/deploy-pages.yml`: Compiles `paper/Accountable_Agentic_Execution.tex` via `xu-cheng/latex-action@v3` and publishes `pages/index.html` + `Accountable_Agentic_Execution.pdf` to GitHub Pages on pushes to `main`.
+
+## Staged Execution Guardrails
+
+- `protocol_frozen`, `confirmatory_execution_authorized`, `fleet_execution_authorized`, and `native_integration_execution_authorized` in `docs/protocol-manifest.json` all remain `false`.
+- No automated script in `artifact/scripts/` invokes paid LLM APIs without explicit real-run confirmation, immutable protocol tags, and frozen manifests.
+- Raw trajectory `.jsonl` logs are excluded from Git via `.gitignore`; only schemas, verification code, conspicuously labeled synthetic fixtures, and sanitized statistical summaries are committed.
+
+<!-- decapod:capability-overlay:background-processing:start -->
+
+Generated capability obligations: `background-processing` is declared for this project. These are decisions and proof requirements, not claims of implemented behavior. Resolve each against project source and tests; record unsupported or non-applicable mechanisms explicitly.
+
+## Background Processing Operations Overlay
+
+### Queue Visibility
+- Queue depth, processing rate, and latency MUST be monitored
+- If a dead-letter queue exists, define visibility and alerting obligations for it
+- Worker health and processing rate metrics required
+
+### Shutdown Behavior
+- Graceful shutdown: stop accepting new work, finish current job
+- Drain behavior and timeout MUST be selected for the deployment
+- Termination and requeue behavior MUST be selected and proven for the deployment
+
+### Worker Health
+- Worker liveness and readiness probes
+- Queue depth alerts for backpressure detection
+- Processing latency percentiles (p50, p95, p99)
+<!-- decapod:capability-overlay:background-processing:end -->
+
+<!-- decapod:capability-overlay:persistent-state:start -->
+
+Generated capability obligations: `persistent-state` is declared for this project. These are decisions and proof requirements, not claims of implemented behavior. Resolve each against project source and tests; record unsupported or non-applicable mechanisms explicitly.
+
+## Persistent State Operations Overlay
+
+### Backup & Recovery
+- Backup scope, schedule, retention, and restore evidence MUST be selected for the project
+- Recovery point objectives MUST be explicit project decisions, not assumed values
+- Recovery time objectives MUST be explicit project decisions, not assumed values
+- Restore verification cadence MUST be recorded with the operational proof plan
+
+### Migration Operations
+- All schema changes via migration files
+- Migration rollback procedures documented
+- Migration downtime and availability effects MUST be declared; zero downtime requires project-specific proof
+- Migration health checks and rollback triggers
+<!-- decapod:capability-overlay:persistent-state:end -->
+
+<!-- decapod:codebase-contract:start -->
+
+## Codebase Contract Snapshot
+
+- Operational/deployment/workflow surfaces (2): `.github/workflows/decapod-validate.yml`, `.github/workflows/deploy-pages.yml`
+<!-- decapod:codebase-contract:end -->
+
+<!-- decapod:codebase-attestation:start -->
+
+## Codebase Attestation
+
+- Repository signal fingerprint: `8765bf99a3de0b54cd502ee41007ec09cb6f7f88a85dfedc693a4fc83eb84a90`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
+- Refreshed from the current codebase by `decapod rpc --op specs.refresh`
+<!-- decapod:codebase-attestation:end -->

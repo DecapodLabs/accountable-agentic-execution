@@ -180,6 +180,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-21-spec-operations",
+      "summary": "docs(specs): author reproducible verification operations and CI boundaries (#20)",
+      "input_digest": "sha256:8354b9a94c986db286c3ed65d56cc50d2bf6d9d608d38c10f4e5de7c5377862b",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
