@@ -364,6 +364,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-44-spec-reviews",
+      "summary": "chore(governance): record content-bound spec reviews for INTERFACES, ARCHITECTURE, and SECURITY (#20)",
+      "input_digest": "sha256:14d5e4e4103ecf1a05fdec6bd5766f53f5ff950391f783b5c8a17a83d3bc8f8d",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
@@ -405,6 +413,29 @@
         "decapod validate"
       ],
       "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "Verified against current Study F protocol (docs/native-integration-protocol.md), JSON schemas (artifact/schemas/native-integration-*.schema.json), fail-closed evaluator (artifact/scripts/evaluate_native_integration.py), validate_artifact.py, and unit tests (artifact/tests/test_native_integration.py).",
+          "reviewed_code_fingerprint": "8765bf99a3de0b54cd502ee41007ec09cb6f7f88a85dfedc693a4fc83eb84a90",
+          "spec_material_hash": "1a05abd1c60bf753111921dde1e2469b2b93d718de25960c625440b043508aac"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "Verified against current Study F protocol (docs/native-integration-protocol.md), JSON schemas (artifact/schemas/native-integration-*.schema.json), fail-closed evaluator (artifact/scripts/evaluate_native_integration.py), validate_artifact.py, and unit tests (artifact/tests/test_native_integration.py).",
+          "reviewed_code_fingerprint": "8765bf99a3de0b54cd502ee41007ec09cb6f7f88a85dfedc693a4fc83eb84a90",
+          "spec_material_hash": "77ae972b33af7e0b4aca28a7e09e5e29ce169ad1f7c764e197efc085c1653a6e"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "Verified against current Study F protocol (docs/native-integration-protocol.md), JSON schemas (artifact/schemas/native-integration-*.schema.json), fail-closed evaluator (artifact/scripts/evaluate_native_integration.py), validate_artifact.py, and unit tests (artifact/tests/test_native_integration.py).",
+          "reviewed_code_fingerprint": "8765bf99a3de0b54cd502ee41007ec09cb6f7f88a85dfedc693a4fc83eb84a90",
+          "spec_material_hash": "fc18ea310ca8c982c8b624422d89d6d96e30b15c67c4a876e87bb76806c72e86"
+        }
+      ],
       "state": "APPROVED",
       "stop_conditions": [],
       "title": "Specify and falsify native vs model-mediated governance integration (#20)",
@@ -413,7 +444,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796465977Z"
+      "updated_at": "1796467148Z"
     },
     "trajectory": {
       "active_boundaries": [
