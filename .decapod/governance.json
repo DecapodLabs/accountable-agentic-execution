@@ -404,6 +404,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-49-spec-attest-arch",
+      "summary": "chore(specs): refresh codebase attestation in ARCHITECTURE.md (#20)",
+      "input_digest": "sha256:ec0f66004201bd75ee566738e57f445beb84fe5c09fe29924f4da60f552a51ee",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
