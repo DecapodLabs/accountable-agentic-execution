@@ -580,6 +580,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-71-ci-config-toml",
+      "summary": "fix(ci): update .decapod/config.toml for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:9c091e82f9b485605775cc5eaa1bbf808b6e136a885f5353529d9b572667626d",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
