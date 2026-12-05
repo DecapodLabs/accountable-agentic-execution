@@ -556,6 +556,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-68-hermetic-validation-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/VALIDATION.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:0c984b7432c4492d84b1844e1b191e8f681b4701f9d403d114ad1d71d6b6301c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
