@@ -612,6 +612,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-75-ci-interfaces-md",
+      "summary": "fix(ci): update .decapod/managed/specs/INTERFACES.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:ab611c715928eb3072f5c98f25ef8808c81945e6414c2e768d0adae894ac5418",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
