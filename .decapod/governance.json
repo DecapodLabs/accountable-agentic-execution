@@ -188,6 +188,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-22-spec-security",
+      "summary": "docs(specs): author research integrity threat model and trust boundaries (#20)",
+      "input_digest": "sha256:9c063b44fff32ba832b3ce885252478f8797a66c27ca12355613e651bb9d171c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
