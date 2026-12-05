@@ -228,6 +228,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-27-agents-md",
+      "summary": "chore(decapod): refresh AGENTS.md entrypoint for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:a9f661a58d2ab89b21cdbacdd4acc78a2681327287b9e9db1826bd0c498de66b",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
