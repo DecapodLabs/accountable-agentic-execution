@@ -540,6 +540,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-66-hermetic-security-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/SECURITY.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:709252158c70b7a2d2a46c52155b4b4bcbe76686c644accd5a4e8d3f59b7777b",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
