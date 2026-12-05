@@ -452,6 +452,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-55-spec-attest-semantics",
+      "summary": "chore(specs): refresh codebase attestation in SEMANTICS.md (#20)",
+      "input_digest": "sha256:5c8d19e25690673b96fa7899ca78513658a8c1b88054728c945710fa6560ce7f",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
