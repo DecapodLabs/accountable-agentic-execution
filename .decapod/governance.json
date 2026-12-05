@@ -668,6 +668,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-82-ci-spec-reviews",
+      "summary": "chore(governance): confirm spec reviews after decapod-validate.yml CI repair (#20)",
+      "input_digest": "sha256:117847095f7ff2888b7951393264212f2db14f586ae02f7ad49180f75eea631c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
@@ -713,22 +721,22 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Confirmed content-bound spec review after hermetic sys.executable fix in test_study_boundaries.py and clean empty environment in config.toml.",
-          "reviewed_code_fingerprint": "5122798488905639fa59e307612e13fce1afeb742ee1a41adb1a72f851cf0382",
+          "reason": "Confirmed content-bound spec review after pinning decapod-validate.yml to Decapod 0.171.0 with fetch-depth: 0 and immutable PR/push change context.",
+          "reviewed_code_fingerprint": "39a105f60dfc38122f949b8ef05c3abaac70578be4ec906fa36d4d2752695abe",
           "spec_material_hash": "1a05abd1c60bf753111921dde1e2469b2b93d718de25960c625440b043508aac"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Confirmed content-bound spec review after hermetic sys.executable fix in test_study_boundaries.py and clean empty environment in config.toml.",
-          "reviewed_code_fingerprint": "5122798488905639fa59e307612e13fce1afeb742ee1a41adb1a72f851cf0382",
+          "reason": "Confirmed content-bound spec review after pinning decapod-validate.yml to Decapod 0.171.0 with fetch-depth: 0 and immutable PR/push change context.",
+          "reviewed_code_fingerprint": "39a105f60dfc38122f949b8ef05c3abaac70578be4ec906fa36d4d2752695abe",
           "spec_material_hash": "77ae972b33af7e0b4aca28a7e09e5e29ce169ad1f7c764e197efc085c1653a6e"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Confirmed content-bound spec review after hermetic sys.executable fix in test_study_boundaries.py and clean empty environment in config.toml.",
-          "reviewed_code_fingerprint": "5122798488905639fa59e307612e13fce1afeb742ee1a41adb1a72f851cf0382",
+          "reason": "Confirmed content-bound spec review after pinning decapod-validate.yml to Decapod 0.171.0 with fetch-depth: 0 and immutable PR/push change context.",
+          "reviewed_code_fingerprint": "39a105f60dfc38122f949b8ef05c3abaac70578be4ec906fa36d4d2752695abe",
           "spec_material_hash": "fc18ea310ca8c982c8b624422d89d6d96e30b15c67c4a876e87bb76806c72e86"
         }
       ],
@@ -740,7 +748,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796467929Z"
+      "updated_at": "1796468616Z"
     },
     "trajectory": {
       "active_boundaries": [
