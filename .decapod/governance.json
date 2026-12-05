@@ -620,6 +620,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-76-ci-operations-md",
+      "summary": "fix(ci): update .decapod/managed/specs/OPERATIONS.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:8afea9ad32ea03fa8fcfaf86c124236762c61d950cd6e1fce96c35aedce37564",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
