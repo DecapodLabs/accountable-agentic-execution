@@ -412,6 +412,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-50-spec-attest-intent",
+      "summary": "chore(specs): refresh codebase attestation in INTENT.md (#20)",
+      "input_digest": "sha256:6a449479b017de66476d52b4222fe300f975b7663f1001009007a2292647c03e",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
