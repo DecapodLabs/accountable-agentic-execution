@@ -6,26 +6,39 @@ on:
   pull_request:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
       - name: Cache Decapod
         uses: actions/cache@v4
         with:
           path: ~/.cargo/bin/decapod
-          key: ${{ runner.os }}-decapod
+          key: ${{ runner.os }}-decapod-0.171.0
       - name: Install Decapod
         run: |
           if ! command -v decapod &> /dev/null; then
-            cargo install decapod
+            cargo install decapod --version 0.171.0 --locked
           fi
+      - name: Validate Research Artifact & Tests
+        run: |
+          make check
+          python3 -B artifact/scripts/evaluate_native_integration.py \
+            --input artifact/fixtures/native-integration \
+            --data-kind synthetic_fixture > /dev/null
       - name: Decapod Validate
         env:
-          DECAPOD_VALIDATE_SKIP_GIT_GATES: 1
-        run: |
-          decapod init --proof
-          decapod validate
+          DECAPOD_VALIDATE_SKIP_GIT_GATES: '1'
+          CHANGE_EVENT: ${{ github.event_name }}
+          CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CHANGE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          DECAPOD_VALIDATE_REQUIRE_CHANGE_CONTEXT: '1'
+        run: decapod validate --format json

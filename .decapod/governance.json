@@ -660,6 +660,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-81-ci-decapod-validate-yml",
+      "summary": "fix(ci): update .github/workflows/decapod-validate.yml for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:debe202f4c92a441896a93bf3aa4c0a3291304b2de7b1db3049018360665e9d2",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
