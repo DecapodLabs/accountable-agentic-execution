@@ -428,6 +428,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-52-spec-attest-operations",
+      "summary": "chore(specs): refresh codebase attestation in OPERATIONS.md (#20)",
+      "input_digest": "sha256:72e6807deceb195446de91731be39cd11c6786b457cf2f4675a5e8cee85074f7",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
