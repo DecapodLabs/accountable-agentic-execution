@@ -564,6 +564,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-69-hermetic-test_study_boundaries-py",
+      "summary": "fix(hermetic): update artifact/tests/test_study_boundaries.py for clean-env native proof execution (#20)",
+      "input_digest": "sha256:01e6cd8954d2ddaa76fa613bce52ec72f17ef2b34d7a0f5578809c778d5dd280",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
