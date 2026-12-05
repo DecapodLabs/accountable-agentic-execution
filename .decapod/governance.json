@@ -92,6 +92,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-10-validate-artifact",
+      "summary": "feat(harness): integrate Study F validation into validate_artifact.py (#20)",
+      "input_digest": "sha256:d023ddc8aa41721733ab2300c617c13d64d9d238efa030846151ab752002f0a1",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
