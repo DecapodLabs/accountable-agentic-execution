@@ -460,6 +460,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-56-spec-attest-validation",
+      "summary": "chore(specs): refresh codebase attestation in VALIDATION.md (#20)",
+      "input_digest": "sha256:b34e8e0a39c8e2b2b23e72feda8c927d545e2d2fed0bb73447242d4e77078f94",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
