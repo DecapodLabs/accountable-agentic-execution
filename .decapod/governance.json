@@ -28,6 +28,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-02-study-f-protocol",
+      "summary": "docs(study-f): add pre-registered native vs model-mediated governance protocol (#20)",
+      "input_digest": "sha256:3f93223a22c61fbfd88f8921aed6e2b9c98f0c3dce911c85f4d0e88733823138",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
