@@ -604,6 +604,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-74-ci-intent-md",
+      "summary": "fix(ci): update .decapod/managed/specs/INTENT.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:900f5ac409fa94686b482bab4c47aea67002c01c09983b513eeebeb4eb65d7df",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
