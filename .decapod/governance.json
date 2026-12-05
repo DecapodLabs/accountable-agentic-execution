@@ -436,6 +436,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-53-spec-attest-readme",
+      "summary": "chore(specs): refresh codebase attestation in README.md (#20)",
+      "input_digest": "sha256:19d4044459b838f30f76ef7a9d7ceb12543d6549e74ff6ec2cb5723a4b9d121d",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
