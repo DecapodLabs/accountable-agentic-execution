@@ -676,6 +676,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-83-bind-ci-task",
+      "summary": "chore(governance): bind active CI-repair task cicd_01m92xsdgkd5gatw to trajectory (#20)",
+      "input_digest": "sha256:acce4bd72ad07b3b341bf47142835e05806953b6dd47d5db7ed8f9a330b6073d",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
@@ -754,8 +762,12 @@
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:3a782b71783e12209c2eb3f4c4d4668d307d8cae1de9c51f812ede9394f5ff7f",
+      "artifact_hash": "sha256:2bc9b5a4a5c962cbd84c36cc1cb117d114fc8fa30eec8438696ff9589b5670db",
       "checks": [
+        {
+          "name": "ci-workflow-repair",
+          "status": "passed"
+        },
         {
           "name": "make-check",
           "status": "passed"
@@ -801,10 +813,17 @@
             "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
             "kind": "trajectory_step_recorded",
             "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01M92VA1R3WW024V7CX4M1WEMR",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01M92VA1R3WW024V7CX4M1WEMR": {
@@ -876,6 +895,22 @@
                 "validation_findings": [
                   "Live pilot and empirical Study F model runs remain pending future protocol freeze and authorization; checked-in fixtures are strictly synthetic_fixture non-observations"
                 ]
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:6",
+                "observations": [
+                  ".github/workflows/decapod-validate.yml",
+                  "Pinned decapod 0.171.0 --locked, fetch-depth: 0, make check, and CHANGE_EVENT/CHANGE_BASE/CHANGE_HEAD context in .github/workflows/decapod-validate.yml"
+                ],
+                "proof_refs": [
+                  "ci-workflow-repair"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 6,
+                "validation_findings": []
               }
             ]
           }
@@ -888,6 +923,7 @@
       ],
       "destination": "pull request",
       "evidence": [
+        "Pinned decapod 0.171.0 --locked, fetch-depth: 0, make check, and CHANGE_EVENT/CHANGE_BASE/CHANGE_HEAD context in .github/workflows/decapod-validate.yml",
         "evaluate_native_integration.py: matched 3-arm synthetic_fixture dry-run emitted native-integration-report.v1 with is_empirical_observation=false",
         "make check: validated 1 task package, 546 synthetic run records, 1 observational record, 13 unit tests OK, JSON syntax OK, site HTML 21 ids / 24 links OK",
         "test_native_integration.py: 10/10 positive and negative control tests passed"
@@ -913,6 +949,7 @@
         ".decapod/managed/specs/SECURITY.md",
         ".decapod/managed/specs/SEMANTICS.md",
         ".decapod/managed/specs/VALIDATION.md",
+        ".github/workflows/decapod-validate.yml",
         "artifact/README.md",
         "artifact/fixtures/native-integration/synthetic-matched-3arm.json",
         "artifact/schemas/native-integration-report.schema.json",
@@ -936,7 +973,7 @@
       "run_id": "branch_01M92VA1R3WW024V7CX4M1WEMR",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "cicd_01m92v9cv566rjf1",
+      "task_id": "cicd_01m92xsdgkd5gatw",
       "tool_calls": [],
       "unresolved_assumptions": [
         "Live pilot and empirical Study F model runs remain pending future protocol freeze and authorization; checked-in fixtures are strictly synthetic_fixture non-observations"
