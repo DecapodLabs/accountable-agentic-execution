@@ -52,6 +52,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-05-experiment-plan",
+      "summary": "docs(study-f): add Study F and RQ13 to empirical experiment plan (#20)",
+      "input_digest": "sha256:a12d5fdda7d42198f2b9d0f5799847dd41c484e1df5f042b1fdd611aebc2aa15",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
