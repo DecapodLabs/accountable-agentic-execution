@@ -476,6 +476,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-58-spec-reviews-post-attest",
+      "summary": "chore(governance): refresh content-bound spec reviews after attestation update (#20)",
+      "input_digest": "sha256:6e9119bc96fe115ebb88405f31ab74f91d667fc33c95b283ee8f2895ef196fbe",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
@@ -521,22 +529,22 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Verified against current Study F protocol (docs/native-integration-protocol.md), JSON schemas (artifact/schemas/native-integration-*.schema.json), fail-closed evaluator (artifact/scripts/evaluate_native_integration.py), validate_artifact.py, and unit tests (artifact/tests/test_native_integration.py).",
-          "reviewed_code_fingerprint": "8765bf99a3de0b54cd502ee41007ec09cb6f7f88a85dfedc693a4fc83eb84a90",
+          "reason": "Re-confirmed content-bound spec review after hermetic test_native_integration.py sys.executable fix and codebase attestation refresh.",
+          "reviewed_code_fingerprint": "30a57b7872eb610ce06196cf72b83a58b7a00a1daa292de9089ebede2f233ae3",
           "spec_material_hash": "1a05abd1c60bf753111921dde1e2469b2b93d718de25960c625440b043508aac"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Verified against current Study F protocol (docs/native-integration-protocol.md), JSON schemas (artifact/schemas/native-integration-*.schema.json), fail-closed evaluator (artifact/scripts/evaluate_native_integration.py), validate_artifact.py, and unit tests (artifact/tests/test_native_integration.py).",
-          "reviewed_code_fingerprint": "8765bf99a3de0b54cd502ee41007ec09cb6f7f88a85dfedc693a4fc83eb84a90",
+          "reason": "Re-confirmed content-bound spec review after hermetic test_native_integration.py sys.executable fix and codebase attestation refresh.",
+          "reviewed_code_fingerprint": "30a57b7872eb610ce06196cf72b83a58b7a00a1daa292de9089ebede2f233ae3",
           "spec_material_hash": "77ae972b33af7e0b4aca28a7e09e5e29ce169ad1f7c764e197efc085c1653a6e"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Verified against current Study F protocol (docs/native-integration-protocol.md), JSON schemas (artifact/schemas/native-integration-*.schema.json), fail-closed evaluator (artifact/scripts/evaluate_native_integration.py), validate_artifact.py, and unit tests (artifact/tests/test_native_integration.py).",
-          "reviewed_code_fingerprint": "8765bf99a3de0b54cd502ee41007ec09cb6f7f88a85dfedc693a4fc83eb84a90",
+          "reason": "Re-confirmed content-bound spec review after hermetic test_native_integration.py sys.executable fix and codebase attestation refresh.",
+          "reviewed_code_fingerprint": "30a57b7872eb610ce06196cf72b83a58b7a00a1daa292de9089ebede2f233ae3",
           "spec_material_hash": "fc18ea310ca8c982c8b624422d89d6d96e30b15c67c4a876e87bb76806c72e86"
         }
       ],
@@ -548,7 +556,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796467148Z"
+      "updated_at": "1796467796Z"
     },
     "trajectory": {
       "active_boundaries": [
