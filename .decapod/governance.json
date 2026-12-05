@@ -164,6 +164,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-19-spec-validation",
+      "summary": "docs(specs): author Study F validation gates and negative-control matrix (#20)",
+      "input_digest": "sha256:22d570e4947b3eb618be6c777acd3d7eb3a72419e591428522890ee197bd7555",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
