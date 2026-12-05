@@ -644,6 +644,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-79-ci-semantics-md",
+      "summary": "fix(ci): update .decapod/managed/specs/SEMANTICS.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:ef21199c269f07ddc499e48581a85367d4771b731d97a69e8c54619961212477",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
