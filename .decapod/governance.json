@@ -108,6 +108,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-12-unit-tests",
+      "summary": "test(study-f): add deterministic positive and negative-control unit tests (#20)",
+      "input_digest": "sha256:f5543504b175ca51eaf279aa8fa3fcf28672f29938572db140bd2ca6e2af3389",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
