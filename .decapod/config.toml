@@ -58,7 +58,7 @@ id = "repo.pr-readiness.v1"
 reviewed_sources_digest = "sha256:f897fd071b78a07294fb6e9397b71c926a641b92308d0d79f80edddf1cc83ed7"
 
 [proof.repository_contract]
-reviewed_commands_digest = "sha256:ec8e4326a18a6be7866564aaa3925028ccbd9352822f6322f85fca84b7d24bdd"
+reviewed_commands_digest = "sha256:39a774e9227ea56f2e393234c3d2630d9b8c917c58e945952a7f090e1091d44e"
 
 [[proof.repository_contract.source_coverage]]
 source = ".github/workflows/decapod-validate.yml"
@@ -79,9 +79,9 @@ program = "/usr/bin/python3"
 [proof.repository_contract.executions.artifact-validate.platforms.macos-aarch64.toolchain_files]
 python3 = "/usr/bin/python3"
 [proof.repository_contract.executions.artifact-validate.platforms.linux-x86_64]
-program = "/usr/bin/python3.12"
+program = "/usr/bin/python3"
 [proof.repository_contract.executions.artifact-validate.platforms.linux-x86_64.toolchain_files]
-python3 = "/usr/bin/python3.12"
+python3 = "/usr/bin/python3"
 
 [proof.repository_contract.executions.unit-tests]
 directory = "."
@@ -92,9 +92,9 @@ program = "/usr/bin/python3"
 [proof.repository_contract.executions.unit-tests.platforms.macos-aarch64.toolchain_files]
 python3 = "/usr/bin/python3"
 [proof.repository_contract.executions.unit-tests.platforms.linux-x86_64]
-program = "/usr/bin/python3.12"
+program = "/usr/bin/python3"
 [proof.repository_contract.executions.unit-tests.platforms.linux-x86_64.toolchain_files]
-python3 = "/usr/bin/python3.12"
+python3 = "/usr/bin/python3"
 
 [proof.repository_contract.executions.study-f-dry-run]
 directory = "."
@@ -105,9 +105,9 @@ program = "/usr/bin/python3"
 [proof.repository_contract.executions.study-f-dry-run.platforms.macos-aarch64.toolchain_files]
 python3 = "/usr/bin/python3"
 [proof.repository_contract.executions.study-f-dry-run.platforms.linux-x86_64]
-program = "/usr/bin/python3.12"
+program = "/usr/bin/python3"
 [proof.repository_contract.executions.study-f-dry-run.platforms.linux-x86_64.toolchain_files]
-python3 = "/usr/bin/python3.12"
+python3 = "/usr/bin/python3"
 
 [proof.repository_contract.executions.site-validate]
 directory = "."
@@ -118,9 +118,9 @@ program = "/usr/bin/python3"
 [proof.repository_contract.executions.site-validate.platforms.macos-aarch64.toolchain_files]
 python3 = "/usr/bin/python3"
 [proof.repository_contract.executions.site-validate.platforms.linux-x86_64]
-program = "/usr/bin/python3.12"
+program = "/usr/bin/python3"
 [proof.repository_contract.executions.site-validate.platforms.linux-x86_64.toolchain_files]
-python3 = "/usr/bin/python3.12"
+python3 = "/usr/bin/python3"
 
 [repo]
 architecture_direction = "webapp"

@@ -372,6 +372,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-45-config-python3-basename",
+      "summary": "fix(decapod): align linux-x86_64 execution program basename with python3 command (#20)",
+      "input_digest": "sha256:09df5478f814c17b91f2a3e6c45ef127caa550c60b48995a1ca752fb2788c7a4",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
