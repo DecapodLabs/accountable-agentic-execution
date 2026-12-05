@@ -100,6 +100,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-11-synthetic-fixture",
+      "summary": "test(fixtures): add matched 3-arm synthetic_fixture dry-run bundle for Study F (#20)",
+      "input_digest": "sha256:4c6117c7605872efd837e2b4776fa92d1bc12123fba149e776dbe19c8a6f86ba",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
