@@ -76,6 +76,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-08-report-schema",
+      "summary": "feat(schema): add Study F native-integration-report.v1 JSON Schema (#20)",
+      "input_digest": "sha256:116c70c939aaf8d2095acd2a6cd215bc85ffb0ea68817ca4385dcd291cf8a1f6",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
