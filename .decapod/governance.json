@@ -84,6 +84,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-09-evaluator-script",
+      "summary": "feat(harness): add fail-closed Study F verifier and falsifier evaluator (#20)",
+      "input_digest": "sha256:1447e19dd9e55089b6c75655349d4f5210ee6a8e144f32c8312fd9d9b4f35b21",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
