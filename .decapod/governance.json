@@ -468,6 +468,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-57-manifest-hermetic-refresh",
+      "summary": "chore(specs): refresh .manifest.json after hermetic test and config update (#20)",
+      "input_digest": "sha256:c11ea3bde143b4ace3f45b24b8d6486e4a57ec24443a68713bb5aceef9e69739",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
