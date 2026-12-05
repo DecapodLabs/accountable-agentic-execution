@@ -684,6 +684,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-84-bind-plan-ci-task",
+      "summary": "chore(governance): bind active CI-repair task cicd_01m92xsdgkd5gatw to plan and re-approve (#20)",
+      "input_digest": "sha256:d53e02c61062e0c986d28cbd487814db35b87a055e7af98026f9c5c6cd15c6de",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
@@ -752,11 +760,11 @@
       "stop_conditions": [],
       "title": "Specify and falsify native vs model-mediated governance integration (#20)",
       "todo_ids": [
-        "cicd_01m92v9cv566rjf1"
+        "cicd_01m92xsdgkd5gatw"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796468616Z"
+      "updated_at": "1796468841Z"
     },
     "trajectory": {
       "active_boundaries": [
