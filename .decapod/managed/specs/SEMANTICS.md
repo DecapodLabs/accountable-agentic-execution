@@ -1,6 +1,6 @@
 # Semantics
 
-## Research Data Lifecycle State Machine
+## State Machines
 
 ```mermaid
 stateDiagram-v2
@@ -12,7 +12,7 @@ stateDiagram-v2
   IndependentAudit --> [*]
 ```
 
-## Normative Invariants
+## Invariants
 
 | Invariant | Scope | Enforced By |
 | --- | --- | --- |

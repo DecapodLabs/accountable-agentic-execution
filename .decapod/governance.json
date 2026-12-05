@@ -324,6 +324,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-39-spec-semantics-sections",
+      "summary": "fix(specs): add required state machine and invariants headings to SEMANTICS.md (#20)",
+      "input_digest": "sha256:0d1898584d612cd1e180faca4530501371d0600b9e5ec7aba84b940a577fea61",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
