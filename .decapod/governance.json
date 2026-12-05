@@ -172,6 +172,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-20-spec-semantics",
+      "summary": "docs(specs): author Study F anti-inflation and falsifier semantics (#20)",
+      "input_digest": "sha256:b52c0b9a2a4287db82b759b2f38733eb5a9723fabc91cd8988b66a65f9efccfb",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
