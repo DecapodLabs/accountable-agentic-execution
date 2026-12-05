@@ -508,6 +508,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-62-hermetic-intent-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/INTENT.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:9f1041d441267dbbad5887a549b294b98521a840f51d2880a29db61722877df7",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
