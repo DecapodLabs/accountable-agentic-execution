@@ -44,6 +44,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-04-interop-profile",
+      "summary": "docs(study-f): link dispatch topology vs governance semantics in interoperability profile (#20)",
+      "input_digest": "sha256:a43fcff81cb401b10ed08a2120988954bdec21e621be27c7d52856ae823972c4",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {

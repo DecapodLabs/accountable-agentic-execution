@@ -45,6 +45,16 @@ Protocol adapters should layer over those semantics:
 
 Pre-bundling means a harness vendor ships or discovers a compatible local component and pins a supported profile version. It must not mean silent approval, hidden privilege escalation, or a claim that integrations exist before they ship.
 
+## Dispatch Topology vs. Governance Semantics (Study F)
+
+How a host invokes the governance kernel is experimentally distinct from the four-primitive engineering contract (**Intent · Custody · Trajectory · Proof**). Pre-registered **Study F** ([`docs/native-integration-protocol.md`](native-integration-protocol.md)) specifies a matched three-arm evaluation comparing:
+
+1. **`arm_baseline_static`**: static repository instructions (`AGENTS.md`) without executable kernel invocation;
+2. **`arm_model_mediated_cli`**: model-directed standalone CLI/RPC invocation;
+3. **`arm_host_native_embedded`**: trusted host-native invocation stratified by `pre_bundled_subprocess`, `in_process_native_library`, `cooperative_hook`, and `independently_enforced_tool_boundary`.
+
+Study F evaluates whether native invocation reduces workflow burden without weakening governance judgments across six mandatory scenario classes while keeping isolated kernel/IPC microbenchmarks strictly separate from agent efficacy. No upstream vendor adoption is claimed; public design context spans `DecapodLabs/accountable-agentic-execution#20`, `DecapodLabs/decapod#2214`, `#2121`, `#1989`, `#880`, and `openai/codex#65305`.
+
 ## Constitutional authority chain
 
 The constitution is central to the proposed interoperability contract. The current binary embeds a baseline constitution from `assets/constitution.json`; `decapod constitution get/search` retrieves its structured nodes. A repository can add a binding project-local `.decapod/OVERRIDE.md`, and current tests establish that two-level merge and project precedence. Task-specific context resolution is a provenance-bearing projection of that authority, not a replacement for it.
