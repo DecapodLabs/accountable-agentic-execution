@@ -356,6 +356,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-43-manifest-arch-refresh",
+      "summary": "chore(specs): refresh .manifest.json after ARCHITECTURE.md update (#20)",
+      "input_digest": "sha256:a4a8cfdd82583a231069063b27cf05c7a3abb713061c2850fa02934afa953dd4",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
