@@ -236,6 +236,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-28-claude-md",
+      "summary": "chore(decapod): refresh CLAUDE.md entrypoint for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:b2871bf425a8c2730ecc62a0d31e5e103ab0a3ba42e9c84c83412f63cb598d39",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
