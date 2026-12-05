@@ -380,6 +380,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-46-manifest-config-refresh",
+      "summary": "chore(specs): refresh .manifest.json after config.toml update (#20)",
+      "input_digest": "sha256:c500b0a9c6970880889e7acb3a55a0474af51584799027c59b8b8b61eccacf0c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
