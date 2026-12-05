@@ -60,6 +60,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-06-claim-matrix",
+      "summary": "docs(study-f): document Study F claim boundaries and microbenchmark/adoption exclusions (#20)",
+      "input_digest": "sha256:fda462432d4cfce4723b5ae342bf998d7291d38a55ffc5796341df2b17e897ff",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
