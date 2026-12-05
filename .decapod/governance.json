@@ -212,6 +212,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-25-dockerfile",
+      "summary": "chore(decapod): pin managed Dockerfile.decapod for release 0.171.0 (#20)",
+      "input_digest": "sha256:a16870c944e73e633940bd4f30d84232f10fbd7132361cbe0134363e55e0e735",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
