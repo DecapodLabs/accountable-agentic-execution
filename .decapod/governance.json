@@ -220,6 +220,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-26-specs-manifest",
+      "summary": "chore(decapod): record refreshed living-specs and entrypoint manifest (#20)",
+      "input_digest": "sha256:99b3bb9908b1d7af141147257ed2421bdede561a3c2efba7f479841c05c80959",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
