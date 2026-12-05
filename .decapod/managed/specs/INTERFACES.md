@@ -90,7 +90,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `8765bf99a3de0b54cd502ee41007ec09cb6f7f88a85dfedc693a4fc83eb84a90`
+- Repository signal fingerprint: `30a57b7872eb610ce06196cf72b83a58b7a00a1daa292de9089ebede2f233ae3`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

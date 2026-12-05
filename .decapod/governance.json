@@ -420,6 +420,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-51-spec-attest-interfaces",
+      "summary": "chore(specs): refresh codebase attestation in INTERFACES.md (#20)",
+      "input_digest": "sha256:ba3c30cc3144fd6dfa070c60d141f266dce21c6d8e2e3a650ccd9a26a7454fb3",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
