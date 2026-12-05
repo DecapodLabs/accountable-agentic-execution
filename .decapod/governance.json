@@ -396,6 +396,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-48-config-unit-tests-path",
+      "summary": "fix(decapod): set explicit PATH=/usr/bin:/bin for hermetic unit-tests execution (#20)",
+      "input_digest": "sha256:88cd944dfdfeb6e0cf82704f5b799a9dcb922d87b138a95db421182c2c30397a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {

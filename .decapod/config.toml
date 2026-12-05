@@ -58,7 +58,7 @@ id = "repo.pr-readiness.v1"
 reviewed_sources_digest = "sha256:f897fd071b78a07294fb6e9397b71c926a641b92308d0d79f80edddf1cc83ed7"
 
 [proof.repository_contract]
-reviewed_commands_digest = "sha256:39a774e9227ea56f2e393234c3d2630d9b8c917c58e945952a7f090e1091d44e"
+reviewed_commands_digest = "sha256:ef1cd1b5b646756d4377fca7630c8c517da53a8560a3041ea4e05701db1f865d"
 
 [[proof.repository_contract.source_coverage]]
 source = ".github/workflows/decapod-validate.yml"
@@ -87,6 +87,7 @@ python3 = "/usr/bin/python3"
 directory = "."
 timeout_seconds = 120
 [proof.repository_contract.executions.unit-tests.environment]
+PATH = "/usr/bin:/bin"
 [proof.repository_contract.executions.unit-tests.platforms.macos-aarch64]
 program = "/usr/bin/python3"
 [proof.repository_contract.executions.unit-tests.platforms.macos-aarch64.toolchain_files]
