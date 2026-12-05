@@ -252,6 +252,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-30-codex-md",
+      "summary": "chore(decapod): refresh CODEX.md entrypoint for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:182ca61000498b4c1ba5c6e2964d4be00c2049a2e99e18c3e40f5edb3a675895",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
