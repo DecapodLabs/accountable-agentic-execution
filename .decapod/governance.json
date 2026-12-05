@@ -292,6 +292,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-35-spec-arch-sections",
+      "summary": "fix(specs): add required architecture section groups to ARCHITECTURE.md (#20)",
+      "input_digest": "sha256:f870f1a4b88361e7d4ecd2fbaba534e4adec44f9b7b57f9ec6ea3834e1b42329",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {

@@ -1,6 +1,6 @@
 # Architecture
 
-## Repository Topology
+## Topology
 
 `accountable-agentic-execution` is a static-artifact, standard-library Python + Markdown + LaTeX research repository. There is no long-running server or database at runtime; durability resides in versioned JSON schemas, deterministic Python validation harnesses, Git history, and Decapod governance state.
 
@@ -13,6 +13,13 @@ flowchart LR
   V --> R[Comparison Reports\nnative-integration-report.v1]
   P --> W[Static Paper & Site\npaper/ + pages/index.html]
 ```
+
+## Store Boundaries
+
+- **Authoritative protocol & schema files:** `docs/protocol-manifest.json`, `docs/*.md`, `artifact/schemas/*.schema.json`.
+- **Controlled fixtures & records:** `artifact/baselines/`, `artifact/decapod-runs/`, `artifact/fixtures/fleet/`, `artifact/fixtures/native-integration/`.
+- **Observational records:** `artifact/observational/` (strictly isolated from controlled summaries).
+- **Governance store:** `.decapod/governance.json` and local SQLite `.decapod/data/decapod.db` (gitignored).
 
 ## Subsystems and Source-Grounded Ownership
 
@@ -32,7 +39,7 @@ flowchart LR
    - `test_study_boundaries.py`: Verifies Study B–D fleet fixtures remain synthetic and mixed studies fail closed.
    - `test_native_integration.py`: 10 positive and negative-control tests exercising Study F matched 3-arm dry-run, 4-mechanism stratification, `not_run` descriptive separation, mixed `data_kind` rejection, anti-inflation guards, false-success and narrated-refusal guards, undisclosed-confounding rejection, and both burden and governance falsifiers.
 
-## Data Flow (Study F Evaluation Pipeline)
+## Data Flows
 
 ```mermaid
 sequenceDiagram
@@ -49,13 +56,42 @@ sequenceDiagram
   Eval-->>Caller: native-integration-report.v1 JSON
 ```
 
-## Architectural Decisions
+## Execution Path
 
-| ADR | Decision | Rationale |
-| --- | --- | --- |
-| ADR-001 | Pure Python standard library for all artifact verifiers | Zero external dependency friction for reproducibility auditors running `make check` offline |
-| ADR-002 | Separate `native-integration-run.v1` and `native-integration-bundle.v1` contracts while mirroring `kind == data_kind` | Preserves Studies A–E untouched while letting `validate_study_separation.py` and `validate_artifact.py` enforce whole-tree single-kind isolation |
-| ADR-003 | Quarantine `isolated_kernel_ipc_overhead_ms` outside workflow-burden falsifier logic | Prevents isolated microbenchmarks from being misread as end-to-end agent efficacy |
+- **Ingress parse & schema validation:** `load_records_from_path` and `validate_run_record` parse JSON and reject missing fields, invalid arm/mechanism pairings, and anti-inflation violations.
+- **Boundary & control matching:** `evaluate_dataset` verifies single `data_kind`, 6 mandatory scenario classes, and cross-arm fixed-control consistency per `block_id`.
+- **Verification & report emission:** Stratified summaries, quarantined `isolated_kernel_overhead_separate`, and `falsifier_evaluation` are emitted as `native-integration-report.v1`.
+
+## Concurrency and Runtime Model
+
+- **Execution model:** Ephemeral, deterministic single-process Python 3 CLI invocations (`python3 -B`).
+- **Isolation boundaries:** Todo-scoped Git worktrees under `.decapod/workspaces/` isolate concurrent repository edits.
+
+## Deployment Topology
+
+- **Static publication:** `.github/workflows/deploy-pages.yml` builds `paper/Accountable_Agentic_Execution.pdf` and publishes `pages/index.html` to GitHub Pages on pushes to `main`.
+- **Validation CI:** `.github/workflows/decapod-validate.yml` runs `decapod validate` on pull requests and pushes to `main`.
+
+## Data and Contracts
+
+- **Inbound contracts:** `artifact/schemas/task.schema.json`, `run-record.schema.json`, `observational-record.schema.json`, `native-integration-run.schema.json`.
+- **Outbound contracts:** `artifact/schemas/native-integration-report.schema.json` and `artifact/results/summary.json`.
+
+## ADR Register
+
+| ADR | Title | Status | Rationale |
+| --- | --- | --- | --- |
+| ADR-001 | Pure Python stdlib verifiers | Accepted | Zero external dependency friction for offline reproducibility audits |
+| ADR-002 | Separate Study F schema with mirrored `kind == data_kind` | Accepted | Preserves Studies A–E untouched while enabling whole-tree single-kind isolation |
+| ADR-003 | Quarantine `isolated_kernel_ipc_overhead_ms` from falsifier | Accepted | Prevents isolated microbenchmarks from being misread as end-to-end agent efficacy |
+
+## Risks and Mitigations
+
+| Risk | Likelihood | Impact | Mitigation |
+| --- | --- | --- | --- |
+| Synthetic fixtures pooled with real observations | Medium | High | Fail-closed single-`data_kind` guard across `validate_artifact.py` and `evaluate_native_integration.py` |
+| Blocked/budget runs counted as verified completion | Medium | High | Hard anti-inflation guards in JSON Schema and `validate_run_record`, verified by unit tests |
+| Undisclosed control drift across arms | Medium | High | Per-`block_id` control-signature matching and mandatory `descriptive_only` quarantine |
 
 <!-- decapod:capability-overlay:persistent-state:start -->
 
