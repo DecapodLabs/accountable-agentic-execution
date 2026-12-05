@@ -116,6 +116,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-13-artifact-readme",
+      "summary": "docs(artifact): document Study F fixtures and protocol in artifact README (#20)",
+      "input_digest": "sha256:9a6a8b711e5b4a496c7d5d7e423cec36dbb9b5568bc62160f426f8141f3e24fc",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
