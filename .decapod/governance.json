@@ -276,6 +276,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-33-config-sorted-commands",
+      "summary": "fix(decapod): sort proof commands and update reviewed_commands_digest (#20)",
+      "input_digest": "sha256:eb6b7b311b8f6d4b631581cdcee565c0252b24ac3e55180e59be813f639cda4a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {

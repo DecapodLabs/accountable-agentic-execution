@@ -33,10 +33,10 @@ description = "Validate Study A-F task packages, run records, data_kind separati
 required = true
 
 [[proof.commands]]
-name = "unit-tests"
+name = "site-validate"
 command = "python3"
-args = ["-B", "-m", "unittest", "discover", "-s", "artifact/tests", "-p", "test_*.py"]
-description = "Run deterministic Study B-D and Study F positive and negative-control unit tests"
+args = ["-B", "artifact/scripts/validate_site.py"]
+description = "Validate static project dashboard HTML, synthetic disclosures, and local links"
 required = true
 
 [[proof.commands]]
@@ -47,10 +47,10 @@ description = "Verify matched 3-arm Study F synthetic fixture comparison and fal
 required = true
 
 [[proof.commands]]
-name = "site-validate"
+name = "unit-tests"
 command = "python3"
-args = ["-B", "artifact/scripts/validate_site.py"]
-description = "Validate static project dashboard HTML, synthetic disclosures, and local links"
+args = ["-B", "-m", "unittest", "discover", "-s", "artifact/tests", "-p", "test_*.py"]
+description = "Run deterministic Study B-D and Study F positive and negative-control unit tests"
 required = true
 
 [proof.required_profile]
@@ -58,7 +58,7 @@ id = "repo.pr-readiness.v1"
 reviewed_sources_digest = "sha256:f897fd071b78a07294fb6e9397b71c926a641b92308d0d79f80edddf1cc83ed7"
 
 [proof.repository_contract]
-reviewed_commands_digest = "sha256:c499fbf1b3b8a95a798c442b57c89c6f85ffc438cf88ebfb4530ed03cecfad76"
+reviewed_commands_digest = "sha256:ec8e4326a18a6be7866564aaa3925028ccbd9352822f6322f85fca84b7d24bdd"
 
 [[proof.repository_contract.source_coverage]]
 source = ".github/workflows/decapod-validate.yml"
