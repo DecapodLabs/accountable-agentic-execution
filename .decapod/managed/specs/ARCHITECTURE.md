@@ -1,5 +1,15 @@
 # Architecture
 
+## Direction
+
+Static academic research artifact and standard-library Python verification harness (`accountable-agentic-execution`) governed by Decapod.
+
+## Current Facts
+
+- **Languages:** Python 3 (stdlib only), Markdown, JSON Schema (Draft 2020-12), LaTeX, static HTML.
+- **Studies registered:** Studies A–E plus Study F (`native_vs_model_mediated`) in `docs/protocol-manifest.json`.
+- **Stage:** Harness validation (`synthetic_fixture` non-observations only; confirmatory execution unauthorized).
+
 ## Topology
 
 `accountable-agentic-execution` is a static-artifact, standard-library Python + Markdown + LaTeX research repository. There is no long-running server or database at runtime; durability resides in versioned JSON schemas, deterministic Python validation harnesses, Git history, and Decapod governance state.
@@ -84,6 +94,12 @@ sequenceDiagram
 | ADR-001 | Pure Python stdlib verifiers | Accepted | Zero external dependency friction for offline reproducibility audits |
 | ADR-002 | Separate Study F schema with mirrored `kind == data_kind` | Accepted | Preserves Studies A–E untouched while enabling whole-tree single-kind isolation |
 | ADR-003 | Quarantine `isolated_kernel_ipc_overhead_ms` from falsifier | Accepted | Prevents isolated microbenchmarks from being misread as end-to-end agent efficacy |
+
+## Delivery Plan
+
+- **Slice 1 (completed):** Pre-registered Study F protocol (`docs/native-integration-protocol.md`), `docs/protocol-manifest.json`, JSON Schemas (`native-integration-run.v1`, `native-integration-report.v1`), fail-closed evaluator (`evaluate_native_integration.py`), matched 3-arm synthetic fixture dry-run, and deterministic positive + negative control unit tests.
+- **Slice 2 (pending human freeze):** Author canonical Study F task packages for all 6 scenario classes and pin exact host/model/verifier versions.
+- **Slice 3 (pending authorization):** Execute small labeled `pilot` cohort, freeze protocol tag, and execute authorized confirmatory empirical study.
 
 ## Risks and Mitigations
 

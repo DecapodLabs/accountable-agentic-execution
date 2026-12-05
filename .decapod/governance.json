@@ -348,6 +348,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-42-spec-arch-direction",
+      "summary": "fix(specs): add Direction, Current Facts, and Delivery Plan sections to ARCHITECTURE.md (#20)",
+      "input_digest": "sha256:9f9131aaf3bda968848529d38d27ee74bbe067a5ca853f0b426f82d09ca69f7a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
