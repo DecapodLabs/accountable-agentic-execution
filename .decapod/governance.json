@@ -140,6 +140,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-16-spec-intent",
+      "summary": "docs(specs): author Study F intent, scope, and empirical honesty non-goals (#20)",
+      "input_digest": "sha256:ea50d40266567b9dec44a906787a30708cc8e0b8beafd0ae18a60fb7d46ecdb4",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
