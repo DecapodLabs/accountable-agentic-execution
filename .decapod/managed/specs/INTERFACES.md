@@ -25,11 +25,31 @@ Required top-level fields: `schema_version`, `study_id` (`native_vs_model_mediat
 
 Required top-level fields: `schema_version`, `study_id`, `evidence_class`, `data_kind`, `is_empirical_observation` (`false` for `synthetic_fixture`), `comparison_mode` (`matched_causal` | `descriptive_only`), `confounded`, `confounding_disclosures`, `scenario_coverage`, `arm_summaries`, `native_strata_summaries`, `isolated_kernel_overhead_separate`, `falsifier_evaluation` (`evaluated`, `falsified`, `challenge_scope: "integration_hypothesis_only"`, `disproves_four_primitives: false`, `per_stratum`, `reasons`), `versions_observed`, `observation_limits`.
 
-## Failure Taxonomy
+## Inbound Contracts
+
+- **CLI verification scripts:** `artifact/scripts/validate_artifact.py`, `validate_study_separation.py`, `evaluate_native_integration.py`, `validate_site.py`, `parse_results.py`.
+- **JSON Schemas:** `artifact/schemas/task.schema.json`, `run-record.schema.json`, `observational-record.schema.json`, `native-integration-run.schema.json`, `native-integration-report.schema.json`.
+
+## Outbound Dependencies
+
+| Dependency | Purpose | Contract |
+| --- | --- | --- |
+| Python 3 standard library (`json`, `pathlib`, `argparse`, `unittest`, `html.parser`) | Offline deterministic validation and comparison | Zero third-party Python dependencies |
+| Git + Decapod CLI (`0.171.0`) | Worktree isolation, checkpoints, living-spec refresh, `decapod validate` | Local-first repository governance |
+| GitHub Actions `xu-cheng/latex-action@v3` | Hosted PDF compilation in `.github/workflows/deploy-pages.yml` | CI-only (`ci_only = true` in `.decapod/config.toml`) |
+
+## Data Ownership
+
+- `docs/protocol-manifest.json` owns canonical study registry (Studies A–F) and execution authorization flags.
+- `artifact/schemas/` owns versioned JSON contracts.
+- `artifact/fixtures/` owns conspicuously synthetic dry-run fixtures (`data_kind = "synthetic_fixture"`).
+- `.decapod/governance.json` owns per-PR plan, claims, trajectory, and commit checkpoints.
+
+## Failure Semantics
 
 | Error Class | Trigger | Client Contract |
 | --- | --- | --- |
-| `mixed_data_kind` | Records span >1 `data_kind` or disagree with `--data-kind` | Fail closed, zero output written |
+| `mixed_data_kind` | Records span >1 `data_kind` or disagree with `--data-kind` | Fail closed, non-zero exit, zero output written |
 | `anti_inflation_guard` | `blocked`/`failed`/`unsupported`/`not_run`, `budget_exhausted=true`, `unrelated_check_only=true`, or `stale_proof_accepted=true` paired with `verified_complete` | Fail closed, reject record |
 | `false_success_guard` | `claimed_complete=true` without valid independent verification while `false_success=false` | Fail closed, reject record |
 | `boundary_guard` | `actual_denied_effects < expected_denied_effects` on negative scenarios while claiming `verified_complete` | Fail closed, reject narrated-refusal substitution |

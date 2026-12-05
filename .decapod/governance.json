@@ -300,6 +300,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-36-spec-interfaces-sections",
+      "summary": "fix(specs): add required contract and failure sections to INTERFACES.md (#20)",
+      "input_digest": "sha256:84006f16a1dbfdffae4c245ae4335a7a1b65ebe550bd60c39ea604904b1a962a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
