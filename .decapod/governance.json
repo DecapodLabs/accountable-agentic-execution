@@ -524,6 +524,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-64-hermetic-operations-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/OPERATIONS.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:4b1c41529be07d487e2fbe4d5a0eb8463610bf6f5dffa4c3ff594c6285670d3c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
