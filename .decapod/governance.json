@@ -588,6 +588,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-72-ci--manifest-json",
+      "summary": "fix(ci): update .decapod/managed/.manifest.json for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:fd18c3578b8a321444f4d3672cbe2aa34722fe85d7e5d6018a5efb9ffc59d3f1",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
