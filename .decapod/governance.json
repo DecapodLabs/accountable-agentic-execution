@@ -156,6 +156,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-18-spec-interfaces",
+      "summary": "docs(specs): author Study F schema and CLI verification contracts (#20)",
+      "input_digest": "sha256:71b7bfc91dbcc15f0eb59e47445ff461b1a69be8a4e47f1b85a65f05d578a02e",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
