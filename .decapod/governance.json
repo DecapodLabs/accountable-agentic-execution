@@ -332,6 +332,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-40-spec-validation-sections",
+      "summary": "fix(specs): add required proof surfaces and promotion gate sections to VALIDATION.md (#20)",
+      "input_digest": "sha256:3cee5688817f43a3a7a3c63bf2605a93acaa17ff5e05ac73aa5eac353e8692a3",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {

@@ -4,13 +4,34 @@
 
 Every research claim, schema invariant, and fail-closed boundary guard in `accountable-agentic-execution` is verified by executable checks in `Makefile` and `decapod validate`, never by manual assertion.
 
-## Blocking Proof Surfaces
+## Proof Surfaces
+
+- `artifact-validate`: `python3 -B artifact/scripts/validate_artifact.py`
+- `site-validate`: `python3 -B artifact/scripts/validate_site.py`
+- `study-f-dry-run`: `python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture`
+- `unit-tests`: `python3 -B -m unittest discover -s artifact/tests -p test_*.py`
+- `decapod validate`: full governed workbranch readiness verification
+
+## Promotion Gates
 
 | Gate | Command | What It Proves |
 | --- | --- | --- |
 | Repository layout & artifact check | `make check` (`make artifact-check` + `make site-check`) | Validates task packages, all 546 Study A–F synthetic records, Study E observational boundary, 13 deterministic unit tests (`test_study_boundaries.py` + `test_native_integration.py`), JSON syntax across `artifact/**/*.json` and `docs/protocol-manifest.json`, and `pages/index.html` integrity |
 | Study F synthetic dry-run | `python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture` | Proves end-to-end matched 3-arm Study F parsing, 6-scenario coverage, kernel-overhead quarantine, and `native-integration-report.v1` emission |
 | Decapod governance readiness | `decapod validate` | Verifies `.decapod/config.toml` proof profile (`repo.pr-readiness.v1`), `.decapod/governance.json`, material living-spec prose under `.decapod/managed/specs/*.md`, entrypoints, checkpoints, and required local proof commands |
+
+## Evidence Artifacts
+
+| Artifact | Path | Purpose |
+| --- | --- | --- |
+| Governance journal & checkpoints | `.decapod/governance.json` | Plan, claims, trajectory evidence, and per-commit checkpoints |
+| Living-spec manifest | `.decapod/managed/.manifest.json` | SHA-256 digests of living specs and agent entrypoints |
+| Study F synthetic dry-run fixture | `artifact/fixtures/native-integration/synthetic-matched-3arm.json` | Deterministic non-observation input for harness verification |
+
+## Regression Guardrails
+
+- Zero regressions across all 3 existing `test_study_boundaries.py` tests and all 10 `test_native_integration.py` positive/negative-control tests.
+- Every synthetic fixture remains isolated (`data_kind = "synthetic_fixture"`); any future mixing with `pilot` or `empirical` fails closed before aggregation.
 
 ## Study F Negative-Control Verification Coverage (`artifact/tests/test_native_integration.py`)
 
