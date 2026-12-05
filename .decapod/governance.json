@@ -532,6 +532,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-65-hermetic-readme-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/README.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:5a8e0e7fb42c61a17f3cfbb8f6fef806515231b83e960e98b83648b54404ac2f",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
