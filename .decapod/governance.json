@@ -340,6 +340,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-41-specs-manifest-refresh",
+      "summary": "chore(specs): update .manifest.json after living-spec section repairs (#20)",
+      "input_digest": "sha256:57773360d216b6f623a3b25aaedea28a0114b5719a4357dcb52ab9d3a0ae6781",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
