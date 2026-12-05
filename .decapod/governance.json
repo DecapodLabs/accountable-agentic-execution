@@ -596,6 +596,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-73-ci-architecture-md",
+      "summary": "fix(ci): update .decapod/managed/specs/ARCHITECTURE.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:76a3991a8508de5b873903c906acc8122bd3b825a5d64add45f886b54577ab98",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
