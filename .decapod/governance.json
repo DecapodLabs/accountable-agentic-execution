@@ -444,6 +444,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-54-spec-attest-security",
+      "summary": "chore(specs): refresh codebase attestation in SECURITY.md (#20)",
+      "input_digest": "sha256:f8098c146edca0b3baa68542c63770884e01485fc4bddf6967de080b862b3a5e",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
