@@ -548,6 +548,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-67-hermetic-semantics-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/SEMANTICS.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:5e312d88be3de0fa9e3627be2b4d6f4d2cd2ac447bf09c8f6761e98c208b122f",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
