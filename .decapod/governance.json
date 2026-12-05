@@ -196,6 +196,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-23-decapod-config",
+      "summary": "chore(decapod): configure repo.pr-readiness.v1 local proof contract for Study A-F (#20)",
+      "input_digest": "sha256:4d8f9fc809cef76cb998d3ce70fe775175043ae49f65d4117e19f6d571a812f4",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
