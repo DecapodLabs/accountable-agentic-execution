@@ -316,6 +316,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-38-spec-security-sections",
+      "summary": "fix(specs): add required threat model, authz, and classification sections to SECURITY.md (#20)",
+      "input_digest": "sha256:cc99ab4bdc1b10813a2d2d5e36356efeee45bb9bb27ac6eedc2c1d5ca0d789d1",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {

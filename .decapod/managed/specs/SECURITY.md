@@ -1,6 +1,6 @@
 # Security
 
-## Research Integrity Threat Model
+## Threat Model
 
 For a reproducible evaluation artifact, the primary security and integrity threats are epistemic tampering, silent data-kind contamination, metric inflation, hidden-rubric leakage, and supply-chain or credential exposure during future empirical runs.
 
@@ -11,6 +11,19 @@ flowchart LR
   Boundary --> Report[Comparison Report & Falsifier]
   Protected[Hidden Rubrics & API Secrets] -.excluded from Git.-> Input
 ```
+
+## Authorization
+
+- **Repository writes:** Governed by todo claims, isolated worktrees under `.decapod/workspaces/`, and PR review on `DecapodLabs/accountable-agentic-execution:main` (no autonomous merge to `main`).
+- **Confirmatory empirical runs:** Explicitly unauthorized (`confirmatory_execution_authorized = false`, `native_integration_execution_authorized = false` in `docs/protocol-manifest.json`) until human maintainer freeze and credential authorization.
+
+## Data Classification
+
+| Data Class | Examples | Storage & Handling |
+| --- | --- | --- |
+| Public research artifacts | `docs/`, `paper/`, `pages/`, `artifact/schemas/`, `artifact/scripts/`, `artifact/tests/`, conspicuously labeled `synthetic_fixture` files | Tracked in Git with fail-closed validation |
+| Local governance & runtime state | `.decapod/data/`, `.decapod/managed/decapod`, raw `.jsonl` logs | Excluded via `.gitignore`; stays local to host user |
+| Restricted evaluation material (future) | Hidden evaluation rubrics, model API credentials | Excluded from public Git repository |
 
 ## Threat Matrix
 
