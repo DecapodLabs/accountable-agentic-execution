@@ -1,7 +1,16 @@
 schema_version = "1.0.0"
 
+[context]
+declared_sources = []
+
+[custody]
+isolation = "container"
+
+[governance]
+approval_categories = ["destructive_operations"]
+protected_paths = []
+
 [init]
-specs = true
 ci = true
 diagram_style = "mermaid"
 entrypoints = [
@@ -10,16 +19,114 @@ entrypoints = [
     "GEMINI.md",
     "CODEX.md",
 ]
+readme_badge = true
+specs = true
+
+[proof]
+validation_buildkite_preflights = false
+
+[[proof.commands]]
+name = "artifact-validate"
+command = "python3"
+args = ["-B", "artifact/scripts/validate_artifact.py"]
+description = "Validate Study A-F task packages, run records, data_kind separation, and Study E observational boundary"
+required = true
+
+[[proof.commands]]
+name = "site-validate"
+command = "python3"
+args = ["-B", "artifact/scripts/validate_site.py"]
+description = "Validate static project dashboard HTML, synthetic disclosures, and local links"
+required = true
+
+[[proof.commands]]
+name = "study-f-dry-run"
+command = "python3"
+args = ["-B", "artifact/scripts/evaluate_native_integration.py", "--input", "artifact/fixtures/native-integration", "--data-kind", "synthetic_fixture"]
+description = "Verify matched 3-arm Study F synthetic fixture comparison and falsifier report generation"
+required = true
+
+[[proof.commands]]
+name = "unit-tests"
+command = "python3"
+args = ["-B", "-m", "unittest", "discover", "-s", "artifact/tests", "-p", "test_*.py"]
+description = "Run deterministic Study B-D and Study F positive and negative-control unit tests"
+required = true
+
+[proof.required_profile]
+id = "repo.pr-readiness.v1"
+reviewed_sources_digest = "sha256:c5b4d29dfd3128fed5f165172c357e7a01bd3325c2ef458c1283dd917966dde7"
+
+[proof.repository_contract]
+reviewed_commands_digest = "sha256:39a774e9227ea56f2e393234c3d2630d9b8c917c58e945952a7f090e1091d44e"
+
+[[proof.repository_contract.source_coverage]]
+source = ".github/workflows/decapod-validate.yml"
+commands = ["artifact-validate", "unit-tests", "study-f-dry-run", "site-validate"]
+
+[[proof.repository_contract.source_coverage]]
+source = ".github/workflows/deploy-pages.yml"
+ci_only = true
+commands = []
+reason = "GitHub Pages LaTeX compilation (xu-cheng/latex-action@v3) and Pages deployment run only in GitHub Actions on pushes to main; local Python artifact/site proof does not attest hosted LaTeX compilation or Pages deployment."
+
+[proof.repository_contract.executions.artifact-validate]
+directory = "."
+timeout_seconds = 120
+[proof.repository_contract.executions.artifact-validate.environment]
+[proof.repository_contract.executions.artifact-validate.platforms.macos-aarch64]
+program = "/usr/bin/python3"
+[proof.repository_contract.executions.artifact-validate.platforms.macos-aarch64.toolchain_files]
+python3 = "/usr/bin/python3"
+[proof.repository_contract.executions.artifact-validate.platforms.linux-x86_64]
+program = "/usr/bin/python3"
+[proof.repository_contract.executions.artifact-validate.platforms.linux-x86_64.toolchain_files]
+python3 = "/usr/bin/python3"
+
+[proof.repository_contract.executions.unit-tests]
+directory = "."
+timeout_seconds = 120
+[proof.repository_contract.executions.unit-tests.environment]
+[proof.repository_contract.executions.unit-tests.platforms.macos-aarch64]
+program = "/usr/bin/python3"
+[proof.repository_contract.executions.unit-tests.platforms.macos-aarch64.toolchain_files]
+python3 = "/usr/bin/python3"
+[proof.repository_contract.executions.unit-tests.platforms.linux-x86_64]
+program = "/usr/bin/python3"
+[proof.repository_contract.executions.unit-tests.platforms.linux-x86_64.toolchain_files]
+python3 = "/usr/bin/python3"
+
+[proof.repository_contract.executions.study-f-dry-run]
+directory = "."
+timeout_seconds = 120
+[proof.repository_contract.executions.study-f-dry-run.environment]
+[proof.repository_contract.executions.study-f-dry-run.platforms.macos-aarch64]
+program = "/usr/bin/python3"
+[proof.repository_contract.executions.study-f-dry-run.platforms.macos-aarch64.toolchain_files]
+python3 = "/usr/bin/python3"
+[proof.repository_contract.executions.study-f-dry-run.platforms.linux-x86_64]
+program = "/usr/bin/python3"
+[proof.repository_contract.executions.study-f-dry-run.platforms.linux-x86_64.toolchain_files]
+python3 = "/usr/bin/python3"
+
+[proof.repository_contract.executions.site-validate]
+directory = "."
+timeout_seconds = 120
+[proof.repository_contract.executions.site-validate.environment]
+[proof.repository_contract.executions.site-validate.platforms.macos-aarch64]
+program = "/usr/bin/python3"
+[proof.repository_contract.executions.site-validate.platforms.macos-aarch64.toolchain_files]
+python3 = "/usr/bin/python3"
+[proof.repository_contract.executions.site-validate.platforms.linux-x86_64]
+program = "/usr/bin/python3"
+[proof.repository_contract.executions.site-validate.platforms.linux-x86_64.toolchain_files]
+python3 = "/usr/bin/python3"
 
 [repo]
-product_name = "accountable-agentic-execution"
-product_summary = "> **Research paper and reproducible evaluation artifact investigating one-shot intent alignment, similar-but-distinct concurrent fleet work, and a portable agent-governance interoperability profile grounded in embedded constitutional authority, Intent, Custody, Trajectory, and Proof.**"
 architecture_direction = "webapp"
-done_criteria = "Decapod validate passes, required tests pass, and promotion-relevant artifacts are present."
-primary_languages = ["Other"]
-external_tracker = false
+backend = "local"
+base_branch = "main"
 container_workspaces = true
-mode = "local"
 declared_capabilities = [
     "authentication",
     "background-processing",
@@ -30,3 +137,13 @@ declared_capabilities = [
     "public-api",
     "secrets-handling",
 ]
+done_criteria = "Decapod validate passes, required tests pass, and promotion-relevant artifacts are present."
+external_tracker = false
+mode = "local"
+primary_languages = ["Other"]
+product_name = "accountable-agentic-execution"
+product_summary = "> **Research paper and reproducible evaluation artifact investigating one-shot intent alignment, similar-but-distinct concurrent fleet work, and a portable agent-governance interoperability profile grounded in embedded constitutional authority, Intent, Custody, Trajectory, and Proof.**"
+product_type = "service_or_library"
+
+[tracker]
+provider = "decapod"

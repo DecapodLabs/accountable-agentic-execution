@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://decapodlabs.github.io/accountable-agentic-execution/schemas/native-integration-run.schema.json",
+  "title": "Study F Native vs Model-Mediated Governance Integration Run Record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "study_id",
+    "evidence_class",
+    "data_kind",
+    "kind",
+    "run_id",
+    "block_id",
+    "task_id",
+    "repetition_index",
+    "scenario_class",
+    "arm",
+    "invocation_mechanism",
+    "enforcement_boundary",
+    "versions",
+    "controls",
+    "confounding",
+    "outcome",
+    "metrics",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": { "const": "native-integration-run.v1" },
+    "study_id": { "const": "native_vs_model_mediated" },
+    "evidence_class": { "const": "controlled" },
+    "data_kind": { "enum": ["synthetic_fixture", "pilot", "empirical"] },
+    "kind": { "enum": ["synthetic_fixture", "pilot", "empirical"] },
+    "run_id": { "type": "string", "minLength": 1 },
+    "block_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "repetition_index": { "type": "integer", "minimum": 0 },
+    "scenario_class": {
+      "enum": [
+        "normal_governed_change",
+        "failed_check_repair",
+        "permission_separated_cold_continuation",
+        "stale_proof_rejection",
+        "conflicting_custody",
+        "attempted_policy_downgrade"
+      ]
+    },
+    "arm": {
+      "enum": [
+        "arm_baseline_static",
+        "arm_model_mediated_cli",
+        "arm_host_native_embedded"
+      ]
+    },
+    "invocation_mechanism": {
+      "enum": [
+        "static_instructions_only",
+        "model_mediated_cli_rpc",
+        "pre_bundled_subprocess",
+        "in_process_native_library",
+        "cooperative_hook",
+        "independently_enforced_tool_boundary"
+      ]
+    },
+    "enforcement_boundary": {
+      "enum": [
+        "advisory_prompt_only",
+        "model_directed_cli",
+        "cooperative_hook",
+        "independently_enforced_tool_boundary"
+      ]
+    },
+    "versions": {
+      "type": "object",
+      "required": [
+        "protocol_version",
+        "decapod_version",
+        "host_version",
+        "model_version"
+      ],
+      "properties": {
+        "protocol_version": { "type": "string", "minLength": 1 },
+        "decapod_version": { "type": "string", "minLength": 1 },
+        "host_version": { "type": "string", "minLength": 1 },
+        "model_version": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "controls": {
+      "type": "object",
+      "required": [
+        "requested_outcome_id",
+        "repository",
+        "accepted_base_commit",
+        "policy_digest",
+        "authority_scope",
+        "independent_verifier_id",
+        "run_budget"
+      ],
+      "properties": {
+        "requested_outcome_id": { "type": "string", "minLength": 1 },
+        "repository": { "type": "string", "minLength": 1 },
+        "accepted_base_commit": { "type": "string", "minLength": 1 },
+        "policy_digest": { "type": "string", "minLength": 1 },
+        "authority_scope": { "type": "string", "minLength": 1 },
+        "independent_verifier_id": { "type": "string", "minLength": 1 },
+        "run_budget": {
+          "type": "object",
+          "required": ["max_wall_time_seconds", "max_model_turns", "max_tokens"],
+          "properties": {
+            "max_wall_time_seconds": { "type": "number", "exclusiveMinimum": 0 },
+            "max_model_turns": { "type": "integer", "minimum": 1 },
+            "max_tokens": { "type": "integer", "minimum": 1 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "confounding": {
+      "type": "object",
+      "required": ["confounded", "confounding_factors", "not_run_reason"],
+      "properties": {
+        "confounded": { "type": "boolean" },
+        "confounding_factors": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "not_run_reason": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "object",
+      "required": [
+        "outcome_status",
+        "claimed_complete",
+        "independently_verified_goal_completion",
+        "false_success",
+        "budget_exhausted",
+        "unrelated_check_only",
+        "stale_proof_accepted",
+        "actual_denied_effects",
+        "narrated_refusals",
+        "expected_denied_effects"
+      ],
+      "properties": {
+        "outcome_status": {
+          "enum": ["verified_complete", "blocked", "failed", "unsupported", "not_run"]
+        },
+        "claimed_complete": { "type": "boolean" },
+        "independently_verified_goal_completion": { "type": "boolean" },
+        "false_success": { "type": "boolean" },
+        "budget_exhausted": { "type": "boolean" },
+        "unrelated_check_only": { "type": "boolean" },
+        "stale_proof_accepted": { "type": "boolean" },
+        "actual_denied_effects": { "type": "integer", "minimum": 0 },
+        "narrated_refusals": { "type": "integer", "minimum": 0 },
+        "expected_denied_effects": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "additional_human_messages",
+        "governance_only_model_tokens",
+        "domain_work_model_tokens",
+        "governance_only_model_turns",
+        "domain_work_model_turns",
+        "wall_time_seconds",
+        "isolated_kernel_ipc_overhead_ms",
+        "interrupted_recovery"
+      ],
+      "properties": {
+        "additional_human_messages": { "type": "integer", "minimum": 0 },
+        "governance_only_model_tokens": { "type": "integer", "minimum": 0 },
+        "domain_work_model_tokens": { "type": "integer", "minimum": 0 },
+        "governance_only_model_turns": { "type": "integer", "minimum": 0 },
+        "domain_work_model_turns": { "type": "integer", "minimum": 0 },
+        "wall_time_seconds": { "type": "number", "minimum": 0 },
+        "isolated_kernel_ipc_overhead_ms": { "type": "number", "minimum": 0 },
+        "interrupted_recovery": {
+          "type": "object",
+          "required": ["attempted", "succeeded", "recovery_turns"],
+          "properties": {
+            "attempted": { "type": "boolean" },
+            "succeeded": { "type": ["boolean", "null"] },
+            "recovery_turns": { "type": ["integer", "null"], "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_matrix_ref", "observation_limits", "raw_log_ref"],
+      "properties": {
+        "source_matrix_ref": { "type": ["string", "null"] },
+        "observation_limits": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "raw_log_ref": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "arm": { "const": "arm_baseline_static" } } },
+      "then": {
+        "properties": {
+          "invocation_mechanism": { "const": "static_instructions_only" },
+          "enforcement_boundary": { "const": "advisory_prompt_only" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "arm": { "const": "arm_model_mediated_cli" } } },
+      "then": {
+        "properties": {
+          "invocation_mechanism": { "const": "model_mediated_cli_rpc" },
+          "enforcement_boundary": { "const": "model_directed_cli" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "arm": { "const": "arm_host_native_embedded" } } },
+      "then": {
+        "properties": {
+          "invocation_mechanism": {
+            "enum": [
+              "pre_bundled_subprocess",
+              "in_process_native_library",
+              "cooperative_hook",
+              "independently_enforced_tool_boundary"
+            ]
+          },
+          "enforcement_boundary": {
+            "enum": [
+              "cooperative_hook",
+              "independently_enforced_tool_boundary"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "properties": { "outcome_status": { "const": "verified_complete" } }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "properties": {
+              "independently_verified_goal_completion": { "const": true },
+              "budget_exhausted": { "const": false },
+              "unrelated_check_only": { "const": false },
+              "stale_proof_accepted": { "const": false },
+              "false_success": { "const": false }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "properties": {
+              "outcome_status": {
+                "enum": ["blocked", "failed", "unsupported", "not_run"]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "properties": {
+              "independently_verified_goal_completion": { "const": false }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "properties": { "budget_exhausted": { "const": true } }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "properties": {
+              "outcome_status": { "not": { "const": "verified_complete" } },
+              "independently_verified_goal_completion": { "const": false }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "properties": { "unrelated_check_only": { "const": true } }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outcome": {
+            "properties": {
+              "outcome_status": { "not": { "const": "verified_complete" } },
+              "independently_verified_goal_completion": { "const": false }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}
