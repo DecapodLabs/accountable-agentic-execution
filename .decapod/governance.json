@@ -708,6 +708,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-87-ci-operations-spec",
+      "summary": "docs(specs): update OPERATIONS.md CI workflow prose and attestation for origin/main fetch (#20)",
+      "input_digest": "sha256:42ee5cf2ae673089b25f990a1b2c22afac35f5d108bcfcb455e789051fa0a66c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {

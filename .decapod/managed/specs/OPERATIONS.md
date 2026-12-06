@@ -13,7 +13,7 @@ This repository produces static academic artifacts (LaTeX PDF, GitHub Pages land
 
 ## CI Workflows
 
-- `.github/workflows/decapod-validate.yml`: Runs `decapod init --proof` and `decapod validate` on pushes and PRs to `main`.
+- `.github/workflows/decapod-validate.yml`: Installs pinned Decapod `0.171.0` (`--locked`), fetches the configured `origin/main` base ref, runs `make check` and the Study F synthetic dry-run, and executes `decapod validate --format json` with immutable PR/push change context (`CHANGE_EVENT`, `CHANGE_BASE`, `CHANGE_HEAD`, `DECAPOD_VALIDATE_REQUIRE_CHANGE_CONTEXT=1`) on pushes and PRs to `main`.
 - `.github/workflows/deploy-pages.yml`: Compiles `paper/Accountable_Agentic_Execution.tex` via `xu-cheng/latex-action@v3` and publishes `pages/index.html` + `Accountable_Agentic_Execution.pdf` to GitHub Pages on pushes to `main`.
 
 ## Staged Execution Guardrails
@@ -91,7 +91,7 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `39a105f60dfc38122f949b8ef05c3abaac70578be4ec906fa36d4d2752695abe`
+- Repository signal fingerprint: `466cf8c5fe909417ac00c3bc1ce1f89e7c36a5226c9190aaccbd3793bd751653`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
