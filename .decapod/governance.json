@@ -764,6 +764,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-94-ci-validation-spec",
+      "summary": "fix(ci): refresh VALIDATION.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:68fb96e29ad72c8080de7cfb0ff73e4f587cc303a1437b22017ffe84cec75ea3",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
