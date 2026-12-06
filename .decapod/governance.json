@@ -756,6 +756,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-93-ci-semantics-spec",
+      "summary": "fix(ci): refresh SEMANTICS.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:721581fc0b332d41580b1a6227bb0bf064ade368dca4eb7ec9edc56e5d96d225",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
