@@ -716,6 +716,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-88-ci-architecture-spec",
+      "summary": "fix(ci): refresh ARCHITECTURE.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:447d1b39461f7e4f8a314376271e905db168640d8adf4a10abf3b74839d8f43e",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
