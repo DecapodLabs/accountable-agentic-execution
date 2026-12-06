@@ -1,0 +1,80 @@
+# Intent
+
+## Product Outcome
+
+`accountable-agentic-execution` is a research paper and reproducible evaluation artifact investigating one-shot walk-away delegation (Study A), cross-session/fleet coherence (Studies B–D), observational dogfooding facts (Study E), and native runtime versus model-mediated governance integration (Study F: `native_vs_model_mediated`) grounded in **Intent, Custody, Trajectory, and Proof**.
+
+## Users and Outcomes
+
+- **Research reviewers and reproducibility auditors:** Need deterministic scripts, strict JSON Schemas, and fail-closed boundary guards so every claim in `paper/` and `docs/` traces to exact protocol rules, exact version pins, and auditable run records without conflating synthetic fixtures with empirical observations.
+- **Agent-runtime engineers and protocol authors:** Need a falsifiable, matched comparison specification (`docs/native-integration-protocol.md`) that separates dispatch/enforcement topology (`arm_baseline_static`, `arm_model_mediated_cli`, and stratified `arm_host_native_embedded`) from the four-primitive governance model.
+
+## Scope
+
+| Area | In Scope | Proof Surface |
+| --- | --- | --- |
+| Research protocol specifications | `docs/protocol-manifest.json`, `docs/experiment-plan.md`, `docs/fleet-coherence-protocol.md`, `docs/native-integration-protocol.md`, `docs/agent-governance-interoperability.md`, `docs/implementation-claim-matrix.md` | Cross-document consistency, manifest JSON syntax, and claim-boundary review |
+| Study A–F data contracts | `artifact/schemas/task.schema.json`, `run-record.schema.json`, `observational-record.schema.json`, `native-integration-run.schema.json`, `native-integration-report.schema.json` | JSON syntax checks + `artifact/scripts/validate_artifact.py` + `evaluate_native_integration.py` |
+| Fail-closed verification & unit tests | `artifact/scripts/validate_artifact.py`, `validate_study_separation.py`, `evaluate_native_integration.py`, `artifact/tests/test_study_boundaries.py`, `test_native_integration.py` | `make check`, deterministic positive + negative control unit tests |
+| Empirical honesty & synthetic fixtures | `artifact/fixtures/fleet/*.json`, `artifact/fixtures/native-integration/synthetic-matched-3arm.json` | Fail-closed rejection of mixed `data_kind`, blocked-as-success inflation, and false success |
+
+## Non-Goals (Falsifiable)
+
+| Non-goal | How to Falsify |
+| --- | --- |
+| Claiming empirical treatment effects from synthetic fixtures | Any report or script aggregates `synthetic_fixture` with `pilot` or `empirical`, or marks `synthetic_fixture` as `is_empirical_observation = true` |
+| Claiming upstream coding-agent vendor adoption or shipped pre-bundling | Any doc or spec claims a vendor ships embedded Decapod before verifiable upstream release |
+| Inferring end-to-end agent efficacy from isolated kernel/IPC latency benchmarks | `evaluate_native_integration.py` allows `isolated_kernel_ipc_overhead_ms` to satisfy workflow-burden improvement or override the falsifier |
+| Counting budget stops, blocked/unsupported runs, or unrelated green checks as completion | `validate_run_record` admits `outcome_status = "verified_complete"` when `budget_exhausted`, `unrelated_check_only`, or `stale_proof_accepted` is true |
+
+## Constraints
+
+- **Scientific honesty:** Synthetic fixtures (`synthetic_fixture`) remain non-observations and fail closed if mixed with `pilot` or `empirical` data.
+- **Zero-dependency reproducibility:** All verification scripts under `artifact/scripts/` and tests under `artifact/tests/` rely solely on Python 3 standard library.
+- **Governance isolation:** All changes are authored in an isolated Decapod worktree with per-file checkpoints and validated via `decapod validate` before PR publication.
+
+## Acceptance Criteria
+
+- [x] Study F (`native_vs_model_mediated`) is pre-registered in `docs/native-integration-protocol.md` and `docs/protocol-manifest.json` without disturbing Studies A–E.
+- [x] `artifact/schemas/native-integration-run.schema.json` and `native-integration-report.schema.json` enforce arm/mechanism/boundary stratification, all 6 scenario classes, exact version pins, anti-inflation rules, and falsifier structure.
+- [x] `artifact/scripts/evaluate_native_integration.py` and `artifact/tests/test_native_integration.py` verify positive matched 3-arm synthetic dry-run and all negative controls.
+- [ ] Live `pilot` and `empirical` Study F observations (explicitly pending future authorized execution after protocol freeze; never fabricated).
+
+## Epistemic Custody
+
+- **Measured facts:** `make check` validates 1 task package, 546 synthetic run records across Studies A–F, 1 observational Study E snapshot, 13 unit tests (`test_study_boundaries.py` + `test_native_integration.py`), JSON syntax, and static site HTML.
+- **Unresolved empirical obligations:** Live model executions across matched hosts remain pending (`confirmatory_execution_authorized = false`, `native_integration_execution_authorized = false`).
+
+<!-- decapod:declared-capabilities:start -->
+
+## Declared Capability Surfaces
+
+These declarations select authoring and proof obligations; they do not attest implemented runtime guarantees.
+
+- `authentication`
+- `background-processing`
+- `event-driven`
+- `external-integrations`
+- `infrastructure-management`
+- `persistent-state`
+- `public-api`
+- `secrets-handling`
+
+<!-- decapod:declared-capabilities:end -->
+
+<!-- decapod:codebase-contract:start -->
+
+## Codebase Contract Snapshot
+
+- Tracked significant codebase files: 25 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (18), `lab-example/` (3)
+- Core modules: 0 | Workflows: 2 | Integration targets: 0
+<!-- decapod:codebase-contract:end -->
+
+<!-- decapod:codebase-attestation:start -->
+
+## Codebase Attestation
+
+- Repository signal fingerprint: `466cf8c5fe909417ac00c3bc1ce1f89e7c36a5226c9190aaccbd3793bd751653`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
+- Refreshed from the current codebase by `decapod rpc --op specs.refresh`
+<!-- decapod:codebase-attestation:end -->

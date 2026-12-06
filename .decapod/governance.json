@@ -1,0 +1,1120 @@
+{
+  "schema_version": "1.0.0",
+  "baseline": {
+    "accepted_commit": "91c1fac2cdaad8a6df623e746f60c975fe358f3a"
+  },
+  "change": {
+    "id": "change_01M92VA1KWCNM0PZSHQHKXGQXB",
+    "base_commit": "91c1fac2cdaad8a6df623e746f60c975fe358f3a",
+    "target_base": "origin/main"
+  },
+  "claims": {
+    "claim-study-f-protocol-and-guards": {
+      "statement": "Study F pre-registers matched baseline/CLI/host-native arms across six mandatory scenario classes with schema and script guards that fail closed on mixed data_kind, blocked-as-success inflation, false success, and unimproved or weaker native governance.",
+      "falsifier": "Any mixed synthetic_fixture/pilot/empirical dataset passes aggregation, any blocked/budget_exhausted/unrelated-green run is counted as verified_complete, or native equal/worse burden or weaker governance fails to trigger falsifier_evaluation.falsified=true.",
+      "status": "supported",
+      "proof_refs": [
+        "artifact/scripts/evaluate_native_integration.py:synthetic-dry-run-ok",
+        "artifact/tests/test_native_integration.py:10-of-10-passed",
+        "make-check:13-tests-passed"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "ckpt-01-gitignore",
+      "summary": "chore(decapod): add .decapod/managed ignore rules for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:5004c73921e75e4d96eed1f231e12f2625c1f39f1ac251ec742d2613a53331f9",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-02-study-f-protocol",
+      "summary": "docs(study-f): add pre-registered native vs model-mediated governance protocol (#20)",
+      "input_digest": "sha256:3f93223a22c61fbfd88f8921aed6e2b9c98f0c3dce911c85f4d0e88733823138",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-03-protocol-manifest",
+      "summary": "docs(study-f): register Study F native_vs_model_mediated in protocol-manifest.json (#20)",
+      "input_digest": "sha256:f2bf7d751bff8568d86db42ddd55fb443d3b6a90da5289efb0c258a1847c63e6",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-04-interop-profile",
+      "summary": "docs(study-f): link dispatch topology vs governance semantics in interoperability profile (#20)",
+      "input_digest": "sha256:a43fcff81cb401b10ed08a2120988954bdec21e621be27c7d52856ae823972c4",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-05-experiment-plan",
+      "summary": "docs(study-f): add Study F and RQ13 to empirical experiment plan (#20)",
+      "input_digest": "sha256:a12d5fdda7d42198f2b9d0f5799847dd41c484e1df5f042b1fdd611aebc2aa15",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-06-claim-matrix",
+      "summary": "docs(study-f): document Study F claim boundaries and microbenchmark/adoption exclusions (#20)",
+      "input_digest": "sha256:fda462432d4cfce4723b5ae342bf998d7291d38a55ffc5796341df2b17e897ff",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-07-run-schema",
+      "summary": "feat(schema): add Study F native-integration-run.v1 JSON Schema (#20)",
+      "input_digest": "sha256:a54145fb161676e34d789dd6c4282303bcaf085886f0f57d25a6cffe27c1bc2e",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-08-report-schema",
+      "summary": "feat(schema): add Study F native-integration-report.v1 JSON Schema (#20)",
+      "input_digest": "sha256:116c70c939aaf8d2095acd2a6cd215bc85ffb0ea68817ca4385dcd291cf8a1f6",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-09-evaluator-script",
+      "summary": "feat(harness): add fail-closed Study F verifier and falsifier evaluator (#20)",
+      "input_digest": "sha256:1447e19dd9e55089b6c75655349d4f5210ee6a8e144f32c8312fd9d9b4f35b21",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-10-validate-artifact",
+      "summary": "feat(harness): integrate Study F validation into validate_artifact.py (#20)",
+      "input_digest": "sha256:d023ddc8aa41721733ab2300c617c13d64d9d238efa030846151ab752002f0a1",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-11-synthetic-fixture",
+      "summary": "test(fixtures): add matched 3-arm synthetic_fixture dry-run bundle for Study F (#20)",
+      "input_digest": "sha256:4c6117c7605872efd837e2b4776fa92d1bc12123fba149e776dbe19c8a6f86ba",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-12-unit-tests",
+      "summary": "test(study-f): add deterministic positive and negative-control unit tests (#20)",
+      "input_digest": "sha256:f5543504b175ca51eaf279aa8fa3fcf28672f29938572db140bd2ca6e2af3389",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-13-artifact-readme",
+      "summary": "docs(artifact): document Study F fixtures and protocol in artifact README (#20)",
+      "input_digest": "sha256:9a6a8b711e5b4a496c7d5d7e423cec36dbb9b5568bc62160f426f8141f3e24fc",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-14-scripts-readme",
+      "summary": "docs(artifact): document evaluate_native_integration.py in scripts README (#20)",
+      "input_digest": "sha256:8439b37dad8874ad07c3c63f0979dc00d9b52e16e29a5c7b1c85e07a419ec24c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-15-spec-readme",
+      "summary": "docs(specs): author repository-grounded living specs README for Studies A-F (#20)",
+      "input_digest": "sha256:ef0290770a6c95b7c7247ee58856c34045a3c5e1a8234a717f39d654c460f028",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-16-spec-intent",
+      "summary": "docs(specs): author Study F intent, scope, and empirical honesty non-goals (#20)",
+      "input_digest": "sha256:ea50d40266567b9dec44a906787a30708cc8e0b8beafd0ae18a60fb7d46ecdb4",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-17-spec-arch",
+      "summary": "docs(specs): author Study F verification architecture and ADRs (#20)",
+      "input_digest": "sha256:b11292bc849a2c2738625fa07285e6461f72bfc6ffa63f7f6b9acf71c23a551a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-18-spec-interfaces",
+      "summary": "docs(specs): author Study F schema and CLI verification contracts (#20)",
+      "input_digest": "sha256:71b7bfc91dbcc15f0eb59e47445ff461b1a69be8a4e47f1b85a65f05d578a02e",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-19-spec-validation",
+      "summary": "docs(specs): author Study F validation gates and negative-control matrix (#20)",
+      "input_digest": "sha256:22d570e4947b3eb618be6c777acd3d7eb3a72419e591428522890ee197bd7555",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-20-spec-semantics",
+      "summary": "docs(specs): author Study F anti-inflation and falsifier semantics (#20)",
+      "input_digest": "sha256:b52c0b9a2a4287db82b759b2f38733eb5a9723fabc91cd8988b66a65f9efccfb",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-21-spec-operations",
+      "summary": "docs(specs): author reproducible verification operations and CI boundaries (#20)",
+      "input_digest": "sha256:8354b9a94c986db286c3ed65d56cc50d2bf6d9d608d38c10f4e5de7c5377862b",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-22-spec-security",
+      "summary": "docs(specs): author research integrity threat model and trust boundaries (#20)",
+      "input_digest": "sha256:9c063b44fff32ba832b3ce885252478f8797a66c27ca12355613e651bb9d171c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-23-decapod-config",
+      "summary": "chore(decapod): configure repo.pr-readiness.v1 local proof contract for Study A-F (#20)",
+      "input_digest": "sha256:4d8f9fc809cef76cb998d3ce70fe775175043ae49f65d4117e19f6d571a812f4",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-24-decapod-override",
+      "summary": "chore(decapod): refresh OVERRIDE.md anchors for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:983744f0a9eb0da0e1270540042ff196aa92adabc444f72f79c8566c047ab336",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-25-dockerfile",
+      "summary": "chore(decapod): pin managed Dockerfile.decapod for release 0.171.0 (#20)",
+      "input_digest": "sha256:a16870c944e73e633940bd4f30d84232f10fbd7132361cbe0134363e55e0e735",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-26-specs-manifest",
+      "summary": "chore(decapod): record refreshed living-specs and entrypoint manifest (#20)",
+      "input_digest": "sha256:99b3bb9908b1d7af141147257ed2421bdede561a3c2efba7f479841c05c80959",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-27-agents-md",
+      "summary": "chore(decapod): refresh AGENTS.md entrypoint for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:a9f661a58d2ab89b21cdbacdd4acc78a2681327287b9e9db1826bd0c498de66b",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-28-claude-md",
+      "summary": "chore(decapod): refresh CLAUDE.md entrypoint for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:b2871bf425a8c2730ecc62a0d31e5e103ab0a3ba42e9c84c83412f63cb598d39",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-29-gemini-md",
+      "summary": "chore(decapod): refresh GEMINI.md entrypoint for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:b6430498b8ab9037ca4ab8c44dab177faa86a9f733ce7e0c9e95390d316eff6f",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-30-codex-md",
+      "summary": "chore(decapod): refresh CODEX.md entrypoint for Decapod 0.171.0 (#20)",
+      "input_digest": "sha256:182ca61000498b4c1ba5c6e2964d4be00c2049a2e99e18c3e40f5edb3a675895",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-31-readme-badge",
+      "summary": "chore(decapod): update Decapod version badge in README.md (#20)",
+      "input_digest": "sha256:1c327f01d19c91dc2b22cbc238f45ab401407d0ca029bb41e04e1ffd0a7b2b41",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-32-retire-legacy-plan",
+      "summary": "chore(decapod): retire legacy plan.json migrated into .decapod/governance.json (#20)",
+      "input_digest": "sha256:1c327f01d19c91dc2b22cbc238f45ab401407d0ca029bb41e04e1ffd0a7b2b41",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-33-config-sorted-commands",
+      "summary": "fix(decapod): sort proof commands and update reviewed_commands_digest (#20)",
+      "input_digest": "sha256:eb6b7b311b8f6d4b631581cdcee565c0252b24ac3e55180e59be813f639cda4a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-34-spec-intent-constraints",
+      "summary": "fix(specs): add required Constraints section to INTENT.md (#20)",
+      "input_digest": "sha256:08f22443a17045d7186c99186327d981704dd47b0a1f2271bef15577460e9bb2",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-35-spec-arch-sections",
+      "summary": "fix(specs): add required architecture section groups to ARCHITECTURE.md (#20)",
+      "input_digest": "sha256:f870f1a4b88361e7d4ecd2fbaba534e4adec44f9b7b57f9ec6ea3834e1b42329",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-36-spec-interfaces-sections",
+      "summary": "fix(specs): add required contract and failure sections to INTERFACES.md (#20)",
+      "input_digest": "sha256:84006f16a1dbfdffae4c245ae4335a7a1b65ebe550bd60c39ea604904b1a962a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-37-spec-operations-sections",
+      "summary": "fix(specs): add required SLO, monitoring, and incident sections to OPERATIONS.md (#20)",
+      "input_digest": "sha256:0b664c58750a9254284950de73d8e02062d8ec73c5571a23fe73babb5f2edad5",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-38-spec-security-sections",
+      "summary": "fix(specs): add required threat model, authz, and classification sections to SECURITY.md (#20)",
+      "input_digest": "sha256:cc99ab4bdc1b10813a2d2d5e36356efeee45bb9bb27ac6eedc2c1d5ca0d789d1",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-39-spec-semantics-sections",
+      "summary": "fix(specs): add required state machine and invariants headings to SEMANTICS.md (#20)",
+      "input_digest": "sha256:0d1898584d612cd1e180faca4530501371d0600b9e5ec7aba84b940a577fea61",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-40-spec-validation-sections",
+      "summary": "fix(specs): add required proof surfaces and promotion gate sections to VALIDATION.md (#20)",
+      "input_digest": "sha256:3cee5688817f43a3a7a3c63bf2605a93acaa17ff5e05ac73aa5eac353e8692a3",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-41-specs-manifest-refresh",
+      "summary": "chore(specs): update .manifest.json after living-spec section repairs (#20)",
+      "input_digest": "sha256:57773360d216b6f623a3b25aaedea28a0114b5719a4357dcb52ab9d3a0ae6781",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-42-spec-arch-direction",
+      "summary": "fix(specs): add Direction, Current Facts, and Delivery Plan sections to ARCHITECTURE.md (#20)",
+      "input_digest": "sha256:9f9131aaf3bda968848529d38d27ee74bbe067a5ca853f0b426f82d09ca69f7a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-43-manifest-arch-refresh",
+      "summary": "chore(specs): refresh .manifest.json after ARCHITECTURE.md update (#20)",
+      "input_digest": "sha256:a4a8cfdd82583a231069063b27cf05c7a3abb713061c2850fa02934afa953dd4",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-44-spec-reviews",
+      "summary": "chore(governance): record content-bound spec reviews for INTERFACES, ARCHITECTURE, and SECURITY (#20)",
+      "input_digest": "sha256:14d5e4e4103ecf1a05fdec6bd5766f53f5ff950391f783b5c8a17a83d3bc8f8d",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-45-config-python3-basename",
+      "summary": "fix(decapod): align linux-x86_64 execution program basename with python3 command (#20)",
+      "input_digest": "sha256:09df5478f814c17b91f2a3e6c45ef127caa550c60b48995a1ca752fb2788c7a4",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-46-manifest-config-refresh",
+      "summary": "chore(specs): refresh .manifest.json after config.toml update (#20)",
+      "input_digest": "sha256:c500b0a9c6970880889e7acb3a55a0474af51584799027c59b8b8b61eccacf0c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-47-test-sys-executable",
+      "summary": "fix(tests): use sys.executable in Study F CLI subprocess tests for hermetic runs (#20)",
+      "input_digest": "sha256:316224df406afb4c106e95381e097740a2cfeb4e20553ef85e8b5b5c1ee6acd5",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-48-config-unit-tests-path",
+      "summary": "fix(decapod): set explicit PATH=/usr/bin:/bin for hermetic unit-tests execution (#20)",
+      "input_digest": "sha256:88cd944dfdfeb6e0cf82704f5b799a9dcb922d87b138a95db421182c2c30397a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-49-spec-attest-arch",
+      "summary": "chore(specs): refresh codebase attestation in ARCHITECTURE.md (#20)",
+      "input_digest": "sha256:ec0f66004201bd75ee566738e57f445beb84fe5c09fe29924f4da60f552a51ee",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-50-spec-attest-intent",
+      "summary": "chore(specs): refresh codebase attestation in INTENT.md (#20)",
+      "input_digest": "sha256:6a449479b017de66476d52b4222fe300f975b7663f1001009007a2292647c03e",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-51-spec-attest-interfaces",
+      "summary": "chore(specs): refresh codebase attestation in INTERFACES.md (#20)",
+      "input_digest": "sha256:ba3c30cc3144fd6dfa070c60d141f266dce21c6d8e2e3a650ccd9a26a7454fb3",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-52-spec-attest-operations",
+      "summary": "chore(specs): refresh codebase attestation in OPERATIONS.md (#20)",
+      "input_digest": "sha256:72e6807deceb195446de91731be39cd11c6786b457cf2f4675a5e8cee85074f7",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-53-spec-attest-readme",
+      "summary": "chore(specs): refresh codebase attestation in README.md (#20)",
+      "input_digest": "sha256:19d4044459b838f30f76ef7a9d7ceb12543d6549e74ff6ec2cb5723a4b9d121d",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-54-spec-attest-security",
+      "summary": "chore(specs): refresh codebase attestation in SECURITY.md (#20)",
+      "input_digest": "sha256:f8098c146edca0b3baa68542c63770884e01485fc4bddf6967de080b862b3a5e",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-55-spec-attest-semantics",
+      "summary": "chore(specs): refresh codebase attestation in SEMANTICS.md (#20)",
+      "input_digest": "sha256:5c8d19e25690673b96fa7899ca78513658a8c1b88054728c945710fa6560ce7f",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-56-spec-attest-validation",
+      "summary": "chore(specs): refresh codebase attestation in VALIDATION.md (#20)",
+      "input_digest": "sha256:b34e8e0a39c8e2b2b23e72feda8c927d545e2d2fed0bb73447242d4e77078f94",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-57-manifest-hermetic-refresh",
+      "summary": "chore(specs): refresh .manifest.json after hermetic test and config update (#20)",
+      "input_digest": "sha256:c11ea3bde143b4ace3f45b24b8d6486e4a57ec24443a68713bb5aceef9e69739",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-58-spec-reviews-post-attest",
+      "summary": "chore(governance): refresh content-bound spec reviews after attestation update (#20)",
+      "input_digest": "sha256:6e9119bc96fe115ebb88405f31ab74f91d667fc33c95b283ee8f2895ef196fbe",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-59-hermetic-config-toml",
+      "summary": "fix(hermetic): update .decapod/config.toml for clean-env native proof execution (#20)",
+      "input_digest": "sha256:ee8fe3f31533aef27ea0c65386680c08a8bdb609a8e214c8b801d19f98e1db4f",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-60-hermetic--manifest-json",
+      "summary": "fix(hermetic): update .decapod/managed/.manifest.json for clean-env native proof execution (#20)",
+      "input_digest": "sha256:d5e221785b096b502cbcd78bf0697f34263e77852a2e5cf82d751ae458810f97",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-61-hermetic-architecture-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/ARCHITECTURE.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:c9c7bf68427b9eea536499020a37a40b4647c241ce139bdc7aa2b7520e0545bf",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-62-hermetic-intent-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/INTENT.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:9f1041d441267dbbad5887a549b294b98521a840f51d2880a29db61722877df7",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-63-hermetic-interfaces-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/INTERFACES.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:8c9ebe238a40ea2741b91d29fa0d369f323ddd13c5314e03f6436e4faca11ac5",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-64-hermetic-operations-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/OPERATIONS.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:4b1c41529be07d487e2fbe4d5a0eb8463610bf6f5dffa4c3ff594c6285670d3c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-65-hermetic-readme-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/README.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:5a8e0e7fb42c61a17f3cfbb8f6fef806515231b83e960e98b83648b54404ac2f",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-66-hermetic-security-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/SECURITY.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:709252158c70b7a2d2a46c52155b4b4bcbe76686c644accd5a4e8d3f59b7777b",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-67-hermetic-semantics-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/SEMANTICS.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:5e312d88be3de0fa9e3627be2b4d6f4d2cd2ac447bf09c8f6761e98c208b122f",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-68-hermetic-validation-md",
+      "summary": "fix(hermetic): update .decapod/managed/specs/VALIDATION.md for clean-env native proof execution (#20)",
+      "input_digest": "sha256:0c984b7432c4492d84b1844e1b191e8f681b4701f9d403d114ad1d71d6b6301c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-69-hermetic-test_study_boundaries-py",
+      "summary": "fix(hermetic): update artifact/tests/test_study_boundaries.py for clean-env native proof execution (#20)",
+      "input_digest": "sha256:01e6cd8954d2ddaa76fa613bce52ec72f17ef2b34d7a0f5578809c778d5dd280",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-70-spec-reviews-final",
+      "summary": "chore(governance): confirm final content-bound spec reviews (#20)",
+      "input_digest": "sha256:beef78525d12cd89e18cd64e7bb7c13652dee665273741edfff7405db8bafbf2",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-71-ci-config-toml",
+      "summary": "fix(ci): update .decapod/config.toml for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:9c091e82f9b485605775cc5eaa1bbf808b6e136a885f5353529d9b572667626d",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-72-ci--manifest-json",
+      "summary": "fix(ci): update .decapod/managed/.manifest.json for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:fd18c3578b8a321444f4d3672cbe2aa34722fe85d7e5d6018a5efb9ffc59d3f1",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-73-ci-architecture-md",
+      "summary": "fix(ci): update .decapod/managed/specs/ARCHITECTURE.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:76a3991a8508de5b873903c906acc8122bd3b825a5d64add45f886b54577ab98",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-74-ci-intent-md",
+      "summary": "fix(ci): update .decapod/managed/specs/INTENT.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:900f5ac409fa94686b482bab4c47aea67002c01c09983b513eeebeb4eb65d7df",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-75-ci-interfaces-md",
+      "summary": "fix(ci): update .decapod/managed/specs/INTERFACES.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:ab611c715928eb3072f5c98f25ef8808c81945e6414c2e768d0adae894ac5418",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-76-ci-operations-md",
+      "summary": "fix(ci): update .decapod/managed/specs/OPERATIONS.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:8afea9ad32ea03fa8fcfaf86c124236762c61d950cd6e1fce96c35aedce37564",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-77-ci-readme-md",
+      "summary": "fix(ci): update .decapod/managed/specs/README.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:0811ad882057a77702c48977ba594baeccc6470f641f0f4bd79b10ac49fceb98",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-78-ci-security-md",
+      "summary": "fix(ci): update .decapod/managed/specs/SECURITY.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:b57bbbc4c491a62d24a8e90594e5baa2a6c1437941aa223e65faf5b132992804",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-79-ci-semantics-md",
+      "summary": "fix(ci): update .decapod/managed/specs/SEMANTICS.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:ef21199c269f07ddc499e48581a85367d4771b731d97a69e8c54619961212477",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-80-ci-validation-md",
+      "summary": "fix(ci): update .decapod/managed/specs/VALIDATION.md for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:9676c961f6a3b866263534819a43f8d10cc76f2b116376d1603cf5ae0a4cfac5",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-81-ci-decapod-validate-yml",
+      "summary": "fix(ci): update .github/workflows/decapod-validate.yml for pinned Decapod 0.171.0 and immutable CI change context (#20)",
+      "input_digest": "sha256:debe202f4c92a441896a93bf3aa4c0a3291304b2de7b1db3049018360665e9d2",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-82-ci-spec-reviews",
+      "summary": "chore(governance): confirm spec reviews after decapod-validate.yml CI repair (#20)",
+      "input_digest": "sha256:117847095f7ff2888b7951393264212f2db14f586ae02f7ad49180f75eea631c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-83-bind-ci-task",
+      "summary": "chore(governance): bind active CI-repair task cicd_01m92xsdgkd5gatw to trajectory (#20)",
+      "input_digest": "sha256:acce4bd72ad07b3b341bf47142835e05806953b6dd47d5db7ed8f9a330b6073d",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-84-bind-plan-ci-task",
+      "summary": "chore(governance): bind active CI-repair task cicd_01m92xsdgkd5gatw to plan and re-approve (#20)",
+      "input_digest": "sha256:d53e02c61062e0c986d28cbd487814db35b87a055e7af98026f9c5c6cd15c6de",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-85-ci-base-branch-config",
+      "summary": "fix(ci): set repo.base_branch=main and reconcile reviewed_sources_digest in .decapod/config.toml (#20)",
+      "input_digest": "sha256:b69ff3017d5674ac437ad8793eea507646a880d846c21ae5a14832cba8a53a3a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-86-ci-fetch-base-ref-workflow",
+      "summary": "fix(ci): fetch origin base branch ref in decapod-validate.yml so CI_CHANGE_CONTEXT_INVALID resolves origin/main (#20)",
+      "input_digest": "sha256:bf4e1f6239dc69ccb61a15adbc16da6f60ab0d1aed0cee87fe62020154b33435",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-87-ci-operations-spec",
+      "summary": "docs(specs): update OPERATIONS.md CI workflow prose and attestation for origin/main fetch (#20)",
+      "input_digest": "sha256:42ee5cf2ae673089b25f990a1b2c22afac35f5d108bcfcb455e789051fa0a66c",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-88-ci-architecture-spec",
+      "summary": "fix(ci): refresh ARCHITECTURE.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:447d1b39461f7e4f8a314376271e905db168640d8adf4a10abf3b74839d8f43e",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-89-ci-intent-spec",
+      "summary": "fix(ci): refresh INTENT.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:60a99fa7d662b44c0842645c6341d9b114be170c0b47cd4ad38d4f5f417a2276",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-90-ci-interfaces-spec",
+      "summary": "fix(ci): refresh INTERFACES.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:c920bcae2c86dcaec7b7f1c465f720761afc0d43b2ab300e5a8a83323e997027",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-91-ci-readme-spec",
+      "summary": "fix(ci): refresh README.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:daf1cd0677830d893cd4c78bc5e96ccfafab704d4ec2182cc9eeb718d02c9f93",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-92-ci-security-spec",
+      "summary": "fix(ci): refresh SECURITY.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:41bc098589a171c2ff1633e353c6c828cda715c47b3d3214c98fe28a5dd7d134",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-93-ci-semantics-spec",
+      "summary": "fix(ci): refresh SEMANTICS.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:721581fc0b332d41580b1a6227bb0bf064ade368dca4eb7ec9edc56e5d96d225",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-94-ci-validation-spec",
+      "summary": "fix(ci): refresh VALIDATION.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:68fb96e29ad72c8080de7cfb0ff73e4f587cc303a1437b22017ffe84cec75ea3",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-95-ci-manifest",
+      "summary": "fix(ci): update .decapod/managed/.manifest.json after CI base-ref repair (#20)",
+      "input_digest": "sha256:e72c7401c5734bd95fe6fe45d23807f5daec493e07aac7a80f6285729172903e",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    },
+    {
+      "id": "ckpt-96-ci-governance-sync",
+      "summary": "chore(governance): confirm spec reviews and bind CI base-ref repair task bugs_01m95fw9qstxzwgv (#20)",
+      "input_digest": "sha256:f22ae4c69b9876c3ccdbf1704c3efca631d26a3af8f82791112c44e3c3dda682",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
+    }
+  ],
+  "intents": {
+    "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB": {
+      "acceptance_criteria": [],
+      "assumptions": [],
+      "boundaries": [
+        "Current claimed task and isolated work branch"
+      ],
+      "constraints": [
+        "root"
+      ],
+      "created_sequence": 1,
+      "id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+      "instruction_origin": {
+        "source_ref": "caller:unverified"
+      },
+      "out_of_scope": [],
+      "proof_requirements": [],
+      "raw_intent": "Specify and falsify native vs model-mediated governance integration (#20)",
+      "refined_intent": "Specify and falsify native vs model-mediated governance integration (#20)",
+      "status": "refined",
+      "updated_sequence": 3
+    }
+  },
+  "sections": {
+    "plan": {
+      "constraints": {
+        "file_touch_budget": null,
+        "forbidden_paths": []
+      },
+      "deferred_questions": [],
+      "human_questions": [],
+      "intent": "Extend the research protocol, JSON schemas, reproducibility harness, and unit tests with pre-registered Study F (native_vs_model_mediated) comparing static-instruction baseline, model-mediated CLI/RPC, and stratified host-native invocation while preserving strict synthetic_fixture vs pilot/empirical boundaries and explicit falsifiers.",
+      "phases": [],
+      "proof_hooks": [
+        "make check",
+        "python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture",
+        "decapod validate"
+      ],
+      "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "Confirmed content-bound spec review after setting repo.base_branch=main, fetching origin base ref in decapod-validate.yml, and updating OPERATIONS.md CI workflow prose.",
+          "reviewed_code_fingerprint": "466cf8c5fe909417ac00c3bc1ce1f89e7c36a5226c9190aaccbd3793bd751653",
+          "spec_material_hash": "1a05abd1c60bf753111921dde1e2469b2b93d718de25960c625440b043508aac"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "Confirmed content-bound spec review after setting repo.base_branch=main, fetching origin base ref in decapod-validate.yml, and updating OPERATIONS.md CI workflow prose.",
+          "reviewed_code_fingerprint": "466cf8c5fe909417ac00c3bc1ce1f89e7c36a5226c9190aaccbd3793bd751653",
+          "spec_material_hash": "77ae972b33af7e0b4aca28a7e09e5e29ce169ad1f7c764e197efc085c1653a6e"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "Confirmed content-bound spec review after setting repo.base_branch=main, fetching origin base ref in decapod-validate.yml, and updating OPERATIONS.md CI workflow prose.",
+          "reviewed_code_fingerprint": "466cf8c5fe909417ac00c3bc1ce1f89e7c36a5226c9190aaccbd3793bd751653",
+          "spec_material_hash": "fc18ea310ca8c982c8b624422d89d6d96e30b15c67c4a876e87bb76806c72e86"
+        }
+      ],
+      "state": "APPROVED",
+      "stop_conditions": [],
+      "title": "Specify and falsify native vs model-mediated governance integration (#20)",
+      "todo_ids": [
+        "bugs_01m95fw9qstxzwgv"
+      ],
+      "unknowns": [],
+      "unresolved_contradictions": [],
+      "updated_at": "1796555014Z"
+    },
+    "trajectory": {
+      "active_boundaries": [
+        "Current claimed task and isolated work branch"
+      ],
+      "artifact_hash": "sha256:cabc006aacdbeea72ed6ab5b843b437f358410837969fbfb4c0ea416bd72b20a",
+      "checks": [
+        {
+          "name": "ci-base-ref-repair",
+          "status": "passed"
+        },
+        {
+          "name": "ci-workflow-repair",
+          "status": "passed"
+        },
+        {
+          "name": "make-check",
+          "status": "passed"
+        },
+        {
+          "name": "pre-build-validate",
+          "status": "passed"
+        },
+        {
+          "name": "study-f-synthetic-dry-run",
+          "status": "passed"
+        },
+        {
+          "name": "study-f-unit-tests",
+          "status": "passed"
+        }
+      ],
+      "current_phase": "verification",
+      "custody": {
+        "events": [
+          {
+            "event_id": "event:2",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "created",
+            "sequence": 2
+          },
+          {
+            "event_id": "event:3",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "refined",
+            "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M92VA1R3WW024V7CX4M1WEMR",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01M92VA1R3WW024V7CX4M1WEMR",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01M92VA1R3WW024V7CX4M1WEMR",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
+          },
+          {
+            "detail": "trajectory:branch_01M92VA1R3WW024V7CX4M1WEMR",
+            "event_id": "event:7",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "trajectory_step_recorded",
+            "sequence": 7
+          }
+        ],
+        "knowledge_candidates": [],
+        "next_sequence": 7,
+        "schema_version": "1.1.0",
+        "trajectories": {
+          "branch_01M92VA1R3WW024V7CX4M1WEMR": {
+            "evidence_only": true,
+            "id": "branch_01M92VA1R3WW024V7CX4M1WEMR",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  ".decapod/config.toml",
+                  "Makefile",
+                  "docs/protocol-manifest.json",
+                  "docs/agent-governance-interoperability.md",
+                  "docs/experiment-plan.md",
+                  "docs/implementation-claim-matrix.md",
+                  "artifact/scripts/validate_artifact.py",
+                  "artifact/tests/test_study_boundaries.py"
+                ],
+                "proof_refs": [],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              },
+              {
+                "action": "verification",
+                "command": "make check",
+                "custody_event_id": "event:5",
+                "observations": [
+                  "docs/native-integration-protocol.md",
+                  "docs/protocol-manifest.json",
+                  "docs/agent-governance-interoperability.md",
+                  "docs/experiment-plan.md",
+                  "docs/implementation-claim-matrix.md",
+                  "artifact/schemas/native-integration-run.schema.json",
+                  "artifact/schemas/native-integration-report.schema.json",
+                  "artifact/scripts/evaluate_native_integration.py",
+                  "artifact/scripts/validate_artifact.py",
+                  "artifact/fixtures/native-integration/synthetic-matched-3arm.json",
+                  "artifact/tests/test_native_integration.py",
+                  "artifact/README.md",
+                  "artifact/scripts/README.md",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  ".decapod/managed/specs/SEMANTICS.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/SECURITY.md",
+                  ".decapod/managed/specs/README.md",
+                  "make check: validated 1 task package, 546 synthetic run records, 1 observational record, 13 unit tests OK, JSON syntax OK, site HTML 21 ids / 24 links OK",
+                  "test_native_integration.py: 10/10 positive and negative control tests passed",
+                  "evaluate_native_integration.py: matched 3-arm synthetic_fixture dry-run emitted native-integration-report.v1 with is_empirical_observation=false"
+                ],
+                "proof_refs": [
+                  "make-check",
+                  "study-f-unit-tests",
+                  "study-f-synthetic-dry-run",
+                  "pre-build-validate"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "validation_findings": [
+                  "Live pilot and empirical Study F model runs remain pending future protocol freeze and authorization; checked-in fixtures are strictly synthetic_fixture non-observations"
+                ]
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:6",
+                "observations": [
+                  ".github/workflows/decapod-validate.yml",
+                  "Pinned decapod 0.171.0 --locked, fetch-depth: 0, make check, and CHANGE_EVENT/CHANGE_BASE/CHANGE_HEAD context in .github/workflows/decapod-validate.yml"
+                ],
+                "proof_refs": [
+                  "ci-workflow-repair"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 6,
+                "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:7",
+                "observations": [
+                  ".decapod/config.toml",
+                  ".github/workflows/decapod-validate.yml",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  "Added repo.base_branch=main to .decapod/config.toml, explicit origin base-branch fetch to .github/workflows/decapod-validate.yml, and updated OPERATIONS.md CI workflow prose; reconciled reviewed_sources_digest=sha256:c5b4d29dfd3128fed5f165172c357e7a01bd3325c2ef458c1283dd917966dde7"
+                ],
+                "proof_refs": [
+                  "ci-base-ref-repair"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 7,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
+      },
+      "declared_commands": [
+        "make check",
+        "python3 -B -m unittest artifact/tests/test_native_integration.py -v",
+        "python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture"
+      ],
+      "destination": "pull request",
+      "evidence": [
+        "Added repo.base_branch=main to .decapod/config.toml, explicit origin base-branch fetch to .github/workflows/decapod-validate.yml, and updated OPERATIONS.md CI workflow prose; reconciled reviewed_sources_digest=sha256:c5b4d29dfd3128fed5f165172c357e7a01bd3325c2ef458c1283dd917966dde7",
+        "Pinned decapod 0.171.0 --locked, fetch-depth: 0, make check, and CHANGE_EVENT/CHANGE_BASE/CHANGE_HEAD context in .github/workflows/decapod-validate.yml",
+        "evaluate_native_integration.py: matched 3-arm synthetic_fixture dry-run emitted native-integration-report.v1 with is_empirical_observation=false",
+        "make check: validated 1 task package, 546 synthetic run records, 1 observational record, 13 unit tests OK, JSON syntax OK, site HTML 21 ids / 24 links OK",
+        "test_native_integration.py: 10/10 positive and negative control tests passed"
+      ],
+      "inspected_files": [
+        ".decapod/config.toml",
+        "Makefile",
+        "artifact/scripts/validate_artifact.py",
+        "artifact/tests/test_study_boundaries.py",
+        "docs/agent-governance-interoperability.md",
+        "docs/experiment-plan.md",
+        "docs/implementation-claim-matrix.md",
+        "docs/protocol-manifest.json"
+      ],
+      "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+      "modified_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/README.md",
+        ".decapod/managed/specs/SECURITY.md",
+        ".decapod/managed/specs/SEMANTICS.md",
+        ".decapod/managed/specs/VALIDATION.md",
+        ".github/workflows/decapod-validate.yml",
+        "artifact/README.md",
+        "artifact/fixtures/native-integration/synthetic-matched-3arm.json",
+        "artifact/schemas/native-integration-report.schema.json",
+        "artifact/schemas/native-integration-run.schema.json",
+        "artifact/scripts/README.md",
+        "artifact/scripts/evaluate_native_integration.py",
+        "artifact/scripts/validate_artifact.py",
+        "artifact/tests/test_native_integration.py",
+        "docs/agent-governance-interoperability.md",
+        "docs/experiment-plan.md",
+        "docs/implementation-claim-matrix.md",
+        "docs/native-integration-protocol.md",
+        "docs/protocol-manifest.json"
+      ],
+      "next_transitions": [
+        "Refine plan and declare falsifiable checks"
+      ],
+      "repo_scope": [
+        "root"
+      ],
+      "run_id": "branch_01M92VA1R3WW024V7CX4M1WEMR",
+      "schema_version": "1.1.0",
+      "shortcut_risk_signals": [],
+      "task_id": "bugs_01m95fw9qstxzwgv",
+      "tool_calls": [],
+      "unresolved_assumptions": [
+        "Live pilot and empirical Study F model runs remain pending future protocol freeze and authorization; checked-in fixtures are strictly synthetic_fixture non-observations"
+      ]
+    }
+  },
+  "legacy_digests": {
+    ".decapod/governance/plan.json": "sha256:1bccaae0c74f878c4bd960468d0bfb39c3949d4fa38e7b3a0edde16d2b424d07"
+  }
+}

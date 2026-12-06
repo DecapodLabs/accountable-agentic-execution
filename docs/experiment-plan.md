@@ -59,12 +59,15 @@ Study A remains the primary CN-versus-DN walk-away comparison above. The followi
 | C — concurrent fleet | Can agents solve similar yet distinct concurrent problems with less duplication and integration repair? | separate branches/worktrees and normal issue descriptions | same task graph plus claims, semantic-overlap records, labels/categories, dependencies, context, events, proof/publication paths |
 | D — tool switching | Does project state survive a workbench change without transcript replay? | Study B control across a frozen workbench pair | Study B treatment across the same pair |
 | E — longitudinal case study | How extensively has Decapod been exercised in its own repository? | not a treatment comparison | repository-derived facts and separately labeled author testimony |
+| F — native vs. model-mediated integration | Does moving executable governance from model-mediated CLI/RPC into a trusted native host runtime improve accountable execution without altering Intent · Custody · Trajectory · Proof semantics? | `arm_baseline_static` (static instructions) and `arm_model_mediated_cli` (model-directed standalone CLI/RPC) under matched fixed controls | `arm_host_native_embedded` stratified by `pre_bundled_subprocess`, `in_process_native_library`, `cooperative_hook`, and `independently_enforced_tool_boundary` across six mandatory scenario classes |
 
 Studies B–D hold the model fixed before adding heterogeneous models as an external-validity extension. They capture source/destination session, workbench, and model; ownership transfer; handoff payload; context manifests; preserved/lost questions, dependencies, and proof state; duplicate reads/searches/commands/attempts; claim and workspace conflicts; integration and publication outcomes; human briefing; cost; and deviations.
 
 Study C is the central fleet-coherence test. Its task graph deliberately includes independent, dependent, and similar-but-distinct work that shares architecture, modules, tests, or publication boundaries without being duplicate tasks. It distinguishes duplicate task identity from semantic overlap, and direct mutation collisions from textual merge conflicts, semantic integration failures, and missing post-integration proof. Study E is `observational` and can never be aggregated with controlled pilot or empirical records. See `docs/fleet-coherence-protocol.md`.
 
-## 9. Fleet research questions
+Study F (`native_vs_model_mediated`) is a separate controlled integration-topology protocol that holds requested outcome, repository/base commit, accepted policy, authority scope, independent verifier, model/version, and finite run budget fixed across matched arms, separating confounded or `not_run` observations into descriptive-only reports. It explicitly distinguishes actual denied effects from narrated refusals, forbids counting budget stops, blocked/unsupported runs, or green unrelated checks as verified completion, separates isolated kernel/IPC latency from agent efficacy, and defines an integration-scoped falsifier. See `docs/native-integration-protocol.md`.
+
+## 9. Fleet and integration research questions
 
 - RQ7: cross-agent continuity and reorientation cost.
 - RQ8: duplicate-work prevention through custody.
@@ -72,3 +75,4 @@ Study C is the central fleet-coherence test. Its task graph deliberately include
 - RQ10: workbench/provider-independent continuation.
 - RQ11: project-owned versus conversation-owned memory.
 - RQ12: net coordination cost including governance overhead.
+- RQ13: native runtime invocation versus model-mediated CLI/RPC invocation burden and governance enforcement fidelity (Study F).

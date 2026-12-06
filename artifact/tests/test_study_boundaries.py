@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -28,7 +29,7 @@ class StudyBoundaryTests(unittest.TestCase):
             for path in FIXTURES.glob("*.json"):
                 (target / path.name).write_bytes(path.read_bytes())
             result = subprocess.run(
-                ["python3", str(VALIDATOR), "--input", str(target), "--study-id", "handoff_continuity", "--kind", "synthetic_fixture", "--evidence-class", "controlled"],
+                [sys.executable, str(VALIDATOR), "--input", str(target), "--study-id", "handoff_continuity", "--kind", "synthetic_fixture", "--evidence-class", "controlled"],
                 text=True,
                 capture_output=True,
             )
@@ -41,7 +42,7 @@ class StudyBoundaryTests(unittest.TestCase):
             source = FIXTURES / "synthetic-handoff.json"
             (target / source.name).write_bytes(source.read_bytes())
             result = subprocess.run(
-                ["python3", str(VALIDATOR), "--input", str(target), "--study-id", "handoff_continuity", "--kind", "synthetic_fixture", "--evidence-class", "controlled"],
+                [sys.executable, str(VALIDATOR), "--input", str(target), "--study-id", "handoff_continuity", "--kind", "synthetic_fixture", "--evidence-class", "controlled"],
                 text=True,
                 capture_output=True,
             )

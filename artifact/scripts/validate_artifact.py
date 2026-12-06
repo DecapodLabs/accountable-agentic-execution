@@ -5,7 +5,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import evaluate_native_integration as study_f
 
 
 def require(record: dict, keys: list[str], label: str) -> None:
@@ -41,6 +45,23 @@ def validate_runs(root: Path) -> tuple[int, set[str]]:
         record = json.loads(path.read_text())
         if "kind" not in record:
             raise SystemExit(f"{path}: run record has no kind; refusing ambiguous aggregation")
+        if record.get("schema_version") == "native-integration-bundle.v1":
+            try:
+                bundle_records = study_f.load_records_from_path(path)
+                study_f.evaluate_dataset(bundle_records, requested_data_kind=record["kind"])
+            except study_f.ValidationError as exc:
+                raise SystemExit(f"{path}: {exc}") from exc
+            kinds.add(record["kind"])
+            count += len(bundle_records)
+            continue
+        if record.get("schema_version") == "native-integration-run.v1":
+            try:
+                study_f.validate_run_record(record, label=str(path))
+            except study_f.ValidationError as exc:
+                raise SystemExit(str(exc)) from exc
+            kinds.add(record["kind"])
+            count += 1
+            continue
         require(record, ["schema_version", "kind", "run_id", "task_id", "substrate", "instruction_style", "prompt", "provenance", "outcome"], str(path))
         if record["kind"] in {"pilot", "empirical"}:
             require(record, ["study_id", "evidence_class", "repetition_index", "canonical_intent_id", "walk_away", "context_alignment", "convergence", "execution"], str(path))

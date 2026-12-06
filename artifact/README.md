@@ -1,6 +1,6 @@
 # Reproducible Research Artifact
 
-This directory contains the code, data contracts, scripts, and staged execution harness for the empirical research program in *"Intent, Custody, Trajectory, and Proof: Toward Accountable Execution in Agentic Software Engineering"*. Study A remains the primary one-shot walk-away comparison. Prospective Studies B–D cover handoff, concurrent fleets, and tool switching; Study E is observational dogfooding evidence. Checked-in controlled run records and summaries are explicitly `synthetic_fixture` records, not executions by an LLM or human reviewers.
+This directory contains the code, data contracts, scripts, and staged execution harness for the empirical research program in *"Intent, Custody, Trajectory, and Proof: Toward Accountable Execution in Agentic Software Engineering"*. Study A remains the primary one-shot walk-away comparison. Prospective Studies B–D cover handoff, concurrent fleets, and tool switching; Study E is observational dogfooding evidence; prospective Study F (`native_vs_model_mediated`) specifies and falsifies native runtime versus model-mediated CLI governance integration. Checked-in controlled run records and summaries are explicitly `synthetic_fixture` records, not executions by an LLM or human reviewers.
 
 ---
 
@@ -36,8 +36,9 @@ To achieve this, the artifact strictly adheres to the following principles:
 * **`scripts/`**: Automation scripts to run evaluations, collect metrics, and generate tables/figures.
 * **`results/`**: Parsed statistical results, generated tables, and plotting files.
 * **`fixtures/fleet/`**: Conspicuously synthetic Study B–D schema fixtures.
+* **`fixtures/native-integration/`**: Conspicuously synthetic Study F matched 3-arm dry-run fixtures (`data_kind: "synthetic_fixture"`).
 * **`observational/`**: Git-derived Study E snapshots with explicit non-causal boundaries.
 
-For the delegation design and staged execution rules, see [docs/delegation-protocol.md](../docs/delegation-protocol.md), [docs/fleet-coherence-protocol.md](../docs/fleet-coherence-protocol.md), [docs/human-intervention-protocol.md](../docs/human-intervention-protocol.md), and [docs/statistical-analysis-plan.md](../docs/statistical-analysis-plan.md). For commands, see [artifact/scripts/README.md](scripts/README.md).
+For the delegation design and staged execution rules, see [docs/delegation-protocol.md](../docs/delegation-protocol.md), [docs/fleet-coherence-protocol.md](../docs/fleet-coherence-protocol.md), [docs/native-integration-protocol.md](../docs/native-integration-protocol.md), [docs/human-intervention-protocol.md](../docs/human-intervention-protocol.md), and [docs/statistical-analysis-plan.md](../docs/statistical-analysis-plan.md). For commands, see [artifact/scripts/README.md](scripts/README.md).
 
 No fleet pilot or empirical run is authorized by these files. `capture_coordination.py` requires explicit real-run confirmation and frozen manifests; it does not launch or authorize a model. The inspected Decapod implementation basis and claim boundaries are recorded in [docs/implementation-claim-matrix.md](../docs/implementation-claim-matrix.md).
