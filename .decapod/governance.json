@@ -748,6 +748,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-92-ci-security-spec",
+      "summary": "fix(ci): refresh SECURITY.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:41bc098589a171c2ff1633e353c6c828cda715c47b3d3214c98fe28a5dd7d134",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
