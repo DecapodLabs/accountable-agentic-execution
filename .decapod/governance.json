@@ -692,6 +692,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-85-ci-base-branch-config",
+      "summary": "fix(ci): set repo.base_branch=main and reconcile reviewed_sources_digest in .decapod/config.toml (#20)",
+      "input_digest": "sha256:b69ff3017d5674ac437ad8793eea507646a880d846c21ae5a14832cba8a53a3a",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
