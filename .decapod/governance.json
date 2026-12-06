@@ -724,6 +724,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-89-ci-intent-spec",
+      "summary": "fix(ci): refresh INTENT.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:60a99fa7d662b44c0842645c6341d9b114be170c0b47cd4ad38d4f5f417a2276",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
