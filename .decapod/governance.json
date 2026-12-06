@@ -732,6 +732,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-90-ci-interfaces-spec",
+      "summary": "fix(ci): refresh INTERFACES.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:c920bcae2c86dcaec7b7f1c465f720761afc0d43b2ab300e5a8a83323e997027",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
