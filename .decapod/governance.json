@@ -772,6 +772,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-95-ci-manifest",
+      "summary": "fix(ci): update .decapod/managed/.manifest.json after CI base-ref repair (#20)",
+      "input_digest": "sha256:e72c7401c5734bd95fe6fe45d23807f5daec493e07aac7a80f6285729172903e",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
