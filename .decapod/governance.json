@@ -780,6 +780,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-96-ci-governance-sync",
+      "summary": "chore(governance): confirm spec reviews and bind CI base-ref repair task bugs_01m95fw9qstxzwgv (#20)",
+      "input_digest": "sha256:f22ae4c69b9876c3ccdbf1704c3efca631d26a3af8f82791112c44e3c3dda682",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
@@ -825,22 +833,22 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Confirmed content-bound spec review after pinning decapod-validate.yml to Decapod 0.171.0 with fetch-depth: 0 and immutable PR/push change context.",
-          "reviewed_code_fingerprint": "39a105f60dfc38122f949b8ef05c3abaac70578be4ec906fa36d4d2752695abe",
+          "reason": "Confirmed content-bound spec review after setting repo.base_branch=main, fetching origin base ref in decapod-validate.yml, and updating OPERATIONS.md CI workflow prose.",
+          "reviewed_code_fingerprint": "466cf8c5fe909417ac00c3bc1ce1f89e7c36a5226c9190aaccbd3793bd751653",
           "spec_material_hash": "1a05abd1c60bf753111921dde1e2469b2b93d718de25960c625440b043508aac"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Confirmed content-bound spec review after pinning decapod-validate.yml to Decapod 0.171.0 with fetch-depth: 0 and immutable PR/push change context.",
-          "reviewed_code_fingerprint": "39a105f60dfc38122f949b8ef05c3abaac70578be4ec906fa36d4d2752695abe",
+          "reason": "Confirmed content-bound spec review after setting repo.base_branch=main, fetching origin base ref in decapod-validate.yml, and updating OPERATIONS.md CI workflow prose.",
+          "reviewed_code_fingerprint": "466cf8c5fe909417ac00c3bc1ce1f89e7c36a5226c9190aaccbd3793bd751653",
           "spec_material_hash": "77ae972b33af7e0b4aca28a7e09e5e29ce169ad1f7c764e197efc085c1653a6e"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Confirmed content-bound spec review after pinning decapod-validate.yml to Decapod 0.171.0 with fetch-depth: 0 and immutable PR/push change context.",
-          "reviewed_code_fingerprint": "39a105f60dfc38122f949b8ef05c3abaac70578be4ec906fa36d4d2752695abe",
+          "reason": "Confirmed content-bound spec review after setting repo.base_branch=main, fetching origin base ref in decapod-validate.yml, and updating OPERATIONS.md CI workflow prose.",
+          "reviewed_code_fingerprint": "466cf8c5fe909417ac00c3bc1ce1f89e7c36a5226c9190aaccbd3793bd751653",
           "spec_material_hash": "fc18ea310ca8c982c8b624422d89d6d96e30b15c67c4a876e87bb76806c72e86"
         }
       ],
@@ -848,18 +856,22 @@
       "stop_conditions": [],
       "title": "Specify and falsify native vs model-mediated governance integration (#20)",
       "todo_ids": [
-        "cicd_01m92xsdgkd5gatw"
+        "bugs_01m95fw9qstxzwgv"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796468841Z"
+      "updated_at": "1796555014Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:2bc9b5a4a5c962cbd84c36cc1cb117d114fc8fa30eec8438696ff9589b5670db",
+      "artifact_hash": "sha256:cabc006aacdbeea72ed6ab5b843b437f358410837969fbfb4c0ea416bd72b20a",
       "checks": [
+        {
+          "name": "ci-base-ref-repair",
+          "status": "passed"
+        },
         {
           "name": "ci-workflow-repair",
           "status": "passed"
@@ -916,10 +928,17 @@
             "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
             "kind": "trajectory_step_recorded",
             "sequence": 6
+          },
+          {
+            "detail": "trajectory:branch_01M92VA1R3WW024V7CX4M1WEMR",
+            "event_id": "event:7",
+            "intent_id": "intent:change_01M92VA1KWCNM0PZSHQHKXGQXB",
+            "kind": "trajectory_step_recorded",
+            "sequence": 7
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 6,
+        "next_sequence": 7,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01M92VA1R3WW024V7CX4M1WEMR": {
@@ -1007,6 +1026,24 @@
                 ],
                 "sequence": 6,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:7",
+                "observations": [
+                  ".decapod/config.toml",
+                  ".github/workflows/decapod-validate.yml",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  "Added repo.base_branch=main to .decapod/config.toml, explicit origin base-branch fetch to .github/workflows/decapod-validate.yml, and updated OPERATIONS.md CI workflow prose; reconciled reviewed_sources_digest=sha256:c5b4d29dfd3128fed5f165172c357e7a01bd3325c2ef458c1283dd917966dde7"
+                ],
+                "proof_refs": [
+                  "ci-base-ref-repair"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 7,
+                "validation_findings": []
               }
             ]
           }
@@ -1019,6 +1056,7 @@
       ],
       "destination": "pull request",
       "evidence": [
+        "Added repo.base_branch=main to .decapod/config.toml, explicit origin base-branch fetch to .github/workflows/decapod-validate.yml, and updated OPERATIONS.md CI workflow prose; reconciled reviewed_sources_digest=sha256:c5b4d29dfd3128fed5f165172c357e7a01bd3325c2ef458c1283dd917966dde7",
         "Pinned decapod 0.171.0 --locked, fetch-depth: 0, make check, and CHANGE_EVENT/CHANGE_BASE/CHANGE_HEAD context in .github/workflows/decapod-validate.yml",
         "evaluate_native_integration.py: matched 3-arm synthetic_fixture dry-run emitted native-integration-report.v1 with is_empirical_observation=false",
         "make check: validated 1 task package, 546 synthetic run records, 1 observational record, 13 unit tests OK, JSON syntax OK, site HTML 21 ids / 24 links OK",
@@ -1069,7 +1107,7 @@
       "run_id": "branch_01M92VA1R3WW024V7CX4M1WEMR",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "cicd_01m92xsdgkd5gatw",
+      "task_id": "bugs_01m95fw9qstxzwgv",
       "tool_calls": [],
       "unresolved_assumptions": [
         "Live pilot and empirical Study F model runs remain pending future protocol freeze and authorization; checked-in fixtures are strictly synthetic_fixture non-observations"
