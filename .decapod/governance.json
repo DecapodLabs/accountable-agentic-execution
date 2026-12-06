@@ -740,6 +740,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-91-ci-readme-spec",
+      "summary": "fix(ci): refresh README.md codebase attestation after CI base-ref repair (#20)",
+      "input_digest": "sha256:daf1cd0677830d893cd4c78bc5e96ccfafab704d4ec2182cc9eeb718d02c9f93",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
