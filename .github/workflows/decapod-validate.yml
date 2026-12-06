@@ -28,6 +28,10 @@ jobs:
           if ! command -v decapod &> /dev/null; then
             cargo install decapod --version 0.171.0 --locked
           fi
+      - name: Fetch Base Branch Ref
+        run: |
+          BASE_BRANCH="${{ github.event.pull_request.base.ref || github.ref_name }}"
+          git fetch --no-tags origin "${BASE_BRANCH}:refs/remotes/origin/${BASE_BRANCH}"
       - name: Validate Research Artifact & Tests
         run: |
           make check

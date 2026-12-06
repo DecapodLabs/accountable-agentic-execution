@@ -700,6 +700,14 @@
       "proof_refs": [
         "make-check:13-tests-passed"
       ]
+    },
+    {
+      "id": "ckpt-86-ci-fetch-base-ref-workflow",
+      "summary": "fix(ci): fetch origin base branch ref in decapod-validate.yml so CI_CHANGE_CONTEXT_INVALID resolves origin/main (#20)",
+      "input_digest": "sha256:bf4e1f6239dc69ccb61a15adbc16da6f60ab0d1aed0cee87fe62020154b33435",
+      "proof_refs": [
+        "make-check:13-tests-passed"
+      ]
     }
   ],
   "intents": {
