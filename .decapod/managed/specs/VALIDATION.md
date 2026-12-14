@@ -16,7 +16,7 @@ Every research claim, schema invariant, and fail-closed boundary guard in `accou
 
 | Gate | Command | What It Proves |
 | --- | --- | --- |
-| Repository layout & artifact check | `make check` (`make artifact-check` + `make site-check`) | Validates task packages, all 546 Study A–F synthetic records, Study E observational boundary, segregated `artifact/pilot/` cohorts via fail-closed `validate_pilot()` when present, 13 deterministic unit tests (`test_study_boundaries.py` + `test_native_integration.py`), JSON syntax across `artifact/**/*.json` and `docs/protocol-manifest.json`, and `pages/index.html` integrity |
+| Repository layout & artifact check | `make check` (`make artifact-check` + `make site-check`) | Validates task packages, all 546 Study A–F synthetic records, Study E observational boundary, 36 segregated Study F `pilot` records across two versioned cohorts + 2 deterministic kernel/parity qualification reports under `artifact/pilot/`, 15 deterministic unit tests (`test_study_boundaries.py` + `test_native_integration.py`), JSON syntax across `artifact/**/*.json` and `docs/protocol-manifest.json`, and `pages/index.html` integrity |
 | Study F synthetic dry-run | `python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture` | Proves end-to-end matched 3-arm Study F parsing, 6-scenario coverage, kernel-overhead quarantine, and `native-integration-report.v1` emission |
 | Decapod governance readiness | `decapod validate` | Verifies `.decapod/config.toml` proof profile (`repo.pr-readiness.v1`, monotonic command contract + reconciled `reviewed_sources_digest`), non-circular dual-root verification when verifier/workflow sources change, `.decapod/governance.json`, material living-spec prose under `.decapod/managed/specs/*.md`, release-aligned `0.191.0` entrypoints/Dockerfile/workflow pin, checkpoints, and required local proof commands |
 
@@ -27,10 +27,11 @@ Every research claim, schema invariant, and fail-closed boundary guard in `accou
 | Governance journal & checkpoints | `.decapod/governance.json` | Plan, claims, trajectory evidence, and per-commit checkpoints |
 | Living-spec manifest | `.decapod/managed/.manifest.json` | SHA-256 digests of living specs and agent entrypoints |
 | Study F synthetic dry-run fixture | `artifact/fixtures/native-integration/synthetic-matched-3arm.json` | Deterministic non-observation input for harness verification |
+| Study F pre-freeze pilot cohorts & deterministic kernel/parity qualification | `artifact/pilot/native-integration/pilot-v4-released-binaries.json`, `pilot-v4-pincher-v031-process-parity.json`, `deterministic-kernel-qualification.json`, `deterministic-process-parity-v031.json` | Segregated `data_kind = "pilot"` (`descriptive_only`, `confounded = true`) 24-run `pincher 0.3.0` baseline (preserved untouched) + 12-run `pincher 0.3.1` process-parity requalification across `decapod 0.180.4` and `0.182.1`, plus 2 quarantined deterministic kernel/parity reports |
 
 ## Regression Guardrails
 
-- Zero regressions across all 3 existing `test_study_boundaries.py` tests and all 10 `test_native_integration.py` positive/negative-control tests.
+- Zero regressions across all 3 existing `test_study_boundaries.py` tests and all 12 `test_native_integration.py` positive/negative-control tests (including `test_positive_checked_in_pilot_bundle_is_strictly_descriptive_only_and_segregated` and `test_positive_v031_process_parity_requalification_cohort_and_v030_preservation`).
 - Every synthetic fixture remains isolated (`data_kind = "synthetic_fixture"`); any future mixing with `pilot` or `empirical` fails closed before aggregation.
 
 ## Study F Negative-Control Verification Coverage (`artifact/tests/test_native_integration.py`)
@@ -119,7 +120,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `aee2911d5e7078208514499de124f19ab7adb9c53d62e54ccdf3a4db3c5a66c4`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

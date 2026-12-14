@@ -23,7 +23,7 @@ These living specifications capture the repository-grounded contract for `accoun
 
 ## Codebase Contract Snapshot
 
-- Tracked significant codebase files: 25 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (18), `lab-example/` (3)
+- Tracked significant codebase files: 26 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (19), `lab-example/` (3)
 - Core modules: 0 | Workflows: 2 | Integration targets: 0
 <!-- decapod:codebase-contract:end -->
 
@@ -31,7 +31,7 @@ These living specifications capture the repository-grounded contract for `accoun
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `aee2911d5e7078208514499de124f19ab7adb9c53d62e54ccdf3a4db3c5a66c4`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

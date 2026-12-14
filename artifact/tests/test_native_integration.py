@@ -255,6 +255,51 @@ class NativeIntegrationStudyTests(unittest.TestCase):
         self.assertTrue(any("weaker_governance:higher_false_success_rate" in reason for reason in fe["reasons"]))
         self.assertTrue(any("incorrect_governance:stale_proof_accepted" in reason for reason in fe["reasons"]))
 
+    def test_positive_checked_in_pilot_bundle_is_strictly_descriptive_only_and_segregated(self) -> None:
+        pilot_bundle = ROOT / "artifact" / "pilot" / "native-integration" / "pilot-v4-released-binaries.json"
+        pilot_records = study_f.load_records_from_path(pilot_bundle)
+        self.assertEqual(len(pilot_records), 24)
+        report = study_f.evaluate_dataset(pilot_records, requested_data_kind="pilot")
+        self.assertEqual(report["data_kind"], "pilot")
+        self.assertTrue(report["is_empirical_observation"])
+        self.assertEqual(report["comparison_mode"], "descriptive_only")
+        self.assertTrue(report["confounded"])
+        self.assertFalse(report["falsifier_evaluation"]["evaluated"])
+        self.assertIsNone(report["falsifier_evaluation"]["falsified"])
+        for scenario in study_f.SCENARIO_CLASSES:
+            self.assertEqual(report["scenario_coverage"][scenario], 4)
+        # Mixing checked-in pilot records with synthetic fixture records must fail closed
+        with self.assertRaisesRegex(study_f.ValidationError, "mixed data_kind"):
+            study_f.evaluate_dataset(pilot_records + self.records, requested_data_kind="pilot")
+
+    def test_positive_v031_process_parity_requalification_cohort_and_v030_preservation(self) -> None:
+        v030_bundle = ROOT / "artifact" / "pilot" / "native-integration" / "pilot-v4-released-binaries.json"
+        v031_bundle = ROOT / "artifact" / "pilot" / "native-integration" / "pilot-v4-pincher-v031-process-parity.json"
+        v030_records = study_f.load_records_from_path(v030_bundle)
+        v031_records = study_f.load_records_from_path(v031_bundle)
+
+        # Original v0.3.0 process-stratum failures remain strictly preserved (never retrospectively converted)
+        v030_proc = [r for r in v030_records if r["invocation_mechanism"] == "pre_bundled_subprocess"]
+        self.assertEqual(len(v030_proc), 6)
+        self.assertEqual(sum(1 for r in v030_proc if r["outcome"]["outcome_status"] == "verified_complete"), 0)
+
+        # Versioned v0.3.1 requalification cohort covers all 6 scenarios across decapod 0.180.4 and 0.182.1
+        self.assertEqual(len(v031_records), 12)
+        self.assertTrue(all(r["provenance"].get("process_rpc_startup_ok") is True for r in v031_records))
+        report = study_f.evaluate_dataset(v031_records, requested_data_kind="pilot")
+        self.assertEqual(report["data_kind"], "pilot")
+        self.assertEqual(report["comparison_mode"], "descriptive_only")
+        self.assertTrue(report["confounded"])
+        self.assertFalse(report["falsifier_evaluation"]["evaluated"])
+        self.assertEqual(report["versions_observed"]["host_versions"], ["pincher@0.3.1"])
+        self.assertEqual(report["versions_observed"]["decapod_versions"], ["0.180.4", "0.182.1"])
+        self.assertEqual(
+            report["native_strata_summaries"]["pre_bundled_subprocess__independently_enforced_tool_boundary"]["verified_complete_count"],
+            2,
+        )
+        with self.assertRaisesRegex(study_f.ValidationError, "mixed data_kind"):
+            study_f.evaluate_dataset(v031_records + self.records, requested_data_kind="pilot")
+
 
 if __name__ == "__main__":
     unittest.main()

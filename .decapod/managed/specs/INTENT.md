@@ -16,7 +16,7 @@
 | Research protocol specifications | `docs/protocol-manifest.json`, `docs/experiment-plan.md`, `docs/fleet-coherence-protocol.md`, `docs/native-integration-protocol.md`, `docs/agent-governance-interoperability.md`, `docs/implementation-claim-matrix.md` | Cross-document consistency, manifest JSON syntax, and claim-boundary review |
 | Study A–F data contracts | `artifact/schemas/task.schema.json`, `run-record.schema.json`, `observational-record.schema.json`, `native-integration-run.schema.json`, `native-integration-report.schema.json` | JSON syntax checks + `artifact/scripts/validate_artifact.py` + `evaluate_native_integration.py` |
 | Fail-closed verification & unit tests | `artifact/scripts/validate_artifact.py`, `validate_study_separation.py`, `evaluate_native_integration.py`, `artifact/tests/test_study_boundaries.py`, `test_native_integration.py` | `make check`, deterministic positive + negative control unit tests |
-| Empirical honesty & synthetic fixtures | `artifact/fixtures/fleet/*.json`, `artifact/fixtures/native-integration/synthetic-matched-3arm.json` | Fail-closed rejection of mixed `data_kind`, blocked-as-success inflation, and false success |
+| Empirical honesty, synthetic fixtures & pre-freeze pilot | `artifact/fixtures/fleet/*.json`, `artifact/fixtures/native-integration/synthetic-matched-3arm.json`, `artifact/pilot/native-integration/*.json` | Fail-closed segregation of `synthetic_fixture` vs `pilot` cohorts, blocked-as-success rejection, confounding quarantine, and false-success detection |
 
 ## Non-Goals (Falsifiable)
 
@@ -38,12 +38,13 @@
 - [x] Study F (`native_vs_model_mediated`) is pre-registered in `docs/native-integration-protocol.md` and `docs/protocol-manifest.json` without disturbing Studies A–E.
 - [x] `artifact/schemas/native-integration-run.schema.json` and `native-integration-report.schema.json` enforce arm/mechanism/boundary stratification, all 6 scenario classes, exact version pins, anti-inflation rules, and falsifier structure.
 - [x] `artifact/scripts/evaluate_native_integration.py` and `artifact/tests/test_native_integration.py` verify positive matched 3-arm synthetic dry-run and all negative controls.
-- [ ] Live `pilot` and `empirical` Study F observations (explicitly pending future authorized execution after protocol freeze; never fabricated).
+- [x] Pre-freeze diagnostic Study F `pilot` cohorts (`artifact/pilot/native-integration/`: 24-run `pincher 0.3.0` baseline preserved untouched + 12-run versioned `pincher 0.3.1` process-parity requalification across `decapod 0.180.4` and `0.182.1` + 2 deterministic kernel/parity reports) recorded with strict synthetic/pilot segregation and explicit confounding disclosure.
+- [ ] Frozen canonical task packages and unconfounded confirmatory `empirical` Study F observations (explicitly pending `pincher` CLI budget flags, `AGENTS.md` double-governance mitigation, protocol freeze, and authorized multi-repetition execution; `#20` remains open).
 
 ## Epistemic Custody
 
-- **Measured facts:** `make check` validates 1 task package, 546 synthetic run records across Studies A–F, 1 observational Study E snapshot, 13 unit tests (`test_study_boundaries.py` + `test_native_integration.py`), JSON syntax, and static site HTML.
-- **Unresolved empirical obligations:** Live model executions across matched hosts remain pending (`confirmatory_execution_authorized = false`, `native_integration_execution_authorized = false`).
+- **Measured facts:** `make check` validates 1 task package, 546 synthetic run records across Studies A–F, 1 observational Study E snapshot, 36 segregated Study F `pilot` records across two versioned cohorts (`comparison_mode = "descriptive_only"`, `confounded = true`), 2 deterministic kernel/parity qualification reports (`all_6_invariants_verified = true`), 15 unit tests (`test_study_boundaries.py` + `test_native_integration.py`), JSON syntax, and static site HTML.
+- **Unresolved empirical obligations:** Unconfounded matched confirmatory executions remain unauthorized (`confirmatory_execution_authorized = false`, `native_integration_execution_authorized = false`, `protocol_frozen = false`); while `pincher 0.3.1` resolved the `v0.3.0` `--transport process` `todo.claim` RPC defect (`0/5 -> 5/5` mutating startup and S6 parity across `decapod 0.180.4` and `0.182.1`), budget-flag parity and double-governance token overhead remain open before protocol freeze.
 
 <!-- decapod:declared-capabilities:start -->
 
@@ -66,7 +67,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Contract Snapshot
 
-- Tracked significant codebase files: 25 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (18), `lab-example/` (3)
+- Tracked significant codebase files: 26 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (19), `lab-example/` (3)
 - Core modules: 0 | Workflows: 2 | Integration targets: 0
 <!-- decapod:codebase-contract:end -->
 
@@ -74,7 +75,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `aee2911d5e7078208514499de124f19ab7adb9c53d62e54ccdf3a4db3c5a66c4`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
