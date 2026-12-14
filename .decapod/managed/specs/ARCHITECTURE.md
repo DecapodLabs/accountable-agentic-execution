@@ -8,7 +8,7 @@ Static academic research artifact and standard-library Python verification harne
 
 - **Languages:** Python 3 (stdlib only), Markdown, JSON Schema (Draft 2020-12), LaTeX, static HTML.
 - **Studies registered:** Studies A–E plus Study F (`native_vs_model_mediated`) in `docs/protocol-manifest.json`.
-- **Stage:** Harness validation (`synthetic_fixture` non-observations only; confirmatory execution unauthorized).
+- **Stage:** Harness validation plus segregated pre-freeze Study F diagnostic pilot cohorts (`artifact/pilot/native-integration/`, `data_kind = "pilot"`, `comparison_mode = "descriptive_only"`, `confounded = true`; confirmatory execution remains unauthorized).
 
 ## Topology
 
@@ -28,7 +28,7 @@ flowchart LR
 
 - **Authoritative protocol & schema files:** `docs/protocol-manifest.json`, `docs/*.md`, `artifact/schemas/*.schema.json`.
 - **Controlled fixtures & records:** `artifact/baselines/`, `artifact/decapod-runs/`, `artifact/fixtures/fleet/`, `artifact/fixtures/native-integration/` (pure `synthetic_fixture`).
-- **Pre-freeze pilot cohorts (segregated boundary):** `artifact/pilot/` (validated fail-closed by `validate_pilot()` when populated; never pooled into `synthetic_fixture` or `empirical` aggregates).
+- **Pre-freeze pilot cohorts (segregated boundary):** `artifact/pilot/native-integration/` (strictly isolated `data_kind = "pilot"` diagnostic cohorts and quarantined deterministic kernel/parity qualification reports validated fail-closed by `validate_pilot()`; never pooled into `synthetic_fixture` or `empirical` aggregates).
 - **Observational records:** `artifact/observational/` (strictly isolated from controlled summaries).
 - **Governance store:** `.decapod/governance.json` and local SQLite `.decapod/data/decapod.db` (gitignored).
 
@@ -42,13 +42,13 @@ flowchart LR
    - Studies A–E: `task.schema.json`, `run-record.schema.json`, `observational-record.schema.json`.
    - Study F: `native-integration-run.schema.json` (`native-integration-run.v1`) and `native-integration-report.schema.json` (`native-integration-report.v1`).
 3. **Verification & Evaluation Harness (`artifact/scripts/`):**
-   - `validate_artifact.py`: Whole-tree validator verifying task packages, Study A–D records, Study F synthetic bundles/records (delegating to `evaluate_native_integration`), single-`kind` purity across `synthetic_fixture` paths, Study E observational isolation, and strictly segregated `artifact/pilot/` cohorts via fail-closed `validate_pilot()` (returning zero counts when no pilot directory is populated yet).
+   - `validate_artifact.py`: Whole-tree validator verifying task packages, Study A–D records, Study F synthetic bundles/records (delegating to `evaluate_native_integration`), single-`kind` purity across `synthetic_fixture` paths, Study E observational isolation, and strictly segregated `artifact/pilot/` cohorts via fail-closed `validate_pilot()`.
    - `validate_study_separation.py`: Strict single-study / single-kind / single-evidence-class boundary checker.
    - `evaluate_native_integration.py`: Fail-closed Study F verifier, matched-block control checker, descriptive-only confounding isolator, kernel-latency quarantiner, and per-stratum falsifier evaluator.
    - `validate_site.py`: Verifies `pages/index.html` retains pre-results and synthetic-data boundaries and valid local links.
 4. **Deterministic Test Suite (`artifact/tests/`):**
    - `test_study_boundaries.py`: Verifies Study B–D fleet fixtures remain synthetic and mixed studies fail closed.
-   - `test_native_integration.py`: 10 positive and negative-control tests exercising Study F matched 3-arm dry-run, 4-mechanism stratification, `not_run` descriptive separation, mixed `data_kind` rejection, anti-inflation guards, false-success and narrated-refusal guards, undisclosed-confounding rejection, and both burden and governance falsifiers.
+   - `test_native_integration.py`: 12 positive and negative-control tests exercising Study F matched 3-arm synthetic dry-run, 4-mechanism stratification, `not_run` descriptive separation, mixed `data_kind` rejection, anti-inflation guards, false-success and narrated-refusal guards, undisclosed-confounding rejection, both burden and governance falsifiers, checked-in `v0.3.0` pilot segregation, and versioned `v0.3.1` process-parity requalification with `v0.3.0` preservation.
 
 ## Data Flows
 
@@ -99,8 +99,8 @@ sequenceDiagram
 ## Delivery Plan
 
 - **Slice 1 (completed):** Pre-registered Study F protocol (`docs/native-integration-protocol.md`), `docs/protocol-manifest.json`, JSON Schemas (`native-integration-run.v1`, `native-integration-report.v1`), fail-closed evaluator (`evaluate_native_integration.py`), matched 3-arm synthetic fixture dry-run, and deterministic positive + negative control unit tests.
-- **Slice 2 (pending human freeze):** Author canonical Study F task packages for all 6 scenario classes and pin exact host/model/verifier versions.
-- **Slice 3 (pending authorization):** Execute small labeled `pilot` cohort, freeze protocol tag, and execute authorized confirmatory empirical study.
+- **Slice 2 (completed — pre-freeze descriptive-only pilot):** Recorded segregated Layer A deterministic kernel/parity qualification (`deterministic-kernel-qualification.json`, `deterministic-process-parity-v031.json`) and Layer B descriptive-only pilot cohorts (`pilot-v4-released-binaries.json` preserved untouched; `pilot-v4-pincher-v031-process-parity.json` separately versioned) with fail-closed `validate_artifact.py` pilot validation and 12 Study F unit tests.
+- **Slice 3 (pending protocol freeze & authorization):** Resolve open pilot confounders (CLI budget-flag parity, `AGENTS.md` double-governance overhead), freeze canonical task packages and independent verifiers across all 6 scenario classes, tag protocol freeze, and execute authorized confirmatory `empirical` runs across real hosts (`#20` remains open).
 
 ## Risks and Mitigations
 
@@ -145,7 +145,7 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `aee2911d5e7078208514499de124f19ab7adb9c53d62e54ccdf3a4db3c5a66c4`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

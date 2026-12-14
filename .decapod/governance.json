@@ -1,42 +1,42 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "dca5160804d83c39a35a9358ab0d9e545df7a187",
+    "accepted_commit": "4a24ec2adc85d36b37ae2efed5cbdc9a908719a0",
     "unresolved": {
       "trajectory:8387f3ff8e636fc1": "Live pilot and empirical Study F model runs remain pending future protocol freeze and authorization; checked-in fixtures are strictly synthetic_fixture non-observations"
     }
   },
   "change": {
-    "id": "pr-studyf-verifier-ci-0191",
-    "base_commit": "dca5160804d83c39a35a9358ab0d9e545df7a187",
+    "id": "change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
+    "base_commit": "4a24ec2adc85d36b37ae2efed5cbdc9a908719a0",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "ckpt-01-verifier-ci-0191",
-      "summary": "feat(artifact,ci): add fail-closed validate_pilot() verifier support and align Decapod 0.191.0 CI workflow pin (#20)",
-      "input_digest": "sha256:bcc2f8077f2b6d833441ddb6a237a1beceb328e977da151180ee59bf27fcae70"
+      "id": "ckpt-01-studyf-pilot-cohorts",
+      "summary": "research(study-f): land Layer A/B descriptive-only pilot cohorts (v0.3.0 preserved + v0.3.1 process-parity requalification) (#20)",
+      "input_digest": "sha256:9ecdf81375464961185ed455fa379c36eb0ebf3fc4dcf0a86ea114e711104461"
     }
   ],
   "intents": {
-    "intent:branch_studyf_verifier_cicd_01m9swgap3v3qqm6": {
+    "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
-        "Keep synthetic_fixture and pilot strictly segregated; preserve all accepted repo.pr-readiness.v1 checks monotonically; zero proprietary leaks"
+        "Current claimed task and isolated work branch"
       ],
       "constraints": [
-        "artifact/scripts/validate_artifact.py, .github/workflows/decapod-validate.yml, .decapod/config.toml, AGENTS.md, CLAUDE.md, CODEX.md, GEMINI.md, .decapod/managed/"
+        "root"
       ],
       "created_sequence": 1,
-      "id": "intent:branch_studyf_verifier_cicd_01m9swgap3v3qqm6",
+      "id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Add fail-closed validate_pilot() support and align Decapod 0.191.0 workflow pin and release surfaces (#20)",
-      "refined_intent": "Land verifier and CI workflow pin alignment first to satisfy non-circular dual-root accepted-base verifier checks before landing Study F pilot cohorts (#20)",
+      "raw_intent": "Land Study F Layer A/B descriptive-only pilot cohorts (v0.3.0 preserved + v0.3.1 requalification) (#20)",
+      "refined_intent": "Land Study F Layer A/B descriptive-only pilot cohorts (v0.3.0 preserved + v0.3.1 requalification) (#20)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -49,7 +49,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Add fail-closed validate_pilot() support in artifact/scripts/validate_artifact.py and monotonically align .github/workflows/decapod-validate.yml, reviewed_sources_digest, release surfaces, and living specs to Decapod 0.191.0 so Study F pilot cohorts can land cleanly on an accepted verifier (#20)",
+      "intent": "Land preserved Layer A deterministic kernel/parity qualification reports and Layer B versioned descriptive-only Study F pilot cohorts (24-run pincher v0.3.0 baseline untouched + 12-run pincher v0.3.1 process-parity requalification across decapod 0.180.4 and 0.182.1), protocol documentation, and 2 pilot verification unit tests while keeping synthetic_fixture segregated and #20 open pending confirmatory execution",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -59,84 +59,133 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Documented segregated artifact/pilot boundary and validate_pilot() verifier ownership",
-          "reviewed_code_fingerprint": "aee2911d5e7078208514499de124f19ab7adb9c53d62e54ccdf3a4db3c5a66c4",
-          "reviewed_diff_fingerprint": "e11286966b8ebd073de0f93fc304a300e42a0a25f60571577f8a7fac55fa6bcf",
-          "spec_material_hash": "c7b422acffd3a46c138e1950add39cbc4bf2defde96e9eb2bc437288333882e0"
+          "reason": "Documented populated artifact/pilot/native-integration/ cohorts, 12 Study F tests, and completed Slice 2 pre-freeze pilot status",
+          "reviewed_code_fingerprint": "de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4",
+          "reviewed_diff_fingerprint": "2dc9e26eaeaa20bd6f35088558fae447af5abe5835681f197f7ad0385d4a95d0",
+          "spec_material_hash": "1ef381bc5ba3bc4465e68cb26f662cab039e53856cc11487fa12e0b9bcfa114e"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Documented validate_artifact.py pilot validation contract and Decapod 0.191.0 CLI/CI pin alignment",
-          "reviewed_code_fingerprint": "aee2911d5e7078208514499de124f19ab7adb9c53d62e54ccdf3a4db3c5a66c4",
-          "reviewed_diff_fingerprint": "e11286966b8ebd073de0f93fc304a300e42a0a25f60571577f8a7fac55fa6bcf",
+          "reason": "Reviewed; validate_artifact.py pilot contract and Decapod 0.191.0 CLI/CI interfaces already aligned in PR #23",
+          "reviewed_code_fingerprint": "de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4",
+          "reviewed_diff_fingerprint": "2dc9e26eaeaa20bd6f35088558fae447af5abe5835681f197f7ad0385d4a95d0",
           "spec_material_hash": "38770e204d57233321f1aec9c2034f4d45af34ef6c5d89a5ad1705fb79c00af1"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Updated CI workflow pin to Decapod 0.191.0 and monotonic reviewed_sources_digest reconciliation",
-          "reviewed_code_fingerprint": "aee2911d5e7078208514499de124f19ab7adb9c53d62e54ccdf3a4db3c5a66c4",
-          "reviewed_diff_fingerprint": "e11286966b8ebd073de0f93fc304a300e42a0a25f60571577f8a7fac55fa6bcf",
+          "reason": "Reviewed; CI workflow pin 0.191.0 and staged execution guardrails unchanged from PR #23",
+          "reviewed_code_fingerprint": "de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4",
+          "reviewed_diff_fingerprint": "2dc9e26eaeaa20bd6f35088558fae447af5abe5835681f197f7ad0385d4a95d0",
           "spec_material_hash": "17c97289c10ea904f08fa3d3f6bacb8994a3641add30240b1e25af01001ae939"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Reviewed; verifier changes are strictly fail-closed additive and CI pin alignment preserves all required checks monotonically",
-          "reviewed_code_fingerprint": "aee2911d5e7078208514499de124f19ab7adb9c53d62e54ccdf3a4db3c5a66c4",
-          "reviewed_diff_fingerprint": "e11286966b8ebd073de0f93fc304a300e42a0a25f60571577f8a7fac55fa6bcf",
+          "reason": "Reviewed; all checked-in pilot cohorts are sanitized with zero secrets, workstation paths, or proprietary internals and preserve v0.3.0 failures untouched",
+          "reviewed_code_fingerprint": "de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4",
+          "reviewed_diff_fingerprint": "2dc9e26eaeaa20bd6f35088558fae447af5abe5835681f197f7ad0385d4a95d0",
           "spec_material_hash": "fc18ea310ca8c982c8b624422d89d6d96e30b15c67c4a876e87bb76806c72e86"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Add segregated artifact/pilot verifier support and align CI pin to Decapod 0.191.0 (#20)",
+      "title": "Record Study F Layer A/B descriptive-only pilot cohorts (v0.3.0 preserved + v0.3.1 requalification) (#20)",
       "todo_ids": [
-        "cicd_01m9swgap3v3qqm6"
+        "code_01m9sya1xtm1v7mq"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797240105Z"
+      "updated_at": "1797241085Z"
     },
     "trajectory": {
       "active_boundaries": [
-        "Keep synthetic_fixture and pilot strictly segregated; preserve all accepted repo.pr-readiness.v1 checks monotonically; zero proprietary leaks"
+        "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:6a095f27bfff00904122d2cda631f445908235eea2440e2be1ea1e1c110b3d11",
-      "checks": [],
+      "artifact_hash": "sha256:f440e75765f58550ba5fcfe52dd55e3fc386feb131322395a3b12f79827151c4",
+      "checks": [
+        {
+          "name": "make-check",
+          "status": "passed"
+        }
+      ],
+      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:branch_studyf_verifier_cicd_01m9swgap3v3qqm6",
+            "intent_id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:branch_studyf_verifier_cicd_01m9swgap3v3qqm6",
+            "intent_id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M9SYDQ8RZD2CHMA9KP5QEYVQ",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M9SYDQ8RZD2CHMA9KP5QEYVQ": {
+            "evidence_only": true,
+            "id": "branch_01M9SYDQ8RZD2CHMA9KP5QEYVQ",
+            "intent_id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "artifact/pilot/native-integration/pilot-v4-released-binaries.json",
+                  "artifact/pilot/native-integration/pilot-v4-pincher-v031-process-parity.json",
+                  "artifact/tests/test_native_integration.py",
+                  "docs/native-integration-protocol.md"
+                ],
+                "proof_refs": [
+                  "make-check"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
+      "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
-      "intent_id": "intent:branch_studyf_verifier_cicd_01m9swgap3v3qqm6",
-      "modified_files": [],
-      "repo_scope": [
-        "artifact/scripts/validate_artifact.py, .github/workflows/decapod-validate.yml, .decapod/config.toml, AGENTS.md, CLAUDE.md, CODEX.md, GEMINI.md, .decapod/managed/"
+      "inspected_files": [
+        "artifact/pilot/native-integration/pilot-v4-pincher-v031-process-parity.json",
+        "artifact/pilot/native-integration/pilot-v4-released-binaries.json"
       ],
-      "run_id": "branch_studyf_verifier_cicd_01m9swgap3v3qqm6",
+      "intent_id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
+      "modified_files": [
+        "artifact/tests/test_native_integration.py",
+        "docs/native-integration-protocol.md"
+      ],
+      "next_transitions": [
+        "Refine plan and declare falsifiable checks"
+      ],
+      "repo_scope": [
+        "root"
+      ],
+      "run_id": "branch_01M9SYDQ8RZD2CHMA9KP5QEYVQ",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "cicd_01m9swgap3v3qqm6",
+      "task_id": "code_01m9sya1xtm1v7mq",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

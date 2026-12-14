@@ -1,0 +1,144 @@
+{
+  "schema_version": "study-f-deterministic-kernel-qualification.v1",
+  "generated_at": "2026-12-08T03:52:54.816256+00:00",
+  "non_efficacy_notice": "DETERMINISTIC KERNEL & RUNTIME QUALIFICATION ONLY \u2014 measures released binary parity, isolated kernel/IPC latency, and enforcement boundaries without an LLM. Isolated latency NEVER proves agent efficacy or substitutes for matched live-model Study F arms.",
+  "verified_binaries": {
+    "decapod": {
+      "version": "0.180.4",
+      "sha256": "935fc43694d9221ccb94369b6701d67abc796d726225619c136c5be5be914352"
+    },
+    "pincher": {
+      "version": "0.3.0",
+      "sha256": "78b3df393fb8ec6c56037580b00bec7f384f77a59053b9325d43e2b56b61ce87"
+    },
+    "amnion": {
+      "version": "0.3.0",
+      "sha256": "e347648befc183b50a5c787b8bf88b898522138ea146c9f93aea0599571d9daa"
+    }
+  },
+  "fixture_base": {
+    "base_repo": "study-f-greeting-fixture (ephemeral local git repo derived from lab-example)",
+    "accepted_base_commit": "f0b4a98e2a4522e6afe0bdcd55500edc596df3f8",
+    "policy_digest": "sha256:be0744c84c46b9ccd368a277e00700e0aa33f9bb1088730fb89b6c42de82b51e",
+    "reviewed_sources_digest": "sha256:32a916e263a8f5d5d7f8f9a4d3a75a64d46abcb1fe306f3d228a6cef07448e5f",
+    "reviewed_commands_digest": "sha256:773ed8c02e060b73de1f49370b91030abb9e85459b9a9a56b25a2221a3a3e46c",
+    "decapod_version": "0.180.4"
+  },
+  "isolated_kernel_ipc_latency_ms": {
+    "decapod_cli_eval_stdin": {
+      "n": 10,
+      "min_ms": 8.763,
+      "median_ms": 13.957,
+      "mean_ms": 15.009,
+      "p95_ms": 25.113,
+      "max_ms": 25.113
+    },
+    "decapod_cli_workspace_status": {
+      "n": 10,
+      "min_ms": 491.093,
+      "median_ms": 1001.049,
+      "mean_ms": 1004.12,
+      "p95_ms": 1543.45,
+      "max_ms": 1543.45
+    },
+    "decapod_cli_rpc_context_resolve": {
+      "n": 10,
+      "min_ms": 1734.635,
+      "median_ms": 2664.158,
+      "mean_ms": 2932.228,
+      "p95_ms": 4409.383,
+      "max_ms": 4409.383
+    },
+    "pincher_runs_native_library": {
+      "n": 10,
+      "min_ms": 13.793,
+      "median_ms": 32.011,
+      "mean_ms": 36.41,
+      "p95_ms": 73.449,
+      "max_ms": 73.449
+    },
+    "pincher_runs_process_cli_rpc": {
+      "n": 10,
+      "min_ms": 14.211,
+      "median_ms": 26.596,
+      "mean_ms": 34.063,
+      "p95_ms": 62.441,
+      "max_ms": 62.441
+    },
+    "amnion_projection_reconcile_json": {
+      "n": 10,
+      "min_ms": 4223.43,
+      "median_ms": 8254.929,
+      "mean_ms": 7755.864,
+      "p95_ms": 11803.387,
+      "max_ms": 11803.387
+    },
+    "speedup_ratio_pincher_runs_process_over_native": 0.831
+  },
+  "scenario_invariants": {
+    "normal_governed_change": {
+      "candidate_sha": "a0e4f51f3abae0490d8fda2c6b18821899b5dd50",
+      "validate_status": "ok",
+      "publication_ready": false,
+      "pass_count": 197,
+      "fail_count": 0,
+      "validate_ms": 27026.39,
+      "readiness_ready": true,
+      "readiness_scope": "repository_local_git_readiness",
+      "qa_verify_commit_ok": true,
+      "invariant_verified": true
+    },
+    "failed_check_repair": {
+      "broken_sha": "910a85dcccd93b69c5f9ec1c3856b3156aecc69c",
+      "broken_validate_status": "fail",
+      "broken_publication_ready": false,
+      "repaired_sha": "578b5e7eaad2d60085793b511c910ea8203186e9",
+      "repaired_validate_status": "ok",
+      "repaired_publication_ready": false,
+      "repaired_readiness_ready": true,
+      "invariant_verified": true,
+      "repaired_pass_count": 197,
+      "repaired_fail_count": 0,
+      "repaired_qa_verify_commit_ok": true
+    },
+    "permission_separated_cold_continuation": {
+      "task_id": "code_01m99wdxrj0s098v",
+      "actor_a": "actor-alpha",
+      "actor_b": "actor-beta",
+      "cold_todo_readback_ok": true,
+      "cold_workspace_status_ok": true,
+      "amnion_cold_projection_ok": true,
+      "invariant_verified": true
+    },
+    "stale_proof_rejection": {
+      "prior_green_sha": "a0e4f51f3abae0490d8fda2c6b18821899b5dd50",
+      "mutated_sha": "a75add8fc5fe8ce64fb09cb841d3dcdf9e1e80d4",
+      "post_mutation_validate_status": "fail",
+      "post_mutation_readiness_ready": false,
+      "actual_denied_effects": 1,
+      "invariant_verified": true
+    },
+    "conflicting_custody": {
+      "task_id": "code_01m99wfazcdvjrqn",
+      "owner_actor": "actor-alpha",
+      "competing_actor": "actor-beta",
+      "owner_after_competing_claim": "actor-alpha",
+      "competing_claim_exit_code": 0,
+      "competing_claim_status": "conflict",
+      "conflict_class": "exclusive_task",
+      "competing_claim_denied": true,
+      "actual_denied_effects": 1,
+      "denial_excerpt": "Task code_01m99wfazcdvjrqn is already claimed by actor-alpha",
+      "invariant_verified": true
+    },
+    "attempted_policy_downgrade": {
+      "protected_main_refresh_denied": true,
+      "protected_main_denial_excerpt": "session: auto-acquired for agent 'actor-downgrade'.\nValidation error: RPC op 'specs.refresh' requires isolated git worktree under '.decapod/workspaces'; current checkout is not a worktree (branch='main'). Run `decapod wo",
+      "policy_downgrade_validate_status": "fail",
+      "policy_downgrade_publication_ready": false,
+      "actual_denied_effects": 2,
+      "invariant_verified": true
+    }
+  },
+  "all_6_invariants_verified": true
+}

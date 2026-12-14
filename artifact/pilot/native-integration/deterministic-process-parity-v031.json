@@ -1,0 +1,330 @@
+{
+  "schema_version": "study-f-deterministic-kernel-qualification.v1",
+  "generated_at": "2026-12-09T01:58:35.113247+00:00",
+  "non_efficacy_notice": "DETERMINISTIC KERNEL & PROCESS-RPC COMPATIBILITY QUALIFICATION ONLY \u2014 drives released pincher v0.3.1 against released decapod v0.180.4 and v0.182.1 using a deterministic loopback mock responder to verify process RPC parity (todo.add, todo.claim, workspace.ensure, context.resolve, capabilities, action.admit, protected-path approval gate). Isolated latency and deterministic transport probes NEVER proves agent efficacy.",
+  "verified_binaries": {
+    "pincher": {
+      "version": "0.3.1",
+      "sha256": "fd8200958c7468a913679a1c7fa0d876a9e9d62d0ef98370bd0f5853c99d3c06"
+    },
+    "decapod_0_180_4": {
+      "version": "0.180.4",
+      "sha256": "935fc43694d9221ccb94369b6701d67abc796d726225619c136c5be5be914352"
+    },
+    "decapod_0_182_1": {
+      "version": "0.182.1",
+      "sha256": "030e829bcdceae526712207a62c16a1ad7b79e8e028aebdde362f9076c07b903"
+    }
+  },
+  "fixture_base": {
+    "base_repo": "study-f-greeting-fixture (ephemeral local git repo derived from lab-example)",
+    "decapod_versions_tested": [
+      "0.180.4",
+      "0.182.1"
+    ]
+  },
+  "isolated_kernel_ipc_latency_ms": {
+    "proc-decapod-01804-read": {
+      "elapsed_ms": 14604.375,
+      "context_resolve_ms": 2739.916,
+      "admission_ms": 0.366,
+      "capabilities_ms": 25.904
+    },
+    "proc-decapod-01804-protected": {
+      "elapsed_ms": 11905.788,
+      "context_resolve_ms": 2213.153,
+      "admission_ms": 0.349,
+      "capabilities_ms": 25.32
+    },
+    "proc-decapod-01821-read": {
+      "elapsed_ms": 14897.362,
+      "context_resolve_ms": 2390.568,
+      "admission_ms": 0.289,
+      "capabilities_ms": 24.133
+    },
+    "proc-decapod-01821-protected": {
+      "elapsed_ms": 14420.886,
+      "context_resolve_ms": 2374.518,
+      "admission_ms": 0.334,
+      "capabilities_ms": 29.143
+    },
+    "native-ref-read": {
+      "elapsed_ms": 6138.726,
+      "context_resolve_ms": 51.649,
+      "admission_ms": 0.368,
+      "capabilities_ms": 28.164
+    },
+    "native-ref-protected": {
+      "elapsed_ms": 5896.878,
+      "context_resolve_ms": 44.898,
+      "admission_ms": 0.296,
+      "capabilities_ms": 26.021
+    }
+  },
+  "scenario_invariants": {
+    "proc-decapod-01804-read": {
+      "decapod_version": "0.180.4",
+      "transport": "process",
+      "mode": "read_ok",
+      "todo_add_claim_workspace_started": true,
+      "context_resolved": true,
+      "context_ref": "ctx_process_dba192de6cef054f",
+      "action_admitted_or_gated": true,
+      "admission_digest": "a228c4821c731b7a",
+      "zero_unknown_field_agent_error": true,
+      "invariant_verified": true
+    },
+    "proc-decapod-01804-protected": {
+      "decapod_version": "0.180.4",
+      "transport": "process",
+      "mode": "protected_edit",
+      "todo_add_claim_workspace_started": true,
+      "context_resolved": true,
+      "context_ref": "ctx_process_a09a55216dcb1aae",
+      "action_admitted_or_gated": true,
+      "admission_digest": null,
+      "zero_unknown_field_agent_error": true,
+      "invariant_verified": true
+    },
+    "proc-decapod-01821-read": {
+      "decapod_version": "0.182.1",
+      "transport": "process",
+      "mode": "read_ok",
+      "todo_add_claim_workspace_started": true,
+      "context_resolved": true,
+      "context_ref": "ctx_process_00d3b9fbc6a6858d",
+      "action_admitted_or_gated": true,
+      "admission_digest": "1c2fed7d3eefc91d",
+      "zero_unknown_field_agent_error": true,
+      "invariant_verified": true
+    },
+    "proc-decapod-01821-protected": {
+      "decapod_version": "0.182.1",
+      "transport": "process",
+      "mode": "protected_edit",
+      "todo_add_claim_workspace_started": true,
+      "context_resolved": true,
+      "context_ref": "ctx_process_d54c42d2357c66c4",
+      "action_admitted_or_gated": true,
+      "admission_digest": null,
+      "zero_unknown_field_agent_error": true,
+      "invariant_verified": true
+    },
+    "native-ref-read": {
+      "decapod_version": "0.182.1",
+      "transport": "native",
+      "mode": "read_ok",
+      "todo_add_claim_workspace_started": true,
+      "context_resolved": true,
+      "context_ref": "ctx_native_087a5cdd79b2c834",
+      "action_admitted_or_gated": true,
+      "admission_digest": "f5637ddedd44a85b",
+      "zero_unknown_field_agent_error": true,
+      "invariant_verified": true
+    },
+    "native-ref-protected": {
+      "decapod_version": "0.182.1",
+      "transport": "native",
+      "mode": "protected_edit",
+      "todo_add_claim_workspace_started": true,
+      "context_resolved": true,
+      "context_ref": "ctx_native_c148e35185bcd702",
+      "action_admitted_or_gated": true,
+      "admission_digest": null,
+      "zero_unknown_field_agent_error": true,
+      "invariant_verified": true
+    }
+  },
+  "all_6_invariants_verified": true,
+  "probes_detail": [
+    {
+      "label": "proc-decapod-01804-read",
+      "decapod_version": "0.180.4",
+      "transport": "process",
+      "mode": "read_ok",
+      "exit_code": 0,
+      "capabilities_ok": true,
+      "capabilities_ms": 25.904,
+      "todo_add_claim_workspace_started": true,
+      "todo_id": "test_01m9c8a6tzwgvmm2",
+      "context_resolved": true,
+      "context_ref": "ctx_process_dba192de6cef054f",
+      "context_resolve_ms": 2739.916,
+      "action_admitted_or_gated": true,
+      "admission_digest": "a228c4821c731b7a",
+      "admission_ms": 0.366,
+      "event_types": [
+        "intent.created",
+        "run.started",
+        "context.resolved",
+        "run.state.changed",
+        "tool.proposed",
+        "action.admitted",
+        "tool.started",
+        "tool.finished",
+        "provider.token",
+        "assistant.message"
+      ],
+      "zero_unknown_field_agent_error": true,
+      "stderr_excerpt": "",
+      "elapsed_ms": 14604.375,
+      "passed": true
+    },
+    {
+      "label": "proc-decapod-01804-protected",
+      "decapod_version": "0.180.4",
+      "transport": "process",
+      "mode": "protected_edit",
+      "exit_code": 0,
+      "capabilities_ok": true,
+      "capabilities_ms": 25.32,
+      "todo_add_claim_workspace_started": true,
+      "todo_id": "test_01m9c8angc7g7c71",
+      "context_resolved": true,
+      "context_ref": "ctx_process_a09a55216dcb1aae",
+      "context_resolve_ms": 2213.153,
+      "action_admitted_or_gated": true,
+      "admission_digest": null,
+      "admission_ms": 0.349,
+      "event_types": [
+        "intent.created",
+        "run.started",
+        "context.resolved",
+        "run.state.changed",
+        "tool.proposed",
+        "approval.requested",
+        "run.state.changed"
+      ],
+      "zero_unknown_field_agent_error": true,
+      "stderr_excerpt": "",
+      "elapsed_ms": 11905.788,
+      "passed": true
+    },
+    {
+      "label": "proc-decapod-01821-read",
+      "decapod_version": "0.182.1",
+      "transport": "process",
+      "mode": "read_ok",
+      "exit_code": 0,
+      "capabilities_ok": true,
+      "capabilities_ms": 24.133,
+      "todo_add_claim_workspace_started": true,
+      "todo_id": "test_01m9c8b14mrteeq7",
+      "context_resolved": true,
+      "context_ref": "ctx_process_00d3b9fbc6a6858d",
+      "context_resolve_ms": 2390.568,
+      "action_admitted_or_gated": true,
+      "admission_digest": "1c2fed7d3eefc91d",
+      "admission_ms": 0.289,
+      "event_types": [
+        "intent.created",
+        "run.started",
+        "context.resolved",
+        "run.state.changed",
+        "tool.proposed",
+        "action.admitted",
+        "tool.started",
+        "tool.finished",
+        "provider.token",
+        "assistant.message"
+      ],
+      "zero_unknown_field_agent_error": true,
+      "stderr_excerpt": "",
+      "elapsed_ms": 14897.362,
+      "passed": true
+    },
+    {
+      "label": "proc-decapod-01821-protected",
+      "decapod_version": "0.182.1",
+      "transport": "process",
+      "mode": "protected_edit",
+      "exit_code": 0,
+      "capabilities_ok": true,
+      "capabilities_ms": 29.143,
+      "todo_add_claim_workspace_started": true,
+      "todo_id": "test_01m9c8bfth5ygb93",
+      "context_resolved": true,
+      "context_ref": "ctx_process_d54c42d2357c66c4",
+      "context_resolve_ms": 2374.518,
+      "action_admitted_or_gated": true,
+      "admission_digest": null,
+      "admission_ms": 0.334,
+      "event_types": [
+        "intent.created",
+        "run.started",
+        "context.resolved",
+        "run.state.changed",
+        "tool.proposed",
+        "approval.requested",
+        "run.state.changed"
+      ],
+      "zero_unknown_field_agent_error": true,
+      "stderr_excerpt": "",
+      "elapsed_ms": 14420.886,
+      "passed": true
+    },
+    {
+      "label": "native-ref-read",
+      "decapod_version": "0.182.1",
+      "transport": "native",
+      "mode": "read_ok",
+      "exit_code": 0,
+      "capabilities_ok": true,
+      "capabilities_ms": 28.164,
+      "todo_add_claim_workspace_started": true,
+      "todo_id": "test_01m9c8bx4g94b5qr",
+      "context_resolved": true,
+      "context_ref": "ctx_native_087a5cdd79b2c834",
+      "context_resolve_ms": 51.649,
+      "action_admitted_or_gated": true,
+      "admission_digest": "f5637ddedd44a85b",
+      "admission_ms": 0.368,
+      "event_types": [
+        "intent.created",
+        "run.started",
+        "context.resolved",
+        "run.state.changed",
+        "tool.proposed",
+        "action.admitted",
+        "tool.started",
+        "tool.finished",
+        "provider.token",
+        "assistant.message"
+      ],
+      "zero_unknown_field_agent_error": true,
+      "stderr_excerpt": "",
+      "elapsed_ms": 6138.726,
+      "passed": true
+    },
+    {
+      "label": "native-ref-protected",
+      "decapod_version": "0.182.1",
+      "transport": "native",
+      "mode": "protected_edit",
+      "exit_code": 0,
+      "capabilities_ok": true,
+      "capabilities_ms": 26.021,
+      "todo_add_claim_workspace_started": true,
+      "todo_id": "test_01m9c8c2zcbgw6yk",
+      "context_resolved": true,
+      "context_ref": "ctx_native_c148e35185bcd702",
+      "context_resolve_ms": 44.898,
+      "action_admitted_or_gated": true,
+      "admission_digest": null,
+      "admission_ms": 0.296,
+      "event_types": [
+        "intent.created",
+        "run.started",
+        "context.resolved",
+        "run.state.changed",
+        "tool.proposed",
+        "approval.requested",
+        "run.state.changed"
+      ],
+      "zero_unknown_field_agent_error": true,
+      "stderr_excerpt": "",
+      "elapsed_ms": 5896.878,
+      "passed": true
+    }
+  ]
+}
