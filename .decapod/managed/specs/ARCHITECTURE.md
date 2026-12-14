@@ -27,7 +27,8 @@ flowchart LR
 ## Store Boundaries
 
 - **Authoritative protocol & schema files:** `docs/protocol-manifest.json`, `docs/*.md`, `artifact/schemas/*.schema.json`.
-- **Controlled fixtures & records:** `artifact/baselines/`, `artifact/decapod-runs/`, `artifact/fixtures/fleet/`, `artifact/fixtures/native-integration/`.
+- **Controlled fixtures & records:** `artifact/baselines/`, `artifact/decapod-runs/`, `artifact/fixtures/fleet/`, `artifact/fixtures/native-integration/` (pure `synthetic_fixture`).
+- **Pre-freeze pilot cohorts (segregated boundary):** `artifact/pilot/` (validated fail-closed by `validate_pilot()` when populated; never pooled into `synthetic_fixture` or `empirical` aggregates).
 - **Observational records:** `artifact/observational/` (strictly isolated from controlled summaries).
 - **Governance store:** `.decapod/governance.json` and local SQLite `.decapod/data/decapod.db` (gitignored).
 
@@ -41,7 +42,7 @@ flowchart LR
    - Studies A–E: `task.schema.json`, `run-record.schema.json`, `observational-record.schema.json`.
    - Study F: `native-integration-run.schema.json` (`native-integration-run.v1`) and `native-integration-report.schema.json` (`native-integration-report.v1`).
 3. **Verification & Evaluation Harness (`artifact/scripts/`):**
-   - `validate_artifact.py`: Whole-tree validator verifying task packages, Study A–D records, Study F bundles/records (delegating to `evaluate_native_integration`), single-`kind` purity across the artifact tree, and Study E observational isolation.
+   - `validate_artifact.py`: Whole-tree validator verifying task packages, Study A–D records, Study F synthetic bundles/records (delegating to `evaluate_native_integration`), single-`kind` purity across `synthetic_fixture` paths, Study E observational isolation, and strictly segregated `artifact/pilot/` cohorts via fail-closed `validate_pilot()` (returning zero counts when no pilot directory is populated yet).
    - `validate_study_separation.py`: Strict single-study / single-kind / single-evidence-class boundary checker.
    - `evaluate_native_integration.py`: Fail-closed Study F verifier, matched-block control checker, descriptive-only confounding isolator, kernel-latency quarantiner, and per-stratum falsifier evaluator.
    - `validate_site.py`: Verifies `pages/index.html` retains pre-results and synthetic-data boundaries and valid local links.
@@ -144,7 +145,7 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `466cf8c5fe909417ac00c3bc1ce1f89e7c36a5226c9190aaccbd3793bd751653`
+- Repository signal fingerprint: `aee2911d5e7078208514499de124f19ab7adb9c53d62e54ccdf3a4db3c5a66c4`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

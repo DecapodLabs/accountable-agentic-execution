@@ -22,11 +22,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cargo/bin/decapod
-          key: ${{ runner.os }}-decapod-0.171.0
+          key: ${{ runner.os }}-decapod-0.191.0
       - name: Install Decapod
         run: |
           if ! command -v decapod &> /dev/null; then
-            cargo install decapod --version 0.171.0 --locked
+            cargo install decapod --version 0.191.0 --locked
           fi
       - name: Fetch Base Branch Ref
         run: |

@@ -10,7 +10,7 @@
 
 | Interface | Invocation | Inputs | Output | Failure Behavior |
 | --- | --- | --- | --- | --- |
-| Whole-artifact validator | `python3 -B artifact/scripts/validate_artifact.py [--artifact-root artifact]` | `artifact/tasks`, `artifact/fixtures`, `artifact/baselines`, `artifact/decapod-runs`, `artifact/observational` | Summary line of validated counts and single `kind` | Non-zero exit on missing fields, mixed `kind`, invalid Study F records, or invalid observational records |
+| Whole-artifact validator | `python3 -B artifact/scripts/validate_artifact.py [--artifact-root artifact]` | `artifact/tasks`, `artifact/fixtures`, `artifact/baselines`, `artifact/decapod-runs`, `artifact/observational`, `artifact/pilot` (when present) | Summary line of validated counts (synthetic runs, Study E observational records, and segregated pilot/kernel-qualification cohorts) | Non-zero exit on missing fields, mixed `kind`, invalid Study F synthetic or pilot records, missing non-efficacy notices, or invalid observational records |
 | Study separation guard | `python3 -B artifact/scripts/validate_study_separation.py --input <dir> --study-id <id> --kind <kind> --evidence-class <controlled\|observational>` | Directory of JSON records/bundles | Validated count confirmation | Non-zero exit with `fail-closed:` message if empty or any record disagrees on `(study_id, kind, evidence_class)` |
 | Study F evaluator | `python3 -B artifact/scripts/evaluate_native_integration.py --input <path> --data-kind <synthetic_fixture\|pilot\|empirical> [--output <file>] [--allow-partial-scenarios]` | Study F JSON run record(s) or `native-integration-bundle.v1` | `native-integration-report.v1` JSON on stdout (and optional `--output`) | Non-zero exit (`ValidationError`) on mixed `data_kind`, invalid arm/mechanism pairing, anti-inflation breach, hidden false success, narrated refusal substitution, undisclosed control mismatch, or missing scenario classes |
 | Static site check | `python3 -B artifact/scripts/validate_site.py` | `pages/index.html` and local link targets | Validated HTML ids and links count | Non-zero exit if synthetic/pre-results disclosures are removed, legacy synthetic metrics reappear, or local links break |
@@ -35,7 +35,7 @@ Required top-level fields: `schema_version`, `study_id`, `evidence_class`, `data
 | Dependency | Purpose | Contract |
 | --- | --- | --- |
 | Python 3 standard library (`json`, `pathlib`, `argparse`, `unittest`, `html.parser`) | Offline deterministic validation and comparison | Zero third-party Python dependencies |
-| Git + Decapod CLI (`0.171.0`) | Worktree isolation, checkpoints, living-spec refresh, `decapod validate` | Local-first repository governance |
+| Git + Decapod CLI (`0.191.0` local validation and CI workflow pin) | Worktree isolation, checkpoints, living-spec refresh, `decapod validate` | Local-first repository governance with aligned `.github/workflows/decapod-validate.yml` (`0.191.0`) |
 | GitHub Actions `xu-cheng/latex-action@v3` | Hosted PDF compilation in `.github/workflows/deploy-pages.yml` | CI-only (`ci_only = true` in `.decapod/config.toml`) |
 
 ## Data Ownership
@@ -43,6 +43,7 @@ Required top-level fields: `schema_version`, `study_id`, `evidence_class`, `data
 - `docs/protocol-manifest.json` owns canonical study registry (Studies A–F) and execution authorization flags.
 - `artifact/schemas/` owns versioned JSON contracts.
 - `artifact/fixtures/` owns conspicuously synthetic dry-run fixtures (`data_kind = "synthetic_fixture"`).
+- `artifact/pilot/` (when populated) owns strictly segregated pre-freeze labeled `pilot` cohorts (`data_kind = "pilot"`) and quarantined deterministic kernel qualification reports (`study-f-deterministic-kernel-qualification.v1`).
 - `.decapod/governance.json` owns per-PR plan, claims, trajectory, and commit checkpoints.
 
 ## Failure Semantics
@@ -90,7 +91,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `466cf8c5fe909417ac00c3bc1ce1f89e7c36a5226c9190aaccbd3793bd751653`
+- Repository signal fingerprint: `aee2911d5e7078208514499de124f19ab7adb9c53d62e54ccdf3a4db3c5a66c4`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
