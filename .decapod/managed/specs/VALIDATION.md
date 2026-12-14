@@ -16,9 +16,9 @@ Every research claim, schema invariant, and fail-closed boundary guard in `accou
 
 | Gate | Command | What It Proves |
 | --- | --- | --- |
-| Repository layout & artifact check | `make check` (`make artifact-check` + `make site-check`) | Validates task packages, all 546 Study A–F synthetic records, Study E observational boundary, 13 deterministic unit tests (`test_study_boundaries.py` + `test_native_integration.py`), JSON syntax across `artifact/**/*.json` and `docs/protocol-manifest.json`, and `pages/index.html` integrity |
+| Repository layout & artifact check | `make check` (`make artifact-check` + `make site-check`) | Validates task packages, all 546 Study A–F synthetic records, Study E observational boundary, segregated `artifact/pilot/` cohorts via fail-closed `validate_pilot()` when present, 13 deterministic unit tests (`test_study_boundaries.py` + `test_native_integration.py`), JSON syntax across `artifact/**/*.json` and `docs/protocol-manifest.json`, and `pages/index.html` integrity |
 | Study F synthetic dry-run | `python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture` | Proves end-to-end matched 3-arm Study F parsing, 6-scenario coverage, kernel-overhead quarantine, and `native-integration-report.v1` emission |
-| Decapod governance readiness | `decapod validate` | Verifies `.decapod/config.toml` proof profile (`repo.pr-readiness.v1`), `.decapod/governance.json`, material living-spec prose under `.decapod/managed/specs/*.md`, entrypoints, checkpoints, and required local proof commands |
+| Decapod governance readiness | `decapod validate` | Verifies `.decapod/config.toml` proof profile (`repo.pr-readiness.v1`, monotonic command contract + reconciled `reviewed_sources_digest`), non-circular dual-root verification when verifier/workflow sources change, `.decapod/governance.json`, material living-spec prose under `.decapod/managed/specs/*.md`, release-aligned `0.191.0` entrypoints/Dockerfile/workflow pin, checkpoints, and required local proof commands |
 
 ## Evidence Artifacts
 
@@ -119,7 +119,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `466cf8c5fe909417ac00c3bc1ce1f89e7c36a5226c9190aaccbd3793bd751653`
+- Repository signal fingerprint: `aee2911d5e7078208514499de124f19ab7adb9c53d62e54ccdf3a4db3c5a66c4`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (18 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

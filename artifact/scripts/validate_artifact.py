@@ -40,7 +40,7 @@ def validate_runs(root: Path) -> tuple[int, set[str]]:
     count = 0
     kinds: set[str] = set()
     for path in sorted(root.rglob("*.json")):
-        if path.name in {"summary.json", "task.json", "manifest.json"} or "tasks" in path.parts or "schemas" in path.parts or "observational" in path.parts:
+        if path.name in {"summary.json", "task.json", "manifest.json"} or "tasks" in path.parts or "schemas" in path.parts or "observational" in path.parts or "pilot" in path.parts:
             continue
         record = json.loads(path.read_text())
         if "kind" not in record:
@@ -104,6 +104,48 @@ def validate_observations(root: Path) -> int:
     return count
 
 
+def validate_pilot(root: Path) -> tuple[int, int]:
+    """Validate strictly segregated pilot cohorts under artifact/pilot/ without mixing synthetic fixtures."""
+    pilot_root = root / "pilot"
+    if not pilot_root.exists():
+        return 0, 0
+    pilot_runs = 0
+    kernel_reports = 0
+    for path in sorted(pilot_root.rglob("*.json")):
+        record = json.loads(path.read_text())
+        schema = record.get("schema_version")
+        if schema == "native-integration-bundle.v1":
+            if record.get("kind") != "pilot" or record.get("data_kind") != "pilot":
+                raise SystemExit(f"{path}: artifact/pilot/ bundles must have kind=pilot and data_kind=pilot")
+            try:
+                bundle_records = study_f.load_records_from_path(path)
+                study_f.evaluate_dataset(bundle_records, requested_data_kind="pilot")
+            except study_f.ValidationError as exc:
+                raise SystemExit(f"{path}: {exc}") from exc
+            pilot_runs += len(bundle_records)
+        elif schema == "study-f-deterministic-kernel-qualification.v1":
+            require(
+                record,
+                [
+                    "schema_version",
+                    "generated_at",
+                    "non_efficacy_notice",
+                    "verified_binaries",
+                    "fixture_base",
+                    "isolated_kernel_ipc_latency_ms",
+                    "scenario_invariants",
+                    "all_6_invariants_verified",
+                ],
+                str(path),
+            )
+            if "never proves agent efficacy" not in str(record["non_efficacy_notice"]).lower():
+                raise SystemExit(f"{path}: deterministic kernel report missing non-efficacy disclaimer")
+            kernel_reports += 1
+        else:
+            raise SystemExit(f"{path}: unsupported schema_version {schema!r} under artifact/pilot/")
+    return pilot_runs, kernel_reports
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifact-root", type=Path, default=Path("artifact"))
@@ -111,7 +153,11 @@ def main() -> None:
     tasks = validate_tasks(args.artifact_root / "tasks")
     runs, kinds = validate_runs(args.artifact_root)
     observations = validate_observations(args.artifact_root)
-    print(f"validated {tasks} task package(s), {runs} run record(s), kind={next(iter(kinds), 'none')}, {observations} observational record(s)")
+    pilot_runs, kernel_reports = validate_pilot(args.artifact_root)
+    print(
+        f"validated {tasks} task package(s), {runs} run record(s), kind={next(iter(kinds), 'none')}, "
+        f"{observations} observational record(s), {pilot_runs} pilot record(s), {kernel_reports} deterministic kernel report(s)"
+    )
 
 
 if __name__ == "__main__":
