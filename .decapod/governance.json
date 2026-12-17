@@ -43,6 +43,11 @@
       "id": "study-f-frozen-matching-ordered-proof",
       "summary": "Canonicalize the expanded proof command list and reviewed digest",
       "input_digest": "sha256:8bf9e73c5b48933adeb7653e9ebf5d3760660e53912748f10a165080cb2915bc"
+    },
+    {
+      "id": "study-f-frozen-matching-operations-review",
+      "summary": "Review operations and proof usage for the additive design regression suite",
+      "input_digest": "sha256:be6631172a81b1e637b4286af436cd6696b4f329b0d14d1ec137fed1017711dc"
     }
   ],
   "intents": {
@@ -87,7 +92,7 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Reviewed the new required candidate suite, accepted overlay and ordered command declaration.",
+          "reason": "Verified the separation between accepted evaluator overlay and candidate-specific regression execution after the operational proof addition.",
           "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
           "reviewed_diff_fingerprint": "e8020da87cab2f90b3d84dcfd5f2786ae3538a34fa7d543383968bb4727056ee",
           "spec_material_hash": "dc27f4d327a881baadda4d00df3b9033571ab8ff91cb8cd9f25e025791310fdd"
@@ -95,15 +100,23 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Reviewed current design and receipt options, coverage report schema and candidate CLI regression.",
+          "reason": "Reviewed evaluator CLI, programmatic dataset evaluation, observation digest binding and report coverage against the unchanged public entry point.",
           "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
           "reviewed_diff_fingerprint": "e8020da87cab2f90b3d84dcfd5f2786ae3538a34fa7d543383968bb4727056ee",
           "spec_material_hash": "8d5000324c107b3cba7db7fdbd7480cf51732d80ac2d09cbd8f6ad337c6a7b6e"
         },
         {
           "disposition": "updated",
+          "path": ".decapod/managed/specs/OPERATIONS.md",
+          "reason": "Reviewed Makefile artifact-check and the required candidate proof with the existing local suite, hosted workflow, and unchanged accepted command coverage.",
+          "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
+          "reviewed_diff_fingerprint": "e8020da87cab2f90b3d84dcfd5f2786ae3538a34fa7d543383968bb4727056ee",
+          "spec_material_hash": "092b3e54757ffe92b077e6d601d7b31efffcb15fefc24340399772970c41666c"
+        },
+        {
+          "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Rechecked monotonic proof coverage and continued independence of externally retained observation receipts.",
+          "reason": "Reviewed independent observation custody and verified that the new proof augments the accepted scope and does not authorize trial execution or publication.",
           "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
           "reviewed_diff_fingerprint": "e8020da87cab2f90b3d84dcfd5f2786ae3538a34fa7d543383968bb4727056ee",
           "spec_material_hash": "589f9a0d7e4ffaa84853f90899fbaf531ea7a9e9d4d161a2516b7bf1cc7cafff"
@@ -117,13 +130,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797532472Z"
+      "updated_at": "1797532627Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:15b110f34e9e03a27d60e040566e825dc67c8af6e05a1b01b8bae47a9049920e",
+      "artifact_hash": "sha256:e8edf7e6c9ee58da450bc9e5c041c634b46f2cc231a10e8fa863668a4d6c92f6",
       "checks": [
         {
           "name": "accepted-artifact-verifier",
@@ -156,6 +169,10 @@
         {
           "name": "independent-json-schema-check",
           "status": "passed"
+        },
+        {
+          "name": "operational-spec-review",
+          "status": "failed"
         },
         {
           "name": "synthetic-cli-mutations",
@@ -211,10 +228,17 @@
             "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
             "kind": "trajectory_step_recorded",
             "sequence": 8
+          },
+          {
+            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "event_id": "event:9",
+            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "kind": "trajectory_step_recorded",
+            "sequence": 9
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 8,
+        "next_sequence": 9,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MA2JRG2ZTRNRHHN08HNBN6RJ": {
@@ -309,6 +333,23 @@
                 ],
                 "sequence": 8,
                 "validation_findings": []
+              },
+              {
+                "action": "validation",
+                "custody_event_id": "event:9",
+                "observations": [
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  "Epoch ve_4846a7976dc8af71 required an Operations review because of the additive Makefile and proof declarations. Documented the exact new required check, reviewed all four canonical specs, and retained accepted checks."
+                ],
+                "proof_refs": [
+                  "operational-spec-review"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 9,
+                "validation_findings": []
               }
             ]
           }
@@ -319,6 +360,7 @@
       "evidence": [
         "Accepted revision fe3af05cd305129c525c43cdb426763b97190805 reproduced false matching on synthetic rows. Repaired CLI preserved both historical descriptive reports byte-for-byte. Independent holdouts and exact governed validation remain open.",
         "Epoch ve_478e9bca69faa0cd rejected the ordering of the expanded command list. Added the required command in lexical order and reconciled the reviewed digest; accepted commands and execution specs are byte-identical.",
+        "Epoch ve_4846a7976dc8af71 required an Operations review because of the additive Makefile and proof declarations. Documented the exact new required check, reviewed all four canonical specs, and retained accepted checks.",
         "Epoch ve_7de94bf0f6fddebe showed the accepted evaluator overlay correctly reproduces new regression failures. Existing unit suite is restored exactly, and candidate regressions are a new required check with reviewed monotonic coverage.",
         "Exact candidate reports 197 passes, one publication gate failure for explicit spec review. Reviewed architecture, interfaces and security. Narrow source checks pass.",
         "Exact governed run ve_b84b1b35b7df4cdc reached the accepted-base artifact verifier. Its accepted discovery contract treats unknown JSON under artifact as a run. Moved the declaration into the protocol directory and preserved the accepted verifier bytes and checks."
@@ -330,7 +372,9 @@
       "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
       "modified_files": [
         ".decapod/config.toml",
+        ".decapod/managed/specs/OPERATIONS.md",
         ".decapod/managed/specs/SECURITY.md",
+        ".decapod/managed/specs/VALIDATION.md",
         "artifact/designs/native-integration-synthetic-v1.json",
         "artifact/proof/test_native_integration_design.py",
         "artifact/scripts/evaluate_native_integration.py",

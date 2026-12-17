@@ -10,6 +10,7 @@ Every research claim, schema invariant, and fail-closed boundary guard in `accou
 - `site-validate`: `python3 -B artifact/scripts/validate_site.py`
 - `study-f-dry-run`: `python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture`
 - `unit-tests`: `python3 -B -m unittest discover -s artifact/tests -p test_*.py`
+- `study-f-design-tests`: `python3 -B artifact/proof/test_native_integration_design.py`. The candidate pass exercises omissions, renamed or repeated membership, additional strata, receipt binding, denial opportunity accounting, and an end-to-end CLI control.
 - `decapod validate`: full governed workbranch readiness verification
 
 ## Promotion Gates
