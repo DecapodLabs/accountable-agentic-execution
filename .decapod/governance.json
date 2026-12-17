@@ -28,6 +28,11 @@
       "id": "study-f-frozen-matching-spec-review",
       "summary": "Record explicit architecture, interface and security review against the matched evaluator",
       "input_digest": "sha256:f92704e83fe62b1d8d53fbff5d53d7b5df1c3d8bbe76d6ba4f87308fa916e83a"
+    },
+    {
+      "id": "study-f-frozen-matching-protocol-layout",
+      "summary": "Keep study design metadata outside the accepted run-discovery tree",
+      "input_digest": "sha256:e80c29d8a9a77362ac5cc6fb25a064059f3858c60169102c943e3b7d76626d5c"
     }
   ],
   "intents": {
@@ -72,25 +77,25 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "The design file is independent of submitted outcomes, and the evaluator forms paired CLI contrasts from each native stratum’s planned populations.",
-          "reviewed_code_fingerprint": "74ab708fa0f0e14208272aff3cdf2eadb5dc4fa853cc18457531cdbc3839c65e",
-          "reviewed_diff_fingerprint": "501355fd20377feeefc33770d4d4d330a87eedd07caf3dae53c152cc33e41a54",
-          "spec_material_hash": "d88fa70b250442864a5ee31e56e12e089736d9c5c7a9c0640fc2a80d333d122e"
+          "reason": "Moved the frozen design into the protocol directory and preserved the accepted artifact tree's run discovery boundary.",
+          "reviewed_code_fingerprint": "3b0a69564a9dbdf4436409fb40ba76bac33ab21df25c97298e798fbf4c7e3847",
+          "reviewed_diff_fingerprint": "db638a33d081b3be612c1f772aa752f683483570d99672f91b1ed1f3128c66f6",
+          "spec_material_hash": "c9993a255a285af811a3834173dd2e2f8b392c858386d75988ea6e05478e000a"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Reviewed frozen design and independent observation inputs, incomplete outcome handling, and coverage fields against the real evaluator and schema.",
-          "reviewed_code_fingerprint": "74ab708fa0f0e14208272aff3cdf2eadb5dc4fa853cc18457531cdbc3839c65e",
-          "reviewed_diff_fingerprint": "501355fd20377feeefc33770d4d4d330a87eedd07caf3dae53c152cc33e41a54",
+          "reason": "Rechecked evaluator default lookup in the protocol directory, along with caller-supplied design and receipt inputs.",
+          "reviewed_code_fingerprint": "3b0a69564a9dbdf4436409fb40ba76bac33ab21df25c97298e798fbf4c7e3847",
+          "reviewed_diff_fingerprint": "db638a33d081b3be612c1f772aa752f683483570d99672f91b1ed1f3128c66f6",
           "spec_material_hash": "8d5000324c107b3cba7db7fdbd7480cf51732d80ac2d09cbd8f6ad337c6a7b6e"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Reviewed logical population and receipt-binding protections, independent receipt custody, and separation from release authority.",
-          "reviewed_code_fingerprint": "74ab708fa0f0e14208272aff3cdf2eadb5dc4fa853cc18457531cdbc3839c65e",
-          "reviewed_diff_fingerprint": "501355fd20377feeefc33770d4d4d330a87eedd07caf3dae53c152cc33e41a54",
+          "reason": "Reviewed the moved fixed design document and confirmed that run integrity, independent receipt custody and publication boundaries remain enforced.",
+          "reviewed_code_fingerprint": "3b0a69564a9dbdf4436409fb40ba76bac33ab21df25c97298e798fbf4c7e3847",
+          "reviewed_diff_fingerprint": "db638a33d081b3be612c1f772aa752f683483570d99672f91b1ed1f3128c66f6",
           "spec_material_hash": "589f9a0d7e4ffaa84853f90899fbaf531ea7a9e9d4d161a2516b7bf1cc7cafff"
         }
       ],
@@ -102,14 +107,18 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797531686Z"
+      "updated_at": "1797532001Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:e50d637f6f9b671cabd48658305590baeeedeea2b0fa0f0aea28e6cada94a9f4",
+      "artifact_hash": "sha256:6f116ac552d76dbd604fa430f03b6137611731e10652b3a34f3535c5834e830c",
       "checks": [
+        {
+          "name": "accepted-artifact-verifier",
+          "status": "failed"
+        },
         {
           "name": "baseline-cli-reproduction",
           "status": "passed"
@@ -163,10 +172,17 @@
             "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
             "kind": "trajectory_step_recorded",
             "sequence": 5
+          },
+          {
+            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "event_id": "event:6",
+            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "kind": "trajectory_step_recorded",
+            "sequence": 6
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 6,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MA2JRG2ZTRNRHHN08HNBN6RJ": {
@@ -213,6 +229,22 @@
                 ],
                 "sequence": 5,
                 "validation_findings": []
+              },
+              {
+                "action": "validation",
+                "custody_event_id": "event:6",
+                "observations": [
+                  "docs/native-integration-synthetic-design-v1.json",
+                  "Exact governed run ve_b84b1b35b7df4cdc reached the accepted-base artifact verifier. Its accepted discovery contract treats unknown JSON under artifact as a run. Moved the declaration into the protocol directory and preserved the accepted verifier bytes and checks."
+                ],
+                "proof_refs": [
+                  "accepted-artifact-verifier"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 6,
+                "validation_findings": []
               }
             ]
           }
@@ -222,7 +254,8 @@
       "destination": "pull request",
       "evidence": [
         "Accepted revision fe3af05cd305129c525c43cdb426763b97190805 reproduced false matching on synthetic rows. Repaired CLI preserved both historical descriptive reports byte-for-byte. Independent holdouts and exact governed validation remain open.",
-        "Exact candidate reports 197 passes, one publication gate failure for explicit spec review. Reviewed architecture, interfaces and security. Narrow source checks pass."
+        "Exact candidate reports 197 passes, one publication gate failure for explicit spec review. Reviewed architecture, interfaces and security. Narrow source checks pass.",
+        "Exact governed run ve_b84b1b35b7df4cdc reached the accepted-base artifact verifier. Its accepted discovery contract treats unknown JSON under artifact as a run. Moved the declaration into the protocol directory and preserved the accepted verifier bytes and checks."
       ],
       "inspected_files": [
         "artifact/scripts/evaluate_native_integration.py",
@@ -233,7 +266,8 @@
         ".decapod/managed/specs/SECURITY.md",
         "artifact/designs/native-integration-synthetic-v1.json",
         "artifact/scripts/evaluate_native_integration.py",
-        "artifact/tests/test_native_integration.py"
+        "artifact/tests/test_native_integration.py",
+        "docs/native-integration-synthetic-design-v1.json"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"

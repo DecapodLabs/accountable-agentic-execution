@@ -409,7 +409,7 @@ def _control_signature(record: dict[str, Any]) -> tuple[Any, ...]:
     )
 
 
-SYNTHETIC_DESIGN = Path(__file__).resolve().parents[1] / "designs/native-integration-synthetic-v1.json"
+SYNTHETIC_DESIGN = Path(__file__).resolve().parents[2] / "docs/native-integration-synthetic-design-v1.json"
 
 
 def _population(record: dict[str, Any]) -> tuple[str, str, int]:
