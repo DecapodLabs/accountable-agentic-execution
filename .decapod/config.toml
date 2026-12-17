@@ -40,6 +40,13 @@ description = "Validate static project dashboard HTML, synthetic disclosures, an
 required = true
 
 [[proof.commands]]
+name = "study-f-design-tests"
+command = "python3"
+args = ["-B", "artifact/proof/test_native_integration_design.py"]
+description = "Verify frozen Study F populations, observation bindings, and per-case denial opportunities"
+required = true
+
+[[proof.commands]]
 name = "study-f-dry-run"
 command = "python3"
 args = ["-B", "artifact/scripts/evaluate_native_integration.py", "--input", "artifact/fixtures/native-integration", "--data-kind", "synthetic_fixture"]
@@ -53,19 +60,12 @@ args = ["-B", "-m", "unittest", "discover", "-s", "artifact/tests", "-p", "test_
 description = "Run deterministic Study B-D and Study F positive and negative-control unit tests"
 required = true
 
-[[proof.commands]]
-name = "study-f-design-tests"
-command = "python3"
-args = ["-B", "artifact/proof/test_native_integration_design.py"]
-description = "Verify frozen Study F populations, observation bindings, and per-case denial opportunities"
-required = true
-
 [proof.required_profile]
 id = "repo.pr-readiness.v1"
 reviewed_sources_digest = "sha256:6ffb748d828802569706ffc0d15a47cd8ea578611077b6f9753b0728e19d3389"
 
 [proof.repository_contract]
-reviewed_commands_digest = "sha256:5c91982359ccb84faf8e8c528d48ee49e283d44c70abf059a32343787b71a054"
+reviewed_commands_digest = "sha256:d877eb7666a82b5726f47e8ca1b169e5fd60d1846897c8c44984b795054876dd"
 
 [[proof.repository_contract.source_coverage]]
 source = ".github/workflows/decapod-validate.yml"

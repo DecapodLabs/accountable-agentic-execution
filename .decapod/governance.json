@@ -38,6 +38,11 @@
       "id": "study-f-frozen-matching-additive-proof",
       "summary": "Require frozen design regressions while preserving every accepted proof command",
       "input_digest": "sha256:360b90ab36fc14ea803984e2872f9f9788474599bf19a78cd87c5d130e328ff6"
+    },
+    {
+      "id": "study-f-frozen-matching-ordered-proof",
+      "summary": "Canonicalize the expanded proof command list and reviewed digest",
+      "input_digest": "sha256:8bf9e73c5b48933adeb7653e9ebf5d3760660e53912748f10a165080cb2915bc"
     }
   ],
   "intents": {
@@ -82,25 +87,25 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Verified separate required execution of candidate-specific regressions during candidate proof, preserving the accepted unit test overlay.",
+          "reason": "Reviewed the new required candidate suite, accepted overlay and ordered command declaration.",
           "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
-          "reviewed_diff_fingerprint": "30481709b43a13b61e310c19edacba6400263dac5ea0fe0601724d780ef55fec",
+          "reviewed_diff_fingerprint": "e8020da87cab2f90b3d84dcfd5f2786ae3538a34fa7d543383968bb4727056ee",
           "spec_material_hash": "dc27f4d327a881baadda4d00df3b9033571ab8ff91cb8cd9f25e025791310fdd"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Reviewed both evaluator paths and the Makefile and governed proof entry points for the new CLI regression coverage.",
+          "reason": "Reviewed current design and receipt options, coverage report schema and candidate CLI regression.",
           "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
-          "reviewed_diff_fingerprint": "30481709b43a13b61e310c19edacba6400263dac5ea0fe0601724d780ef55fec",
+          "reviewed_diff_fingerprint": "e8020da87cab2f90b3d84dcfd5f2786ae3538a34fa7d543383968bb4727056ee",
           "spec_material_hash": "8d5000324c107b3cba7db7fdbd7480cf51732d80ac2d09cbd8f6ad337c6a7b6e"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Reviewed the additive proof contract and confirmed all accepted commands, tools, source coverage and trust boundaries are preserved while the new tests must pass on the candidate.",
+          "reason": "Rechecked monotonic proof coverage and continued independence of externally retained observation receipts.",
           "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
-          "reviewed_diff_fingerprint": "30481709b43a13b61e310c19edacba6400263dac5ea0fe0601724d780ef55fec",
+          "reviewed_diff_fingerprint": "e8020da87cab2f90b3d84dcfd5f2786ae3538a34fa7d543383968bb4727056ee",
           "spec_material_hash": "589f9a0d7e4ffaa84853f90899fbaf531ea7a9e9d4d161a2516b7bf1cc7cafff"
         }
       ],
@@ -112,13 +117,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797532330Z"
+      "updated_at": "1797532472Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:c6c0559b490fe07f7c5444b36b51ece16baa6b18140070f43205b1c4e5d9f2e2",
+      "artifact_hash": "sha256:15b110f34e9e03a27d60e040566e825dc67c8af6e05a1b01b8bae47a9049920e",
       "checks": [
         {
           "name": "accepted-artifact-verifier",
@@ -139,6 +144,10 @@
         {
           "name": "focused-matching-unit-tests",
           "status": "passed"
+        },
+        {
+          "name": "guided-proof-command-order",
+          "status": "failed"
         },
         {
           "name": "historical-pilot-reports-byte-comparison",
@@ -195,10 +204,17 @@
             "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
             "kind": "trajectory_step_recorded",
             "sequence": 7
+          },
+          {
+            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "event_id": "event:8",
+            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "kind": "trajectory_step_recorded",
+            "sequence": 8
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 7,
+        "next_sequence": 8,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MA2JRG2ZTRNRHHN08HNBN6RJ": {
@@ -278,6 +294,21 @@
                 ],
                 "sequence": 7,
                 "validation_findings": []
+              },
+              {
+                "action": "validation",
+                "custody_event_id": "event:8",
+                "observations": [
+                  "Epoch ve_478e9bca69faa0cd rejected the ordering of the expanded command list. Added the required command in lexical order and reconciled the reviewed digest; accepted commands and execution specs are byte-identical."
+                ],
+                "proof_refs": [
+                  "guided-proof-command-order"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 8,
+                "validation_findings": []
               }
             ]
           }
@@ -287,6 +318,7 @@
       "destination": "pull request",
       "evidence": [
         "Accepted revision fe3af05cd305129c525c43cdb426763b97190805 reproduced false matching on synthetic rows. Repaired CLI preserved both historical descriptive reports byte-for-byte. Independent holdouts and exact governed validation remain open.",
+        "Epoch ve_478e9bca69faa0cd rejected the ordering of the expanded command list. Added the required command in lexical order and reconciled the reviewed digest; accepted commands and execution specs are byte-identical.",
         "Epoch ve_7de94bf0f6fddebe showed the accepted evaluator overlay correctly reproduces new regression failures. Existing unit suite is restored exactly, and candidate regressions are a new required check with reviewed monotonic coverage.",
         "Exact candidate reports 197 passes, one publication gate failure for explicit spec review. Reviewed architecture, interfaces and security. Narrow source checks pass.",
         "Exact governed run ve_b84b1b35b7df4cdc reached the accepted-base artifact verifier. Its accepted discovery contract treats unknown JSON under artifact as a run. Moved the declaration into the protocol directory and preserved the accepted verifier bytes and checks."
