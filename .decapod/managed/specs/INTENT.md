@@ -69,7 +69,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Contract Snapshot
 
-- Tracked significant codebase files: 26 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (19), `lab-example/` (3)
+- Tracked significant codebase files: 27 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (20), `lab-example/` (3)
 - Core modules: 0 | Workflows: 2 | Integration targets: 0
 <!-- decapod:codebase-contract:end -->
 
@@ -77,7 +77,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `3b0a69564a9dbdf4436409fb40ba76bac33ab21df25c97298e798fbf4c7e3847`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (20 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -44,6 +44,7 @@ artifact-check:
 	@echo "\n=== Validating Research Artifact ==="
 	@python3 -B artifact/scripts/validate_artifact.py
 	@python3 -B -m unittest discover -s artifact/tests -p 'test_*.py'
+	@python3 -B artifact/proof/test_native_integration_design.py
 	@python3 -c 'import json, pathlib; [json.loads(p.read_text()) for p in pathlib.Path("artifact").rglob("*.json")]; json.loads(pathlib.Path("docs/protocol-manifest.json").read_text()); print("validated JSON syntax")'
 
 site-check:

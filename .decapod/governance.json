@@ -33,6 +33,11 @@
       "id": "study-f-frozen-matching-protocol-layout",
       "summary": "Keep study design metadata outside the accepted run-discovery tree",
       "input_digest": "sha256:e80c29d8a9a77362ac5cc6fb25a064059f3858c60169102c943e3b7d76626d5c"
+    },
+    {
+      "id": "study-f-frozen-matching-additive-proof",
+      "summary": "Require frozen design regressions while preserving every accepted proof command",
+      "input_digest": "sha256:360b90ab36fc14ea803984e2872f9f9788474599bf19a78cd87c5d130e328ff6"
     }
   ],
   "intents": {
@@ -77,25 +82,25 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Moved the frozen design into the protocol directory and preserved the accepted artifact tree's run discovery boundary.",
-          "reviewed_code_fingerprint": "3b0a69564a9dbdf4436409fb40ba76bac33ab21df25c97298e798fbf4c7e3847",
-          "reviewed_diff_fingerprint": "db638a33d081b3be612c1f772aa752f683483570d99672f91b1ed1f3128c66f6",
-          "spec_material_hash": "c9993a255a285af811a3834173dd2e2f8b392c858386d75988ea6e05478e000a"
+          "reason": "Verified separate required execution of candidate-specific regressions during candidate proof, preserving the accepted unit test overlay.",
+          "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
+          "reviewed_diff_fingerprint": "30481709b43a13b61e310c19edacba6400263dac5ea0fe0601724d780ef55fec",
+          "spec_material_hash": "dc27f4d327a881baadda4d00df3b9033571ab8ff91cb8cd9f25e025791310fdd"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Rechecked evaluator default lookup in the protocol directory, along with caller-supplied design and receipt inputs.",
-          "reviewed_code_fingerprint": "3b0a69564a9dbdf4436409fb40ba76bac33ab21df25c97298e798fbf4c7e3847",
-          "reviewed_diff_fingerprint": "db638a33d081b3be612c1f772aa752f683483570d99672f91b1ed1f3128c66f6",
+          "reason": "Reviewed both evaluator paths and the Makefile and governed proof entry points for the new CLI regression coverage.",
+          "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
+          "reviewed_diff_fingerprint": "30481709b43a13b61e310c19edacba6400263dac5ea0fe0601724d780ef55fec",
           "spec_material_hash": "8d5000324c107b3cba7db7fdbd7480cf51732d80ac2d09cbd8f6ad337c6a7b6e"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Reviewed the moved fixed design document and confirmed that run integrity, independent receipt custody and publication boundaries remain enforced.",
-          "reviewed_code_fingerprint": "3b0a69564a9dbdf4436409fb40ba76bac33ab21df25c97298e798fbf4c7e3847",
-          "reviewed_diff_fingerprint": "db638a33d081b3be612c1f772aa752f683483570d99672f91b1ed1f3128c66f6",
+          "reason": "Reviewed the additive proof contract and confirmed all accepted commands, tools, source coverage and trust boundaries are preserved while the new tests must pass on the candidate.",
+          "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
+          "reviewed_diff_fingerprint": "30481709b43a13b61e310c19edacba6400263dac5ea0fe0601724d780ef55fec",
           "spec_material_hash": "589f9a0d7e4ffaa84853f90899fbaf531ea7a9e9d4d161a2516b7bf1cc7cafff"
         }
       ],
@@ -107,16 +112,20 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797532001Z"
+      "updated_at": "1797532330Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:6f116ac552d76dbd604fa430f03b6137611731e10652b3a34f3535c5834e830c",
+      "artifact_hash": "sha256:c6c0559b490fe07f7c5444b36b51ece16baa6b18140070f43205b1c4e5d9f2e2",
       "checks": [
         {
           "name": "accepted-artifact-verifier",
+          "status": "failed"
+        },
+        {
+          "name": "accepted-unit-test-overlay",
           "status": "failed"
         },
         {
@@ -179,10 +188,17 @@
             "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
             "kind": "trajectory_step_recorded",
             "sequence": 6
+          },
+          {
+            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "event_id": "event:7",
+            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "kind": "trajectory_step_recorded",
+            "sequence": 7
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 6,
+        "next_sequence": 7,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MA2JRG2ZTRNRHHN08HNBN6RJ": {
@@ -245,6 +261,23 @@
                 ],
                 "sequence": 6,
                 "validation_findings": []
+              },
+              {
+                "action": "validation",
+                "custody_event_id": "event:7",
+                "observations": [
+                  ".decapod/config.toml",
+                  "artifact/proof/test_native_integration_design.py",
+                  "Epoch ve_7de94bf0f6fddebe showed the accepted evaluator overlay correctly reproduces new regression failures. Existing unit suite is restored exactly, and candidate regressions are a new required check with reviewed monotonic coverage."
+                ],
+                "proof_refs": [
+                  "accepted-unit-test-overlay"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 7,
+                "validation_findings": []
               }
             ]
           }
@@ -254,6 +287,7 @@
       "destination": "pull request",
       "evidence": [
         "Accepted revision fe3af05cd305129c525c43cdb426763b97190805 reproduced false matching on synthetic rows. Repaired CLI preserved both historical descriptive reports byte-for-byte. Independent holdouts and exact governed validation remain open.",
+        "Epoch ve_7de94bf0f6fddebe showed the accepted evaluator overlay correctly reproduces new regression failures. Existing unit suite is restored exactly, and candidate regressions are a new required check with reviewed monotonic coverage.",
         "Exact candidate reports 197 passes, one publication gate failure for explicit spec review. Reviewed architecture, interfaces and security. Narrow source checks pass.",
         "Exact governed run ve_b84b1b35b7df4cdc reached the accepted-base artifact verifier. Its accepted discovery contract treats unknown JSON under artifact as a run. Moved the declaration into the protocol directory and preserved the accepted verifier bytes and checks."
       ],
@@ -263,8 +297,10 @@
       ],
       "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
       "modified_files": [
+        ".decapod/config.toml",
         ".decapod/managed/specs/SECURITY.md",
         "artifact/designs/native-integration-synthetic-v1.json",
+        "artifact/proof/test_native_integration_design.py",
         "artifact/scripts/evaluate_native_integration.py",
         "artifact/tests/test_native_integration.py",
         "docs/native-integration-synthetic-design-v1.json"
