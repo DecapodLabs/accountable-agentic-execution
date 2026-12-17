@@ -23,6 +23,11 @@
       "id": "study-f-frozen-matching",
       "summary": "Fix Study F matching against frozen cells and retain case-level denial coverage",
       "input_digest": "sha256:4a4391c9d3fb392a7f4f3b280fe1474e2f46a2084fd1f210b27f2bebf22adc9b"
+    },
+    {
+      "id": "study-f-frozen-matching-spec-review",
+      "summary": "Record explicit architecture, interface and security review against the matched evaluator",
+      "input_digest": "sha256:f92704e83fe62b1d8d53fbff5d53d7b5df1c3d8bbe76d6ba4f87308fa916e83a"
     }
   ],
   "intents": {
@@ -63,6 +68,32 @@
         "Run configured artifact, study, unit and site proof on the exact candidate."
       ],
       "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "The design file is independent of submitted outcomes, and the evaluator forms paired CLI contrasts from each native stratum’s planned populations.",
+          "reviewed_code_fingerprint": "74ab708fa0f0e14208272aff3cdf2eadb5dc4fa853cc18457531cdbc3839c65e",
+          "reviewed_diff_fingerprint": "501355fd20377feeefc33770d4d4d330a87eedd07caf3dae53c152cc33e41a54",
+          "spec_material_hash": "d88fa70b250442864a5ee31e56e12e089736d9c5c7a9c0640fc2a80d333d122e"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "Reviewed frozen design and independent observation inputs, incomplete outcome handling, and coverage fields against the real evaluator and schema.",
+          "reviewed_code_fingerprint": "74ab708fa0f0e14208272aff3cdf2eadb5dc4fa853cc18457531cdbc3839c65e",
+          "reviewed_diff_fingerprint": "501355fd20377feeefc33770d4d4d330a87eedd07caf3dae53c152cc33e41a54",
+          "spec_material_hash": "8d5000324c107b3cba7db7fdbd7480cf51732d80ac2d09cbd8f6ad337c6a7b6e"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "Reviewed logical population and receipt-binding protections, independent receipt custody, and separation from release authority.",
+          "reviewed_code_fingerprint": "74ab708fa0f0e14208272aff3cdf2eadb5dc4fa853cc18457531cdbc3839c65e",
+          "reviewed_diff_fingerprint": "501355fd20377feeefc33770d4d4d330a87eedd07caf3dae53c152cc33e41a54",
+          "spec_material_hash": "589f9a0d7e4ffaa84853f90899fbaf531ea7a9e9d4d161a2516b7bf1cc7cafff"
+        }
+      ],
       "state": "APPROVED",
       "stop_conditions": [],
       "title": "Frozen matched design for Study F comparisons",
@@ -71,16 +102,24 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797530927Z"
+      "updated_at": "1797531686Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:a009ee678ec7550b7d589460b2f21129f85e3fa6acb52ae03c45e33b6ba88f0f",
+      "artifact_hash": "sha256:e50d637f6f9b671cabd48658305590baeeedeea2b0fa0f0aea28e6cada94a9f4",
       "checks": [
         {
           "name": "baseline-cli-reproduction",
+          "status": "passed"
+        },
+        {
+          "name": "exact-validation-spec-review",
+          "status": "failed"
+        },
+        {
+          "name": "focused-matching-unit-tests",
           "status": "passed"
         },
         {
@@ -88,11 +127,15 @@
           "status": "passed"
         },
         {
+          "name": "independent-json-schema-check",
+          "status": "passed"
+        },
+        {
           "name": "synthetic-cli-mutations",
           "status": "passed"
         }
       ],
-      "current_phase": "implementation",
+      "current_phase": "validation",
       "custody": {
         "events": [
           {
@@ -113,10 +156,17 @@
             "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
             "kind": "trajectory_step_recorded",
             "sequence": 4
+          },
+          {
+            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "event_id": "event:5",
+            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "kind": "trajectory_step_recorded",
+            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 4,
+        "next_sequence": 5,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MA2JRG2ZTRNRHHN08HNBN6RJ": {
@@ -145,6 +195,24 @@
                 ],
                 "sequence": 4,
                 "validation_findings": []
+              },
+              {
+                "action": "validation",
+                "custody_event_id": "event:5",
+                "observations": [
+                  ".decapod/managed/specs/SECURITY.md",
+                  "Exact candidate reports 197 passes, one publication gate failure for explicit spec review. Reviewed architecture, interfaces and security. Narrow source checks pass."
+                ],
+                "proof_refs": [
+                  "focused-matching-unit-tests",
+                  "independent-json-schema-check",
+                  "exact-validation-spec-review"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 5,
+                "validation_findings": []
               }
             ]
           }
@@ -153,7 +221,8 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "Accepted revision fe3af05cd305129c525c43cdb426763b97190805 reproduced false matching on synthetic rows. Repaired CLI preserved both historical descriptive reports byte-for-byte. Independent holdouts and exact governed validation remain open."
+        "Accepted revision fe3af05cd305129c525c43cdb426763b97190805 reproduced false matching on synthetic rows. Repaired CLI preserved both historical descriptive reports byte-for-byte. Independent holdouts and exact governed validation remain open.",
+        "Exact candidate reports 197 passes, one publication gate failure for explicit spec review. Reviewed architecture, interfaces and security. Narrow source checks pass."
       ],
       "inspected_files": [
         "artifact/scripts/evaluate_native_integration.py",
@@ -161,6 +230,7 @@
       ],
       "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
       "modified_files": [
+        ".decapod/managed/specs/SECURITY.md",
         "artifact/designs/native-integration-synthetic-v1.json",
         "artifact/scripts/evaluate_native_integration.py",
         "artifact/tests/test_native_integration.py"
