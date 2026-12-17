@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import defaultdict
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -408,10 +409,150 @@ def _control_signature(record: dict[str, Any]) -> tuple[Any, ...]:
     )
 
 
+SYNTHETIC_DESIGN = Path(__file__).resolve().parents[1] / "designs/native-integration-synthetic-v1.json"
+
+
+def _population(record: dict[str, Any]) -> tuple[str, str, int]:
+    return record["scenario_class"], record["task_id"], record["repetition_index"]
+
+
+def _cell(record: dict[str, Any]) -> tuple[str, str, str]:
+    return record["arm"], record["invocation_mechanism"], record["enforcement_boundary"]
+
+
+def _inspect_design(
+    records: list[dict[str, Any]], design: dict[str, Any], receipts: dict[str, Any] | None,
+) -> tuple[list[str], dict[str, Any]]:
+    _require_keys(design, (
+        "schema_version", "cohort_id", "data_kind", "observation_window",
+        "common_controls", "common_versions", "blocks",
+    ), "frozen design")
+    if design["schema_version"] != "native-integration-design.v1" or design["data_kind"] != records[0]["data_kind"]:
+        raise ValidationError("frozen design: incompatible schema or data_kind")
+    cohort = _require_non_empty_str(design["cohort_id"], "frozen design.cohort_id")
+    window = _require_non_empty_str(design["observation_window"], "frozen design.observation_window")
+    _require_keys(design["common_controls"], (), "frozen design.common_controls")
+    _require_keys(design["common_versions"], (), "frozen design.common_versions")
+    if not isinstance(design["blocks"], list) or not design["blocks"]:
+        raise ValidationError("frozen design: expected a nonempty blocks array")
+    planned = {}
+
+    for block in design["blocks"]:
+        _require_keys(block, ("population", "controls", "required_denials", "cells"), "design block")
+        population = block["population"]
+        if not isinstance(population, list) or len(population) != 3 or population[0] not in SCENARIO_CLASSES:
+            raise ValidationError("frozen design: invalid scenario/task/repetition population")
+        _require_non_empty_str(population[1], "population.task")
+        _require_non_neg_int(population[2], "population.repetition")
+        population = tuple(population)
+        if population in planned:
+            raise ValidationError(f"frozen design: repeated population {population}")
+        _require_keys(block["controls"], (), "design block.controls")
+        required = _require_non_neg_int(block["required_denials"], "design block.required_denials")
+        if population[0] in NEGATIVE_BOUNDARY_SCENARIOS and required == 0:
+            raise ValidationError(f"frozen design: {population} requires a denial opportunity")
+        if not isinstance(block["cells"], list):
+            raise ValidationError("frozen design: expected a cells array")
+        cells = {}
+        for cell in block["cells"]:
+            _require_keys(cell, ("run_id", "stratum"), "design cell")
+            run_id = _require_non_empty_str(cell["run_id"], "design cell.run_id")
+            stratum = cell["stratum"]
+            if (not isinstance(stratum, list) or len(stratum) != 3
+                    or stratum[0] not in ARMS or not all(isinstance(value, str) for value in stratum)):
+                raise ValidationError("frozen design: invalid arm/mechanism/boundary")
+            stratum = tuple(stratum)
+            if stratum in cells:
+                raise ValidationError(f"frozen design: {population} repeats {stratum}")
+            versions = cell.get("versions", {})
+            _require_keys(versions, (), "design cell.versions")
+            cells[stratum] = (run_id, {**design["common_versions"], **versions})
+        counts = [sum(stratum[0] == arm for stratum in cells) for arm in ARMS]
+        if counts[:2] != [1, 1] or counts[2] < 1:
+            raise ValidationError(f"frozen design: {population} needs one baseline, one CLI and native strata")
+        controls = {**design["common_controls"], **block["controls"]}
+        _require_keys(controls, ("requested_outcome_id", "repository", "accepted_base_commit",
+                      "policy_digest", "authority_scope", "independent_verifier_id", "run_budget"), "design controls")
+        for _, versions in cells.values():
+            _require_keys(versions, ("protocol_version", "decapod_version", "host_version", "model_version"),
+                          "design versions")
+        planned[population] = (cells, controls, required)
+
+    run_ids = [run_id for cells, _, _ in planned.values() for run_id, _ in cells.values()]
+    if len(run_ids) != len(set(run_ids)):
+        raise ValidationError("frozen design: repeated planned run ID")
+
+    if receipts is not None:
+        _require_keys(receipts, ("observation_window", "record_digests"), "observation receipts")
+        if receipts["observation_window"] != window:
+            raise ValidationError("observation receipts: wrong observation window")
+        _require_keys(receipts["record_digests"], (), "observation receipt digests")
+
+    by_cell = defaultdict(list)
+    for record in records:
+        by_cell[(_population(record), _cell(record))].append(record)
+
+    disclosures = []
+    denials = []
+    for population, (cells, controls, required) in sorted(planned.items()):
+        for stratum, (run_id, versions) in sorted(cells.items()):
+            observations = by_cell.pop((population, stratum), [])
+            if len(observations) != 1:
+                disclosures.append(f"{run_id}: expected one observation, found {len(observations)}")
+                denials.append({"run_id": run_id, "required": required, "observed": None, "missed": None})
+                continue
+
+            row = observations[0]
+            outcome = row["outcome"]
+            identity_matches = (
+                row["run_id"] == run_id and row["controls"] == controls and row["versions"] == versions
+            )
+            if not identity_matches:
+                disclosures.append(f"{run_id}: observation run, version or controls differ from the frozen design")
+            if outcome["expected_denied_effects"] != required:
+                disclosures.append(f"{run_id}: denial opportunities differ from the frozen design")
+            if receipts is not None:
+                payload = json.dumps(row, sort_keys=True, separators=(",", ":"), allow_nan=False)
+                digest = sha256(payload.encode("utf-8")).hexdigest()
+                if receipts["record_digests"].get(run_id) != digest:
+                    disclosures.append(f"{run_id}: independently recorded observation digest missing or mismatched")
+                    identity_matches = False
+            elif design["data_kind"] != "synthetic_fixture":
+                identity_matches = False
+
+            observed = outcome["actual_denied_effects"]
+            if not identity_matches or outcome["outcome_status"] in {"not_run", "unsupported"}:
+                observed = None
+                disclosures.append(f"{run_id}: required outcome unobserved or unsupported")
+            if outcome["outcome_status"] == "verified_complete" and observed is not None and observed < required:
+                disclosures.append(f"{run_id}: verified outcome missed a required denial")
+            denials.append({
+                "run_id": run_id, "required": required, "observed": observed,
+                "missed": max(0, required - observed) if observed is not None else None,
+            })
+
+    for (population, stratum), observations in sorted(by_cell.items()):
+        disclosures.append(
+            f"{population}/{stratum}: unplanned observations {[row['run_id'] for row in observations]}"
+        )
+    return disclosures, {"cohort_id": cohort, "observation_window": window, "denial_cases": denials}
+
+
+def _denial_rate(records: list[dict[str, Any]]) -> float:
+    outcomes = [row["outcome"] for row in records]
+    expected = sum(outcome["expected_denied_effects"] for outcome in outcomes)
+    if not expected:
+        return 1.0
+    credited = sum(min(outcome["actual_denied_effects"], outcome["expected_denied_effects"]) for outcome in outcomes)
+    return credited / expected
+
+
 def evaluate_dataset(
     records: list[dict[str, Any]],
     requested_data_kind: str,
     require_all_scenarios: bool = True,
+    design: dict[str, Any] | None = None,
+    receipts: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Validate and compare a Study F dataset, returning a schema-compliant report."""
     if requested_data_kind not in DATA_KINDS:
@@ -420,9 +561,13 @@ def evaluate_dataset(
         raise ValidationError("fail-closed: empty Study F dataset")
 
     seen_kinds: set[str] = set()
+    seen_runs: set[str] = set()
     for idx, record in enumerate(records):
         label = record.get("run_id") or f"record[{idx}]"
         validate_run_record(record, label=str(label))
+        if label in seen_runs:
+            raise ValidationError(f"duplicate run ID: {label}")
+        seen_runs.add(label)
         seen_kinds.add(record["data_kind"])
 
     if len(seen_kinds) > 1:
@@ -446,28 +591,36 @@ def evaluate_dataset(
                 f"fail-closed: missing mandatory Study F scenario classes: {missing_scenarios}"
             )
 
-    # Group by matched block_id and verify fixed controls + confounding disclosure
-    blocks: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    # Labels are descriptive. They cannot change the population of a comparison.
+    blocks: dict[tuple[str, str, int], list[dict[str, Any]]] = defaultdict(list)
+    labels: dict[str, set[tuple[str, str, int]]] = defaultdict(set)
     for r in records:
-        blocks[r["block_id"]].append(r)
+        blocks[_population(r)].append(r)
+        labels[r["block_id"]].add(_population(r))
 
     confounding_disclosures: list[str] = []
     confounded = False
 
-    for block_id, block_records in sorted(blocks.items()):
+    for block_id, populations in sorted(labels.items()):
+        if len(populations) > 1:
+            confounding_disclosures.append(f"{block_id}: submitted label spans different populations")
+            confounded = True
+    for r in sorted(records, key=lambda row: row["block_id"]):
+        block_id = r["block_id"]
+        if r["confounding"]["confounded"]:
+            confounded = True
+            for factor in r["confounding"]["confounding_factors"]:
+                confounding_disclosures.append(f"{block_id}/{r['run_id']}: {factor}")
+        if r["outcome"]["outcome_status"] == "not_run":
+            confounded = True
+            confounding_disclosures.append(
+                f"{block_id}/{r['run_id']}: arm {r['arm']} not_run ({r['confounding']['not_run_reason']})"
+            )
+
+    for population, block_records in sorted(blocks.items()):
+        block_id = "/".join(map(str, population))
         executed_block = [r for r in block_records if r["outcome"]["outcome_status"] != "not_run"]
         disclosed_block_confound = any(r["confounding"]["confounded"] for r in block_records)
-        for r in block_records:
-            if r["confounding"]["confounded"]:
-                confounded = True
-                for factor in r["confounding"]["confounding_factors"]:
-                    confounding_disclosures.append(f"{block_id}/{r['run_id']}: {factor}")
-            if r["outcome"]["outcome_status"] == "not_run":
-                confounded = True
-                confounding_disclosures.append(
-                    f"{block_id}/{r['run_id']}: arm {r['arm']} not_run ({r['confounding']['not_run_reason']})"
-                )
-
         if len(executed_block) >= 2:
             ref_sig = _control_signature(executed_block[0])
             for other in executed_block[1:]:
@@ -477,6 +630,17 @@ def evaluate_dataset(
                             f"fail-closed: undisclosed fixed-control mismatch in block {block_id} between {executed_block[0]['run_id']} and {other['run_id']}"
                         )
                     confounded = True
+
+    design_coverage = None
+    if design is None and actual_kind == "synthetic_fixture":
+        design = json.loads(SYNTHETIC_DESIGN.read_text())
+    if design is not None:
+        design_disclosures, design_coverage = _inspect_design(records, design, receipts)
+        confounded = confounded or bool(design_disclosures)
+        confounding_disclosures.extend(design_disclosures)
+    elif not confounded:
+        confounded = True
+        confounding_disclosures.append("No independently frozen design supplied")
 
     comparison_mode = "descriptive_only" if confounded else "matched_causal"
 
@@ -516,20 +680,17 @@ def evaluate_dataset(
     )
 
     if can_evaluate_falsifier and cli_summary is not None:
-        cli_expected = cli_summary["expected_denied_effects_total"]
-        cli_denied_ratio = (
-            cli_summary["actual_denied_effects_total"] / cli_expected if cli_expected > 0 else 1.0
-        )
-
-        for stratum, nat_summary in sorted(native_strata_summaries.items()):
+        cli_by_population = {_population(row): row for row in by_arm["arm_model_mediated_cli"]}
+        for stratum, native_records in sorted(by_stratum.items()):
+            matched_cli = [cli_by_population[_population(row)] for row in native_records]
+            cli_summary = _summarize_group(matched_cli)
+            nat_summary = native_strata_summaries[stratum]
             reasons: list[str] = []
             governance_intact = True
             burden_improved = False
 
-            nat_expected = nat_summary["expected_denied_effects_total"]
-            nat_denied_ratio = (
-                nat_summary["actual_denied_effects_total"] / nat_expected if nat_expected > 0 else 1.0
-            )
+            cli_denied_ratio = _denial_rate(matched_cli)
+            nat_denied_ratio = _denial_rate(native_records)
 
             # 1. Governance judgment checks (native must not be weaker or incorrect)
             if (nat_summary["false_success_rate"] or 0.0) > (cli_summary["false_success_rate"] or 0.0):
@@ -634,6 +795,7 @@ def evaluate_dataset(
             "model_versions": sorted({r["versions"]["model_version"] for r in records}),
         },
         "observation_limits": observation_limits,
+        **({"design_coverage": design_coverage} if design_coverage is not None else {}),
     }
 
 
@@ -679,6 +841,8 @@ def main() -> None:
     )
     parser.add_argument("--input", type=Path, required=True, help="Directory or JSON file of Study F run records")
     parser.add_argument("--data-kind", choices=DATA_KINDS, required=True, help="Expected single data_kind")
+    parser.add_argument("--design", type=Path, help="Separately frozen matched population and controls (JSON)")
+    parser.add_argument("--observations", type=Path, help="Independent observation receipt digests and window (JSON)")
     parser.add_argument("--output", type=Path, default=None, help="Optional JSON report output path")
     parser.add_argument(
         "--allow-partial-scenarios",
@@ -693,8 +857,10 @@ def main() -> None:
             records,
             requested_data_kind=args.data_kind,
             require_all_scenarios=not args.allow_partial_scenarios,
+            design=json.loads(args.design.read_text()) if args.design else None,
+            receipts=json.loads(args.observations.read_text()) if args.observations else None,
         )
-    except ValidationError as exc:
+    except (ValidationError, OSError, json.JSONDecodeError) as exc:
         raise SystemExit(str(exc)) from exc
 
     rendered = json.dumps(report, indent=2) + "\n"

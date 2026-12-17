@@ -1,25 +1,32 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "4a24ec2adc85d36b37ae2efed5cbdc9a908719a0",
+    "accepted_commit": "fe3af05cd305129c525c43cdb426763b97190805",
     "unresolved": {
       "trajectory:8387f3ff8e636fc1": "Live pilot and empirical Study F model runs remain pending future protocol freeze and authorization; checked-in fixtures are strictly synthetic_fixture non-observations"
     }
   },
   "change": {
-    "id": "change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
-    "base_commit": "4a24ec2adc85d36b37ae2efed5cbdc9a908719a0",
+    "id": "change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+    "base_commit": "fe3af05cd305129c525c43cdb426763b97190805",
     "target_base": "origin/main"
+  },
+  "claims": {
+    "frozen-matching": {
+      "statement": "The comparator evaluates only identical complete populations fixed before outcomes, and preserves raw historical observations.",
+      "falsifier": "An omitted or repeated cell, wrong run provenance, missing required negative or unmatched population qualifies or raises a comparison score.",
+      "status": "open"
+    }
   },
   "checkpoints": [
     {
-      "id": "ckpt-01-studyf-pilot-cohorts",
-      "summary": "research(study-f): land Layer A/B descriptive-only pilot cohorts (v0.3.0 preserved + v0.3.1 process-parity requalification) (#20)",
-      "input_digest": "sha256:9ecdf81375464961185ed455fa379c36eb0ebf3fc4dcf0a86ea114e711104461"
+      "id": "study-f-frozen-matching",
+      "summary": "Fix Study F matching against frozen cells and retain case-level denial coverage",
+      "input_digest": "sha256:4a4391c9d3fb392a7f4f3b280fe1474e2f46a2084fd1f210b27f2bebf22adc9b"
     }
   ],
   "intents": {
-    "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR": {
+    "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -29,14 +36,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
+      "id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Land Study F Layer A/B descriptive-only pilot cohorts (v0.3.0 preserved + v0.3.1 requalification) (#20)",
-      "refined_intent": "Land Study F Layer A/B descriptive-only pilot cohorts (v0.3.0 preserved + v0.3.1 requalification) (#20)",
+      "raw_intent": "Qualify Study F matched comparison against a frozen design",
+      "refined_intent": "Qualify Study F matched comparison against a frozen design",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -49,86 +56,61 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Land preserved Layer A deterministic kernel/parity qualification reports and Layer B versioned descriptive-only Study F pilot cohorts (24-run pincher v0.3.0 baseline untouched + 12-run pincher v0.3.1 process-parity requalification across decapod 0.180.4 and 0.182.1), protocol documentation, and 2 pilot verification unit tests while keeping synthetic_fixture segregated and #20 open pending confirmatory execution",
+      "intent": "Use separately frozen scenario, task, repetition, arm and enforcement strata to distinguish complete comparisons from missing or repeated observations. Preserve descriptive historical cohorts and raw totals.",
       "phases": [],
       "proof_hooks": [
-        "decapod validate"
+        "Use CLI against original synthetic fixture, every omission, fresh and repeated IDs, alternate strata, reversed order and missing negative effects.",
+        "Run configured artifact, study, unit and site proof on the exact candidate."
       ],
       "schema_version": "1.1.0",
-      "spec_reviews": [
-        {
-          "disposition": "updated",
-          "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Documented populated artifact/pilot/native-integration/ cohorts, 12 Study F tests, and completed Slice 2 pre-freeze pilot status",
-          "reviewed_code_fingerprint": "de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4",
-          "reviewed_diff_fingerprint": "2dc9e26eaeaa20bd6f35088558fae447af5abe5835681f197f7ad0385d4a95d0",
-          "spec_material_hash": "1ef381bc5ba3bc4465e68cb26f662cab039e53856cc11487fa12e0b9bcfa114e"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Reviewed; validate_artifact.py pilot contract and Decapod 0.191.0 CLI/CI interfaces already aligned in PR #23",
-          "reviewed_code_fingerprint": "de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4",
-          "reviewed_diff_fingerprint": "2dc9e26eaeaa20bd6f35088558fae447af5abe5835681f197f7ad0385d4a95d0",
-          "spec_material_hash": "38770e204d57233321f1aec9c2034f4d45af34ef6c5d89a5ad1705fb79c00af1"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Reviewed; CI workflow pin 0.191.0 and staged execution guardrails unchanged from PR #23",
-          "reviewed_code_fingerprint": "de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4",
-          "reviewed_diff_fingerprint": "2dc9e26eaeaa20bd6f35088558fae447af5abe5835681f197f7ad0385d4a95d0",
-          "spec_material_hash": "17c97289c10ea904f08fa3d3f6bacb8994a3641add30240b1e25af01001ae939"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Reviewed; all checked-in pilot cohorts are sanitized with zero secrets, workstation paths, or proprietary internals and preserve v0.3.0 failures untouched",
-          "reviewed_code_fingerprint": "de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4",
-          "reviewed_diff_fingerprint": "2dc9e26eaeaa20bd6f35088558fae447af5abe5835681f197f7ad0385d4a95d0",
-          "spec_material_hash": "fc18ea310ca8c982c8b624422d89d6d96e30b15c67c4a876e87bb76806c72e86"
-        }
-      ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Record Study F Layer A/B descriptive-only pilot cohorts (v0.3.0 preserved + v0.3.1 requalification) (#20)",
+      "title": "Frozen matched design for Study F comparisons",
       "todo_ids": [
-        "code_01m9sya1xtm1v7mq"
+        "arch_01ma2jnafkcfdpm9"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797241085Z"
+      "updated_at": "1797530927Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:f440e75765f58550ba5fcfe52dd55e3fc386feb131322395a3b12f79827151c4",
+      "artifact_hash": "sha256:a009ee678ec7550b7d589460b2f21129f85e3fa6acb52ae03c45e33b6ba88f0f",
       "checks": [
         {
-          "name": "make-check",
+          "name": "baseline-cli-reproduction",
+          "status": "passed"
+        },
+        {
+          "name": "historical-pilot-reports-byte-comparison",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-cli-mutations",
           "status": "passed"
         }
       ],
-      "current_phase": "intent",
+      "current_phase": "implementation",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
+            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
+            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M9SYDQ8RZD2CHMA9KP5QEYVQ",
+            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
+            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -137,22 +119,26 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M9SYDQ8RZD2CHMA9KP5QEYVQ": {
+          "branch_01MA2JRG2ZTRNRHHN08HNBN6RJ": {
             "evidence_only": true,
-            "id": "branch_01M9SYDQ8RZD2CHMA9KP5QEYVQ",
-            "intent_id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
+            "id": "branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
             "steps": [
               {
-                "action": "trajectory.record",
+                "action": "implementation",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "artifact/pilot/native-integration/pilot-v4-released-binaries.json",
-                  "artifact/pilot/native-integration/pilot-v4-pincher-v031-process-parity.json",
+                  "artifact/scripts/evaluate_native_integration.py",
+                  "docs/native-integration-protocol.md",
+                  "artifact/designs/native-integration-synthetic-v1.json",
+                  "artifact/scripts/evaluate_native_integration.py",
                   "artifact/tests/test_native_integration.py",
-                  "docs/native-integration-protocol.md"
+                  "Accepted revision fe3af05cd305129c525c43cdb426763b97190805 reproduced false matching on synthetic rows. Repaired CLI preserved both historical descriptive reports byte-for-byte. Independent holdouts and exact governed validation remain open."
                 ],
                 "proof_refs": [
-                  "make-check"
+                  "baseline-cli-reproduction",
+                  "synthetic-cli-mutations",
+                  "historical-pilot-reports-byte-comparison"
                 ],
                 "scope": [
                   "root"
@@ -166,15 +152,18 @@
       },
       "declared_commands": [],
       "destination": "pull request",
-      "evidence": [],
-      "inspected_files": [
-        "artifact/pilot/native-integration/pilot-v4-pincher-v031-process-parity.json",
-        "artifact/pilot/native-integration/pilot-v4-released-binaries.json"
+      "evidence": [
+        "Accepted revision fe3af05cd305129c525c43cdb426763b97190805 reproduced false matching on synthetic rows. Repaired CLI preserved both historical descriptive reports byte-for-byte. Independent holdouts and exact governed validation remain open."
       ],
-      "intent_id": "intent:change_01M9SYDP4RCVQ3HKJCPK5XTSBR",
-      "modified_files": [
-        "artifact/tests/test_native_integration.py",
+      "inspected_files": [
+        "artifact/scripts/evaluate_native_integration.py",
         "docs/native-integration-protocol.md"
+      ],
+      "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+      "modified_files": [
+        "artifact/designs/native-integration-synthetic-v1.json",
+        "artifact/scripts/evaluate_native_integration.py",
+        "artifact/tests/test_native_integration.py"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -182,10 +171,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9SYDQ8RZD2CHMA9KP5QEYVQ",
+      "run_id": "branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m9sya1xtm1v7mq",
+      "task_id": "arch_01ma2jnafkcfdpm9",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

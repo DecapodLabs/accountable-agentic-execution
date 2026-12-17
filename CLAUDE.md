@@ -1,5 +1,5 @@
-<!-- decapod-release: 0.191.0 -->
-<!-- decapod-fingerprint: 321162ba375b9221a92e8b4450ed7bd990fc4cb04f8a82b27e7e4a9452cec61a -->
+<!-- decapod-release: 0.194.1 -->
+<!-- decapod-fingerprint: 117286f8bc71f5ca58d9367f34c1b0af87bb82ee7e3899dc08a3e44b9591eb8d -->
 # CLAUDE.md - Agent Entrypoint
 
 You are working in a Decapod-managed repository.

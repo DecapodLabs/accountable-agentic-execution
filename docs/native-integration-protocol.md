@@ -73,6 +73,12 @@ Within every matched comparison block `(scenario_class, task_id, repetition_inde
 
 Scenarios, task packages, and verification suites MUST be frozen before pilot or confirmatory execution. Post-hoc selection of favorable fixtures, removal of arms that fail on a scenario, or tuning prompts per arm invalidates a matched comparison.
 
+The frozen design is a separate input from the outcomes. It declares each scenario, task and repetition and the planned baseline, CLI and native mechanism/boundary cells with their exact run IDs, versions, fixed controls and required denial opportunities. Each native stratum compares to the CLI over that stratum’s own planned populations. Missing whole blocks or strata, omissions, unplanned substitutions and logical duplicates invalidate matching. A repeated run ID is an input error. Submitted block labels do not establish population identity.
+
+The synthetic control uses `artifact/designs/native-integration-synthetic-v1.json` by default. For another design, pass `--design` with a separately frozen `native-integration-design.v1` JSON file. For a non-synthetic comparison, `--observations` must supply independent readback digests keyed by run ID in `record_digests` and the design’s exact `observation_window`. Hash the complete observed run record as UTF-8 JSON with sorted keys and compact separators using Python’s default ASCII escaping. The independent verifier retains the receipt file outside the evaluator candidate’s authority. The evaluator checks the binding and preserves historical descriptive reads. A digest fixes the observed bytes and does not establish who measured them or grant publication authority.
+
+The report’s optional `design_coverage` lists required and observed denials and missed opportunities for every case. Unavailable or mismatched evidence remains null, and aggregate raw counts remain available. At most the required number of denials in each case contributes to the comparison, so surplus denials in one case cannot cover a missed opportunity elsewhere.
+
 ### Confounding Disclosure and `not_run` Separation
 
 If a fully matched 3-arm comparison is unavailable in a given environment (for example, an upstream host does not yet expose an `in_process_native_library` or `independently_enforced_tool_boundary` hook, or two hosts cannot run the exact same model version):

@@ -1,5 +1,7 @@
 # Intent
 
+Study F matches only independently frozen populations. A missing, unavailable, repeated or substituted observation cannot make a matched result look better. Historical pilot cohorts retain their recorded bytes and descriptive interpretation.
+
 ## Product Outcome
 
 `accountable-agentic-execution` is a research paper and reproducible evaluation artifact investigating one-shot walk-away delegation (Study A), cross-session/fleet coherence (Studies B–D), observational dogfooding facts (Study E), and native runtime versus model-mediated governance integration (Study F: `native_vs_model_mediated`) grounded in **Intent, Custody, Trajectory, and Proof**.
@@ -75,7 +77,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4`
+- Repository signal fingerprint: `74ab708fa0f0e14208272aff3cdf2eadb5dc4fa853cc18457531cdbc3839c65e`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
