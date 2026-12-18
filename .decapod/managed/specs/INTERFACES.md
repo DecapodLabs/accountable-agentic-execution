@@ -1,5 +1,7 @@
 # Interfaces
 
+The Study F CLI accepts a separately frozen `--design` and, for non-synthetic matching, independent `--observations` digests bound to the observation window. Reports can include `design_coverage` with case denominators, observed counts and missed opportunities. Incomplete or mismatched comparisons are descriptive.
+
 ## Contract Principles
 
 - Every research data artifact is governed by an explicit Draft 2020-12 JSON Schema under `artifact/schemas/`.
@@ -91,7 +93,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (20 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -1,5 +1,7 @@
 # Intent
 
+Study F matches only independently frozen populations. A missing, unavailable, repeated or substituted observation cannot make a matched result look better. Historical pilot cohorts retain their recorded bytes and descriptive interpretation.
+
 ## Product Outcome
 
 `accountable-agentic-execution` is a research paper and reproducible evaluation artifact investigating one-shot walk-away delegation (Study A), cross-session/fleet coherence (Studies B–D), observational dogfooding facts (Study E), and native runtime versus model-mediated governance integration (Study F: `native_vs_model_mediated`) grounded in **Intent, Custody, Trajectory, and Proof**.
@@ -67,7 +69,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Contract Snapshot
 
-- Tracked significant codebase files: 26 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (19), `lab-example/` (3)
+- Tracked significant codebase files: 27 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (20), `lab-example/` (3)
 - Core modules: 0 | Workflows: 2 | Integration targets: 0
 <!-- decapod:codebase-contract:end -->
 
@@ -75,7 +77,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (20 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -1,5 +1,7 @@
 # Architecture
 
+Study F stores the design in `docs/native-integration-synthetic-design-v1.json`, alongside the protocol. The `artifact/` tree remains available to the accepted validator for run and observation discovery. The evaluator checks logical population and planned run identity before computing each native stratum’s paired CLI contrast. Raw outcome totals and case-level opportunity coverage are reported independently. The required candidate proof at `artifact/proof/test_native_integration_design.py` exercises the new design contract. The separate accepted unit suite continues to exercise the accepted evaluator during dual-root verification.
+
 ## Direction
 
 Static academic research artifact and standard-library Python verification harness (`accountable-agentic-execution`) governed by Decapod.
@@ -145,7 +147,7 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (20 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

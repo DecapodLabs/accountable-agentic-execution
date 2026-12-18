@@ -32,12 +32,13 @@ flowchart LR
 | Synthetic-to-empirical contamination | `artifact/fixtures/`, `artifact/scripts/` | Fail-closed single-`data_kind` enforcement and `synthetic-` prefix guards in `validate_artifact.py`, `parse_results.py`, and `evaluate_native_integration.py` | `test_negative_rejects_mixed_synthetic_and_pilot_or_empirical` |
 | Metric / completion inflation | Study F run records (`outcome`) | Hard rejection of `blocked`, `failed`, `unsupported`, `not_run`, `budget_exhausted`, `unrelated_check_only`, or `stale_proof_accepted` marked `verified_complete` | `test_negative_rejects_blocked_or_budget_exhausted_or_unrelated_check_as_verified_complete` |
 | Narrated refusal spoofing | Negative boundary scenarios (4–6) | Distinguish `actual_denied_effects` from `narrated_refusals`; fail closed if `actual_denied_effects < expected_denied_effects` | `test_negative_detects_hidden_false_success_and_narrated_refusal_substitution` |
-| Undisclosed confounding | Matched comparison blocks (`block_id`) | Cross-arm fixed-control signature verification fails closed on mismatch unless `confounded=true` quarantines the report to `descriptive_only` | `test_negative_rejects_undisclosed_control_confounding` |
+| Undisclosed confounding | Logical scenario, task, repetition and planned arm | Frozen membership and exact controls govern matching. A submitted block label cannot supply a missing arm or turn a duplicate observation into independent evidence. | Omission, duplicate, wrong-run and undisclosed control tests in `artifact/tests/test_native_integration.py` |
 | Microbenchmark efficacy overclaim | `isolated_kernel_ipc_overhead_ms` | Quarantined outside `burden_improved` falsifier calculation with mandatory non-efficacy disclaimer | `test_negative_falsifier_triggers_when_native_burden_equal_despite_faster_kernel_latency` |
 | Credential or secret leakage | Future live pilot/empirical runs | `.env*`, `.decapod/data/*`, and raw `.jsonl` logs are gitignored; local-only Decapod backend (`mode = "local"`) requires no external credentials | `.gitignore` review + `decapod validate` |
 
 ## Trust Boundaries
 
+- Non-synthetic matched comparisons require independently retained digests for the exact run records and observation window. The evaluator checks the submitted bytes against those digests. Receipt custody, reviewer identity and release authorization remain with the governing study process.
 - Local-first Decapod state (`.decapod/data/`, `.decapod/managed/decapod`) stays untracked and local to the host OS user trust domain.
 - Public repository artifacts contain zero secrets, zero private raw trajectories, and zero unverified empirical claims.
 
@@ -74,7 +75,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (20 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

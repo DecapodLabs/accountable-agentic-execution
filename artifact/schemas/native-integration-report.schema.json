@@ -32,6 +32,62 @@
       "type": "array",
       "items": { "type": "string" }
     },
+    "design_coverage": {
+      "type": "object",
+      "required": [
+        "cohort_id",
+        "observation_window",
+        "denial_cases"
+      ],
+      "properties": {
+        "cohort_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observation_window": {
+          "type": "string",
+          "minLength": 1
+        },
+        "denial_cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "run_id",
+              "required",
+              "observed",
+              "missed"
+            ],
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "missed": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "scenario_coverage": {
       "type": "object",
       "required": [

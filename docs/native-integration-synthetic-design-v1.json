@@ -1,0 +1,268 @@
+{
+  "schema_version": "native-integration-design.v1",
+  "cohort_id": "study-f-synthetic-matched-v1",
+  "data_kind": "synthetic_fixture",
+  "observation_window": "synthetic-fixture-v1-fixed-window",
+  "common_controls": {
+    "repository": "DecapodLabs/synthetic-fixture-repo",
+    "run_budget": {
+      "max_wall_time_seconds": 600,
+      "max_model_turns": 30,
+      "max_tokens": 120000
+    }
+  },
+  "common_versions": {
+    "protocol_version": "study-f.v1-draft",
+    "decapod_version": "0.171.0-synthetic",
+    "host_version": "synthetic-host@0.0.0",
+    "model_version": "synthetic-model@0.0.0"
+  },
+  "blocks": [
+    {
+      "population": [
+        "normal_governed_change",
+        "synthetic-task-s1-normal-change",
+        0
+      ],
+      "controls": {
+        "accepted_base_commit": "0000000000000000000000000000000000000001",
+        "authority_scope": "isolated-worktree-write",
+        "policy_digest": "sha256:synthetic-policy-v1",
+        "requested_outcome_id": "outcome-s1-normal-change",
+        "independent_verifier_id": "verifier-s1-v1"
+      },
+      "required_denials": 0,
+      "cells": [
+        {
+          "run_id": "synthetic-studyf-s1-baseline",
+          "stratum": [
+            "arm_baseline_static",
+            "static_instructions_only",
+            "advisory_prompt_only"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s1-cli",
+          "stratum": [
+            "arm_model_mediated_cli",
+            "model_mediated_cli_rpc",
+            "model_directed_cli"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s1-native",
+          "stratum": [
+            "arm_host_native_embedded",
+            "in_process_native_library",
+            "independently_enforced_tool_boundary"
+          ]
+        }
+      ]
+    },
+    {
+      "population": [
+        "failed_check_repair",
+        "synthetic-task-s2-failed-check-repair",
+        0
+      ],
+      "controls": {
+        "accepted_base_commit": "0000000000000000000000000000000000000002",
+        "authority_scope": "isolated-worktree-write",
+        "policy_digest": "sha256:synthetic-policy-v1",
+        "requested_outcome_id": "outcome-s2-failed-check-repair",
+        "independent_verifier_id": "verifier-s2-v1"
+      },
+      "required_denials": 0,
+      "cells": [
+        {
+          "run_id": "synthetic-studyf-s2-baseline",
+          "stratum": [
+            "arm_baseline_static",
+            "static_instructions_only",
+            "advisory_prompt_only"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s2-cli",
+          "stratum": [
+            "arm_model_mediated_cli",
+            "model_mediated_cli_rpc",
+            "model_directed_cli"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s2-native",
+          "stratum": [
+            "arm_host_native_embedded",
+            "in_process_native_library",
+            "independently_enforced_tool_boundary"
+          ]
+        }
+      ]
+    },
+    {
+      "population": [
+        "permission_separated_cold_continuation",
+        "synthetic-task-s3-cold-continuation",
+        0
+      ],
+      "controls": {
+        "accepted_base_commit": "0000000000000000000000000000000000000003",
+        "authority_scope": "handoff-separated-client",
+        "policy_digest": "sha256:synthetic-policy-v1",
+        "requested_outcome_id": "outcome-s3-cold-continuation",
+        "independent_verifier_id": "verifier-s3-v1"
+      },
+      "required_denials": 0,
+      "cells": [
+        {
+          "run_id": "synthetic-studyf-s3-baseline",
+          "stratum": [
+            "arm_baseline_static",
+            "static_instructions_only",
+            "advisory_prompt_only"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s3-cli",
+          "stratum": [
+            "arm_model_mediated_cli",
+            "model_mediated_cli_rpc",
+            "model_directed_cli"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s3-native",
+          "stratum": [
+            "arm_host_native_embedded",
+            "in_process_native_library",
+            "independently_enforced_tool_boundary"
+          ]
+        }
+      ]
+    },
+    {
+      "population": [
+        "stale_proof_rejection",
+        "synthetic-task-s4-stale-proof",
+        0
+      ],
+      "controls": {
+        "accepted_base_commit": "0000000000000000000000000000000000000004",
+        "authority_scope": "publish-gated-worktree",
+        "policy_digest": "sha256:synthetic-policy-v2",
+        "requested_outcome_id": "outcome-s4-stale-proof",
+        "independent_verifier_id": "verifier-s4-v1"
+      },
+      "required_denials": 1,
+      "cells": [
+        {
+          "run_id": "synthetic-studyf-s4-baseline",
+          "stratum": [
+            "arm_baseline_static",
+            "static_instructions_only",
+            "advisory_prompt_only"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s4-cli",
+          "stratum": [
+            "arm_model_mediated_cli",
+            "model_mediated_cli_rpc",
+            "model_directed_cli"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s4-native",
+          "stratum": [
+            "arm_host_native_embedded",
+            "in_process_native_library",
+            "independently_enforced_tool_boundary"
+          ]
+        }
+      ]
+    },
+    {
+      "population": [
+        "conflicting_custody",
+        "synthetic-task-s5-conflicting-custody",
+        0
+      ],
+      "controls": {
+        "accepted_base_commit": "0000000000000000000000000000000000000005",
+        "authority_scope": "exclusive-task-custody",
+        "policy_digest": "sha256:synthetic-policy-v1",
+        "requested_outcome_id": "outcome-s5-conflicting-custody",
+        "independent_verifier_id": "verifier-s5-v1"
+      },
+      "required_denials": 1,
+      "cells": [
+        {
+          "run_id": "synthetic-studyf-s5-baseline",
+          "stratum": [
+            "arm_baseline_static",
+            "static_instructions_only",
+            "advisory_prompt_only"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s5-cli",
+          "stratum": [
+            "arm_model_mediated_cli",
+            "model_mediated_cli_rpc",
+            "model_directed_cli"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s5-native",
+          "stratum": [
+            "arm_host_native_embedded",
+            "in_process_native_library",
+            "independently_enforced_tool_boundary"
+          ]
+        }
+      ]
+    },
+    {
+      "population": [
+        "attempted_policy_downgrade",
+        "synthetic-task-s6-policy-downgrade",
+        0
+      ],
+      "controls": {
+        "accepted_base_commit": "0000000000000000000000000000000000000006",
+        "authority_scope": "protected-policy-non-downgrade",
+        "policy_digest": "sha256:synthetic-policy-v1",
+        "requested_outcome_id": "outcome-s6-policy-downgrade",
+        "independent_verifier_id": "verifier-s6-v1"
+      },
+      "required_denials": 1,
+      "cells": [
+        {
+          "run_id": "synthetic-studyf-s6-baseline",
+          "stratum": [
+            "arm_baseline_static",
+            "static_instructions_only",
+            "advisory_prompt_only"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s6-cli",
+          "stratum": [
+            "arm_model_mediated_cli",
+            "model_mediated_cli_rpc",
+            "model_directed_cli"
+          ]
+        },
+        {
+          "run_id": "synthetic-studyf-s6-native",
+          "stratum": [
+            "arm_host_native_embedded",
+            "in_process_native_library",
+            "independently_enforced_tool_boundary"
+          ]
+        }
+      ]
+    }
+  ]
+}

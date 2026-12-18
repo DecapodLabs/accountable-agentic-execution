@@ -7,13 +7,13 @@ This repository produces static academic artifacts (LaTeX PDF, GitHub Pages land
 ## Reproducible Local Verification Workflow
 
 1. Acquire a Decapod session and work inside a todo-scoped isolated worktree under `.decapod/workspaces/`.
-2. Execute `make check` to run `validate_artifact.py`, `unittest discover -s artifact/tests`, JSON syntax validation across `artifact/` and `docs/protocol-manifest.json`, and `validate_site.py`.
+2. Execute `make check` to run `validate_artifact.py`, the accepted unit suite, `artifact/proof/test_native_integration_design.py`, JSON syntax validation across `artifact/` and `docs/protocol-manifest.json`, and `validate_site.py`.
 3. Execute `python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture` to exercise Study F dry-run reporting.
 4. Refresh living-spec attestations with `decapod rpc --op specs.refresh`, record per-commit checkpoints via `decapod govern artifacts checkpoint`, and run `decapod validate` before opening a pull request.
 
 ## CI Workflows
 
-- `.github/workflows/decapod-validate.yml`: Installs pinned Decapod `0.191.0` (`--locked`), fetches the configured `origin/main` base ref, runs `make check` and the Study F synthetic dry-run, and executes `decapod validate --format json` with immutable PR/push change context (`CHANGE_EVENT`, `CHANGE_BASE`, `CHANGE_HEAD`, `DECAPOD_VALIDATE_REQUIRE_CHANGE_CONTEXT=1`) on pushes and PRs to `main`. Source-inventory pin `proof.required_profile.reviewed_sources_digest` in `.decapod/config.toml` is reconciled monotonically alongside workflow pin updates while keeping `proof.repository_contract.reviewed_commands_digest` and all required local checks intact.
+- `.github/workflows/decapod-validate.yml`: Installs pinned Decapod `0.191.0` (`--locked`), fetches the configured `origin/main` base ref, runs `make check` and the Study F synthetic dry-run, and executes `decapod validate --format json` with immutable PR/push change context (`CHANGE_EVENT`, `CHANGE_BASE`, `CHANGE_HEAD`, `DECAPOD_VALIDATE_REQUIRE_CHANGE_CONTEXT=1`) on pushes and PRs to `main`. Source-inventory pin `proof.required_profile.reviewed_sources_digest` in `.decapod/config.toml` is reconciled monotonically alongside workflow pin updates and `proof.repository_contract.reviewed_commands_digest` are reconciled when checks are added. The accepted commands, executors, and source coverage remain required.
 - `.github/workflows/deploy-pages.yml`: Compiles `paper/Accountable_Agentic_Execution.tex` via `xu-cheng/latex-action@v3` and publishes `pages/index.html` + `Accountable_Agentic_Execution.pdf` to GitHub Pages on pushes to `main`.
 
 ## Staged Execution Guardrails
@@ -31,7 +31,7 @@ This repository produces static academic artifacts (LaTeX PDF, GitHub Pages land
 
 ## Monitoring
 
-- Every PR is checked by `.github/workflows/decapod-validate.yml` (`decapod validate`) and local `repo.pr-readiness.v1` proof commands (`artifact-validate`, `site-validate`, `study-f-dry-run`, `unit-tests`).
+- Every PR is checked by `.github/workflows/decapod-validate.yml` (`decapod validate`) and local `repo.pr-readiness.v1` proof commands (`artifact-validate`, `site-validate`, `study-f-dry-run`, `unit-tests`, `study-f-design-tests`).
 - Static Pages builds are monitored via GitHub Actions status on `.github/workflows/deploy-pages.yml`.
 
 ## Incident Response
@@ -91,7 +91,7 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (20 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -40,6 +40,13 @@ description = "Validate static project dashboard HTML, synthetic disclosures, an
 required = true
 
 [[proof.commands]]
+name = "study-f-design-tests"
+command = "python3"
+args = ["-B", "artifact/proof/test_native_integration_design.py"]
+description = "Verify frozen Study F populations, observation bindings, and per-case denial opportunities"
+required = true
+
+[[proof.commands]]
 name = "study-f-dry-run"
 command = "python3"
 args = ["-B", "artifact/scripts/evaluate_native_integration.py", "--input", "artifact/fixtures/native-integration", "--data-kind", "synthetic_fixture"]
@@ -55,14 +62,14 @@ required = true
 
 [proof.required_profile]
 id = "repo.pr-readiness.v1"
-reviewed_sources_digest = "sha256:dbd6e0361789f1bc1c675fc7768e35d7caa10c84bc1e7fd16a498edf5cadb392"
+reviewed_sources_digest = "sha256:6ffb748d828802569706ffc0d15a47cd8ea578611077b6f9753b0728e19d3389"
 
 [proof.repository_contract]
-reviewed_commands_digest = "sha256:39a774e9227ea56f2e393234c3d2630d9b8c917c58e945952a7f090e1091d44e"
+reviewed_commands_digest = "sha256:d877eb7666a82b5726f47e8ca1b169e5fd60d1846897c8c44984b795054876dd"
 
 [[proof.repository_contract.source_coverage]]
 source = ".github/workflows/decapod-validate.yml"
-commands = ["artifact-validate", "unit-tests", "study-f-dry-run", "site-validate"]
+commands = ["artifact-validate", "unit-tests", "study-f-dry-run", "site-validate", "study-f-design-tests"]
 
 [[proof.repository_contract.source_coverage]]
 source = ".github/workflows/deploy-pages.yml"
@@ -107,6 +114,19 @@ python3 = "/usr/bin/python3"
 [proof.repository_contract.executions.study-f-dry-run.platforms.linux-x86_64]
 program = "/usr/bin/python3"
 [proof.repository_contract.executions.study-f-dry-run.platforms.linux-x86_64.toolchain_files]
+python3 = "/usr/bin/python3"
+
+[proof.repository_contract.executions.study-f-design-tests]
+directory = "."
+timeout_seconds = 120
+[proof.repository_contract.executions.study-f-design-tests.environment]
+[proof.repository_contract.executions.study-f-design-tests.platforms.macos-aarch64]
+program = "/usr/bin/python3"
+[proof.repository_contract.executions.study-f-design-tests.platforms.macos-aarch64.toolchain_files]
+python3 = "/usr/bin/python3"
+[proof.repository_contract.executions.study-f-design-tests.platforms.linux-x86_64]
+program = "/usr/bin/python3"
+[proof.repository_contract.executions.study-f-design-tests.platforms.linux-x86_64.toolchain_files]
 python3 = "/usr/bin/python3"
 
 [proof.repository_contract.executions.site-validate]

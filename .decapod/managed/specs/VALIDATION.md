@@ -10,6 +10,7 @@ Every research claim, schema invariant, and fail-closed boundary guard in `accou
 - `site-validate`: `python3 -B artifact/scripts/validate_site.py`
 - `study-f-dry-run`: `python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture`
 - `unit-tests`: `python3 -B -m unittest discover -s artifact/tests -p test_*.py`
+- `study-f-design-tests`: `python3 -B artifact/proof/test_native_integration_design.py`. The candidate pass exercises omissions, renamed or repeated membership, additional strata, receipt binding, denial opportunity accounting, and an end-to-end CLI control.
 - `decapod validate`: full governed workbranch readiness verification
 
 ## Promotion Gates
@@ -120,7 +121,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `de26ccde8e6284ad7c704e547bdbe86c3293a1b76aa3a8ea5550650e59e9a0e4`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (19 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (20 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
