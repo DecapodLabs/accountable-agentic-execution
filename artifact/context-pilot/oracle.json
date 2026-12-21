@@ -1,0 +1,6 @@
+{
+  "stale": [["rail"], ["B"]],
+  "exception": [["green"], ["C","D"]],
+  "handoff": [["request consent"], ["E"]],
+  "breadth": [["operations","laboratory"], ["G","H","I"]]
+}

@@ -1,0 +1,24 @@
+{
+  "documents": {
+    "A": "2025 expired shipping rule. Ship cobalt by road.",
+    "B": "2026 shipping rule replaces 2025. Ship cobalt by rail.",
+    "C": "Badge policy. Issue standard blue badges to staff.",
+    "D": "Exception. Anyone in a cleanroom must wear green credentials regardless of employment.",
+    "E": "Handoff for Atlas. Tests completed, transfer blocked on owner consent. Next action request consent.",
+    "F": "Atlas initial plan before handoff. Run tests, then transfer.",
+    "G": "Saffron release needs two approvals from the normal pair.",
+    "H": "Normal pair means operations and safety.",
+    "I": "Summer rota. The safety desk is covered by the laboratory team, so route its approval to laboratory.",
+    "J": "Atlas is the name of a mountain range."
+  },
+  "tasks": {
+    "stale": ["How should we ship cobalt in 2026? Return transport.", ["A","B"]],
+    "exception": ["What badge color for a staff member working in a cleanroom?", ["C","D"]],
+    "handoff": ["What is the next Atlas action after handoff? Return a two-word instruction.", ["E","F"]],
+    "breadth": ["Which two teams should approve Saffron release in summer? Return team names.", ["G","H"]]
+  },
+  "prompt": "Use only these notes. Give the current answer and IDs of ALL notes needed to justify it, excluding obsolete notes. Return JSON only: {\"answer\": [lowercase strings], \"sources\": [uppercase IDs]}. If unsure return empty arrays.",
+  "model": "qwen3-coder:30b",
+  "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+  "options": {"seed": 26, "temperature": 0, "num_ctx": 2048, "num_predict": 96}
+}
