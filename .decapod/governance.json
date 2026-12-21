@@ -28,6 +28,11 @@
       "id": "study",
       "summary": "Measure context selection on matched synthetic tasks (#26)",
       "input_digest": "sha256:249c2effc9862f7783e4319094c04064bd7e2c897d60ddd6e5f8c792a18fbf7e"
+    },
+    {
+      "id": "study-fd14637",
+      "summary": "Refresh Decapod entrypoints and ignore transient memory state",
+      "input_digest": "sha256:786d86c939cd44f58eff271b0c138ba5ad8357c24a8df1b84f08bbac32bc7c4b"
     }
   ],
   "intents": {
