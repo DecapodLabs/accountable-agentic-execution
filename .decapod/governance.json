@@ -43,6 +43,11 @@
       "id": "study-c157017",
       "summary": "Separate pilot corpus from the existing A–F schema",
       "input_digest": "sha256:4629c03be03428603f54a28933a3f1898210865cd3824a899f487b6d40d46db5"
+    },
+    {
+      "id": "study-5614925",
+      "summary": "Align hosted Decapod install and cache with validated entrypoints",
+      "input_digest": "sha256:3c97deeb9d0a1065c88ad3e6dbea12dc094b7a3a831188decde2c1dc80371ce2"
     }
   ],
   "intents": {
@@ -86,33 +91,33 @@
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "a06a77f6de21bfb56ee847875c51edfd5123d43792fc5abad9ffd9ad80ae81d6",
-          "reviewed_diff_fingerprint": "beef659503c61eb79c33ca56b81f541b05e03bdb8ec2f05e3b99a08cf97a51da",
+          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
+          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
           "spec_material_hash": "dc27f4d327a881baadda4d00df3b9033571ab8ff91cb8cd9f25e025791310fdd"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "a06a77f6de21bfb56ee847875c51edfd5123d43792fc5abad9ffd9ad80ae81d6",
-          "reviewed_diff_fingerprint": "beef659503c61eb79c33ca56b81f541b05e03bdb8ec2f05e3b99a08cf97a51da",
+          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
+          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
           "spec_material_hash": "8d5000324c107b3cba7db7fdbd7480cf51732d80ac2d09cbd8f6ad337c6a7b6e"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "a06a77f6de21bfb56ee847875c51edfd5123d43792fc5abad9ffd9ad80ae81d6",
-          "reviewed_diff_fingerprint": "beef659503c61eb79c33ca56b81f541b05e03bdb8ec2f05e3b99a08cf97a51da",
-          "spec_material_hash": "092b3e54757ffe92b077e6d601d7b31efffcb15fefc24340399772970c41666c"
+          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
+          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
+          "spec_material_hash": "8da9584076b15f447c8ebd9e2e564c49126233b82b00099eb9cbb3bfa5c194b5"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "a06a77f6de21bfb56ee847875c51edfd5123d43792fc5abad9ffd9ad80ae81d6",
-          "reviewed_diff_fingerprint": "beef659503c61eb79c33ca56b81f541b05e03bdb8ec2f05e3b99a08cf97a51da",
+          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
+          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
           "spec_material_hash": "589f9a0d7e4ffaa84853f90899fbaf531ea7a9e9d4d161a2516b7bf1cc7cafff"
         }
       ],
@@ -124,13 +129,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797870040Z"
+      "updated_at": "1797871541Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:fdbc89d5bdb5033f105486be377626c54ddb45f003a071e047723a3e23f6a1fd",
+      "artifact_hash": "sha256:ded61fd372bc7eccbc21a39e53f9dcf5218b7ad27e4f001f0c9a06576cc9500b",
       "checks": [
         {
           "name": "existing evidence",
@@ -190,10 +195,17 @@
             "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "kind": "trajectory_step_recorded",
             "sequence": 8
+          },
+          {
+            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
+            "event_id": "event:9",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
+            "kind": "trajectory_step_recorded",
+            "sequence": 9
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 8,
+        "next_sequence": 9,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MACK7JKM2Z6D4VY4ZWCTWMX9": {
@@ -279,6 +291,22 @@
                 ],
                 "sequence": 8,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:9",
+                "observations": [
+                  ".github/workflows/decapod-validate.yml",
+                  "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands"
+                ],
+                "proof_refs": [
+                  "pilot"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 9,
+                "validation_findings": []
               }
             ]
           }
@@ -287,6 +315,7 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
+        "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands",
         "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema",
         "Only the pilot consumes these synthetic requests and independent grading rules",
         "Twelve pilot outputs scored against a separate exact citation oracle"
@@ -296,6 +325,7 @@
       ],
       "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
       "modified_files": [
+        ".github/workflows/decapod-validate.yml",
         "artifact/context-pilot/pilot.py",
         "context-pilot/pilot.py"
       ],

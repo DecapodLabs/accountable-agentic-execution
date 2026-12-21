@@ -91,7 +91,10 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `a06a77f6de21bfb56ee847875c51edfd5123d43792fc5abad9ffd9ad80ae81d6`
+- Repository signal fingerprint: `129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
+
+## Hosted validator parity
+Keep the install version and cache key in .github/workflows/decapod-validate.yml aligned with the generated entrypoint release. The hosted job runs the artifact and site checks before validating repository governance. A successful local run cannot detect an old binary restored from a hosted cache.
