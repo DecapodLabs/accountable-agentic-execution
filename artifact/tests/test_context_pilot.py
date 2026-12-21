@@ -3,7 +3,7 @@ import runpy
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / "context-pilot"
+ROOT = Path(__file__).resolve().parents[2] / "context-pilot"
 PILOT = runpy.run_path(str(ROOT / "pilot.py"))
 
 

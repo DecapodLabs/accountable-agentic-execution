@@ -38,6 +38,11 @@
       "id": "study-7fa68e2",
       "summary": "Bind pilot spec reviews to refreshed project surfaces",
       "input_digest": "sha256:cf16dd826294185ec19b8d2ecab9c92ac92f95c4542223fb6430096ba58381ad"
+    },
+    {
+      "id": "study-c157017",
+      "summary": "Separate pilot corpus from the existing A–F schema",
+      "input_digest": "sha256:4629c03be03428603f54a28933a3f1898210865cd3824a899f487b6d40d46db5"
     }
   ],
   "intents": {
@@ -81,33 +86,33 @@
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Only the pilot consumes these synthetic requests and independent grading rules. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "7c888faba6312a5bdfcee6e8bb32c8dcb3daf73d4822c52fddbb04507639bfe5",
-          "reviewed_diff_fingerprint": "1ae90e3c6d3e8c994defff53bcb45cf307afeaac6a6d58895aecb31a99edb030",
+          "reason": "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "a06a77f6de21bfb56ee847875c51edfd5123d43792fc5abad9ffd9ad80ae81d6",
+          "reviewed_diff_fingerprint": "beef659503c61eb79c33ca56b81f541b05e03bdb8ec2f05e3b99a08cf97a51da",
           "spec_material_hash": "dc27f4d327a881baadda4d00df3b9033571ab8ff91cb8cd9f25e025791310fdd"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Only the pilot consumes these synthetic requests and independent grading rules. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "7c888faba6312a5bdfcee6e8bb32c8dcb3daf73d4822c52fddbb04507639bfe5",
-          "reviewed_diff_fingerprint": "1ae90e3c6d3e8c994defff53bcb45cf307afeaac6a6d58895aecb31a99edb030",
+          "reason": "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "a06a77f6de21bfb56ee847875c51edfd5123d43792fc5abad9ffd9ad80ae81d6",
+          "reviewed_diff_fingerprint": "beef659503c61eb79c33ca56b81f541b05e03bdb8ec2f05e3b99a08cf97a51da",
           "spec_material_hash": "8d5000324c107b3cba7db7fdbd7480cf51732d80ac2d09cbd8f6ad337c6a7b6e"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Only the pilot consumes these synthetic requests and independent grading rules. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "7c888faba6312a5bdfcee6e8bb32c8dcb3daf73d4822c52fddbb04507639bfe5",
-          "reviewed_diff_fingerprint": "1ae90e3c6d3e8c994defff53bcb45cf307afeaac6a6d58895aecb31a99edb030",
+          "reason": "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "a06a77f6de21bfb56ee847875c51edfd5123d43792fc5abad9ffd9ad80ae81d6",
+          "reviewed_diff_fingerprint": "beef659503c61eb79c33ca56b81f541b05e03bdb8ec2f05e3b99a08cf97a51da",
           "spec_material_hash": "092b3e54757ffe92b077e6d601d7b31efffcb15fefc24340399772970c41666c"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Only the pilot consumes these synthetic requests and independent grading rules. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "7c888faba6312a5bdfcee6e8bb32c8dcb3daf73d4822c52fddbb04507639bfe5",
-          "reviewed_diff_fingerprint": "1ae90e3c6d3e8c994defff53bcb45cf307afeaac6a6d58895aecb31a99edb030",
+          "reason": "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "a06a77f6de21bfb56ee847875c51edfd5123d43792fc5abad9ffd9ad80ae81d6",
+          "reviewed_diff_fingerprint": "beef659503c61eb79c33ca56b81f541b05e03bdb8ec2f05e3b99a08cf97a51da",
           "spec_material_hash": "589f9a0d7e4ffaa84853f90899fbaf531ea7a9e9d4d161a2516b7bf1cc7cafff"
         }
       ],
@@ -119,13 +124,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797869916Z"
+      "updated_at": "1797870040Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:5c007cde76c468a08c5ea032cd6155d2270e950f1295abfb89ed8e2234300692",
+      "artifact_hash": "sha256:fdbc89d5bdb5033f105486be377626c54ddb45f003a071e047723a3e23f6a1fd",
       "checks": [
         {
           "name": "existing evidence",
@@ -178,10 +183,17 @@
             "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "kind": "trajectory_step_recorded",
             "sequence": 7
+          },
+          {
+            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
+            "event_id": "event:8",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
+            "kind": "trajectory_step_recorded",
+            "sequence": 8
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 7,
+        "next_sequence": 8,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MACK7JKM2Z6D4VY4ZWCTWMX9": {
@@ -251,6 +263,22 @@
                 ],
                 "sequence": 7,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:8",
+                "observations": [
+                  "context-pilot/pilot.py",
+                  "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema"
+                ],
+                "proof_refs": [
+                  "pilot"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 8,
+                "validation_findings": []
               }
             ]
           }
@@ -259,6 +287,7 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
+        "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema",
         "Only the pilot consumes these synthetic requests and independent grading rules",
         "Twelve pilot outputs scored against a separate exact citation oracle"
       ],
@@ -267,7 +296,8 @@
       ],
       "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
       "modified_files": [
-        "artifact/context-pilot/pilot.py"
+        "artifact/context-pilot/pilot.py",
+        "context-pilot/pilot.py"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"

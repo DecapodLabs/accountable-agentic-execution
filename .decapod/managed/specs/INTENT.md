@@ -69,7 +69,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Contract Snapshot
 
-- Tracked significant codebase files: 30 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (23), `lab-example/` (3)
+- Tracked significant codebase files: 30 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (21), `context-pilot/` (2), `lab-example/` (3)
 - Core modules: 0 | Workflows: 2 | Integration targets: 0
 <!-- decapod:codebase-contract:end -->
 
@@ -77,10 +77,10 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `7c888faba6312a5bdfcee6e8bb32c8dcb3daf73d4822c52fddbb04507639bfe5`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (23 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `a06a77f6de21bfb56ee847875c51edfd5123d43792fc5abad9ffd9ad80ae81d6`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
 
 ## Context selection pilot
-The matched packet experiment in `artifact/context-pilot/` measures exact answers and evidence continuity on synthetic requests. The agent-curated arm cannot estimate human selection or minutes of review. Its observed failures remain separate from the Study F comparison and Study A primary endpoint.
+The matched packet experiment in `context-pilot/` measures exact answers and evidence continuity on synthetic requests. The agent-curated arm cannot estimate human selection or minutes of review. Its observed failures remain separate from the Study F comparison and Study A primary endpoint.
