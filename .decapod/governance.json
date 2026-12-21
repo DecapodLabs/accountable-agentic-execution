@@ -33,6 +33,11 @@
       "id": "study-fd14637",
       "summary": "Refresh Decapod entrypoints and ignore transient memory state",
       "input_digest": "sha256:786d86c939cd44f58eff271b0c138ba5ad8357c24a8df1b84f08bbac32bc7c4b"
+    },
+    {
+      "id": "study-7fa68e2",
+      "summary": "Bind pilot spec reviews to refreshed project surfaces",
+      "input_digest": "sha256:cf16dd826294185ec19b8d2ecab9c92ac92f95c4542223fb6430096ba58381ad"
     }
   ],
   "intents": {
@@ -76,33 +81,33 @@
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Twelve pilot outputs scored against a separate exact citation oracle. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "5f1e0c107750553a5c9619eead01d916175cf6af071e6c16e086c53860c713a8",
-          "reviewed_diff_fingerprint": "80e614ba9c70e278d9d5256841397295af6e124732089cb6f190dc87f498d51d",
+          "reason": "Only the pilot consumes these synthetic requests and independent grading rules. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "7c888faba6312a5bdfcee6e8bb32c8dcb3daf73d4822c52fddbb04507639bfe5",
+          "reviewed_diff_fingerprint": "1ae90e3c6d3e8c994defff53bcb45cf307afeaac6a6d58895aecb31a99edb030",
           "spec_material_hash": "dc27f4d327a881baadda4d00df3b9033571ab8ff91cb8cd9f25e025791310fdd"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Twelve pilot outputs scored against a separate exact citation oracle. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "5f1e0c107750553a5c9619eead01d916175cf6af071e6c16e086c53860c713a8",
-          "reviewed_diff_fingerprint": "80e614ba9c70e278d9d5256841397295af6e124732089cb6f190dc87f498d51d",
+          "reason": "Only the pilot consumes these synthetic requests and independent grading rules. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "7c888faba6312a5bdfcee6e8bb32c8dcb3daf73d4822c52fddbb04507639bfe5",
+          "reviewed_diff_fingerprint": "1ae90e3c6d3e8c994defff53bcb45cf307afeaac6a6d58895aecb31a99edb030",
           "spec_material_hash": "8d5000324c107b3cba7db7fdbd7480cf51732d80ac2d09cbd8f6ad337c6a7b6e"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Twelve pilot outputs scored against a separate exact citation oracle. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "5f1e0c107750553a5c9619eead01d916175cf6af071e6c16e086c53860c713a8",
-          "reviewed_diff_fingerprint": "80e614ba9c70e278d9d5256841397295af6e124732089cb6f190dc87f498d51d",
+          "reason": "Only the pilot consumes these synthetic requests and independent grading rules. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "7c888faba6312a5bdfcee6e8bb32c8dcb3daf73d4822c52fddbb04507639bfe5",
+          "reviewed_diff_fingerprint": "1ae90e3c6d3e8c994defff53bcb45cf307afeaac6a6d58895aecb31a99edb030",
           "spec_material_hash": "092b3e54757ffe92b077e6d601d7b31efffcb15fefc24340399772970c41666c"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Twelve pilot outputs scored against a separate exact citation oracle. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "5f1e0c107750553a5c9619eead01d916175cf6af071e6c16e086c53860c713a8",
-          "reviewed_diff_fingerprint": "80e614ba9c70e278d9d5256841397295af6e124732089cb6f190dc87f498d51d",
+          "reason": "Only the pilot consumes these synthetic requests and independent grading rules. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "7c888faba6312a5bdfcee6e8bb32c8dcb3daf73d4822c52fddbb04507639bfe5",
+          "reviewed_diff_fingerprint": "1ae90e3c6d3e8c994defff53bcb45cf307afeaac6a6d58895aecb31a99edb030",
           "spec_material_hash": "589f9a0d7e4ffaa84853f90899fbaf531ea7a9e9d4d161a2516b7bf1cc7cafff"
         }
       ],
@@ -114,13 +119,13 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797869756Z"
+      "updated_at": "1797869916Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:f19c91395946f8fef89128b91cb03402c93acff583186dde26a5721268e3a5c6",
+      "artifact_hash": "sha256:5c007cde76c468a08c5ea032cd6155d2270e950f1295abfb89ed8e2234300692",
       "checks": [
         {
           "name": "existing evidence",
@@ -166,10 +171,17 @@
             "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "kind": "trajectory_step_recorded",
             "sequence": 6
+          },
+          {
+            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
+            "event_id": "event:7",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
+            "kind": "trajectory_step_recorded",
+            "sequence": 7
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 6,
+        "next_sequence": 7,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MACK7JKM2Z6D4VY4ZWCTWMX9": {
@@ -223,6 +235,22 @@
                 ],
                 "sequence": 6,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:7",
+                "observations": [
+                  "artifact/context-pilot/pilot.py",
+                  "Only the pilot consumes these synthetic requests and independent grading rules"
+                ],
+                "proof_refs": [
+                  "pilot"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 7,
+                "validation_findings": []
               }
             ]
           }
@@ -231,6 +259,7 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
+        "Only the pilot consumes these synthetic requests and independent grading rules",
         "Twelve pilot outputs scored against a separate exact citation oracle"
       ],
       "inspected_files": [
