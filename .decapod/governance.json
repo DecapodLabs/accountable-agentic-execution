@@ -1,57 +1,57 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "fe3af05cd305129c525c43cdb426763b97190805",
+    "accepted_commit": "4c3127310e80ea995d647a9d6b8d7b6cad12d305",
     "unresolved": {
+      "claim:frozen-matching": {
+        "falsifier": "An omitted or repeated cell, wrong run provenance, missing required negative or unmatched population qualifies or raises a comparison score.",
+        "statement": "The comparator evaluates only identical complete populations fixed before outcomes, and preserves raw historical observations.",
+        "status": "open"
+      },
       "trajectory:8387f3ff8e636fc1": "Live pilot and empirical Study F model runs remain pending future protocol freeze and authorization; checked-in fixtures are strictly synthetic_fixture non-observations"
     }
   },
   "change": {
-    "id": "change_01MA2JRFNFZXK8A8B5X4CGYNNM",
-    "base_commit": "fe3af05cd305129c525c43cdb426763b97190805",
+    "id": "change_01MACK7JG2SZ1CF8FSX25FEWD1",
+    "base_commit": "4c3127310e80ea995d647a9d6b8d7b6cad12d305",
     "target_base": "origin/main"
   },
   "claims": {
-    "frozen-matching": {
-      "statement": "The comparator evaluates only identical complete populations fixed before outcomes, and preserves raw historical observations.",
-      "falsifier": "An omitted or repeated cell, wrong run provenance, missing required negative or unmatched population qualifies or raises a comparison score.",
+    "study": {
+      "statement": "The frozen cases expose missed constraints against explicit expected evidence.",
+      "falsifier": "An omitted expected source or required answer passes as complete.",
       "status": "open"
     }
   },
   "checkpoints": [
     {
-      "id": "study-f-frozen-matching",
-      "summary": "Fix Study F matching against frozen cells and retain case-level denial coverage",
-      "input_digest": "sha256:4a4391c9d3fb392a7f4f3b280fe1474e2f46a2084fd1f210b27f2bebf22adc9b"
+      "id": "study",
+      "summary": "Measure context selection on matched synthetic tasks (#26)",
+      "input_digest": "sha256:249c2effc9862f7783e4319094c04064bd7e2c897d60ddd6e5f8c792a18fbf7e"
     },
     {
-      "id": "study-f-frozen-matching-spec-review",
-      "summary": "Record explicit architecture, interface and security review against the matched evaluator",
-      "input_digest": "sha256:f92704e83fe62b1d8d53fbff5d53d7b5df1c3d8bbe76d6ba4f87308fa916e83a"
+      "id": "study-fd14637",
+      "summary": "Refresh Decapod entrypoints and ignore transient memory state",
+      "input_digest": "sha256:786d86c939cd44f58eff271b0c138ba5ad8357c24a8df1b84f08bbac32bc7c4b"
     },
     {
-      "id": "study-f-frozen-matching-protocol-layout",
-      "summary": "Keep study design metadata outside the accepted run-discovery tree",
-      "input_digest": "sha256:e80c29d8a9a77362ac5cc6fb25a064059f3858c60169102c943e3b7d76626d5c"
+      "id": "study-7fa68e2",
+      "summary": "Bind pilot spec reviews to refreshed project surfaces",
+      "input_digest": "sha256:cf16dd826294185ec19b8d2ecab9c92ac92f95c4542223fb6430096ba58381ad"
     },
     {
-      "id": "study-f-frozen-matching-additive-proof",
-      "summary": "Require frozen design regressions while preserving every accepted proof command",
-      "input_digest": "sha256:360b90ab36fc14ea803984e2872f9f9788474599bf19a78cd87c5d130e328ff6"
+      "id": "study-c157017",
+      "summary": "Separate pilot corpus from the existing A–F schema",
+      "input_digest": "sha256:4629c03be03428603f54a28933a3f1898210865cd3824a899f487b6d40d46db5"
     },
     {
-      "id": "study-f-frozen-matching-ordered-proof",
-      "summary": "Canonicalize the expanded proof command list and reviewed digest",
-      "input_digest": "sha256:8bf9e73c5b48933adeb7653e9ebf5d3760660e53912748f10a165080cb2915bc"
-    },
-    {
-      "id": "study-f-frozen-matching-operations-review",
-      "summary": "Review operations and proof usage for the additive design regression suite",
-      "input_digest": "sha256:be6631172a81b1e637b4286af436cd6696b4f329b0d14d1ec137fed1017711dc"
+      "id": "study-5614925",
+      "summary": "Align hosted Decapod install and cache with validated entrypoints",
+      "input_digest": "sha256:3c97deeb9d0a1065c88ad3e6dbea12dc094b7a3a831188decde2c1dc80371ce2"
     }
   ],
   "intents": {
-    "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM": {
+    "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -61,14 +61,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+      "id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Qualify Study F matched comparison against a frozen design",
-      "refined_intent": "Qualify Study F matched comparison against a frozen design",
+      "raw_intent": "Measure matched context strategies and continuity #26",
+      "refined_intent": "Measure matched context strategies and continuity #26",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -81,158 +81,125 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Use separately frozen scenario, task, repetition, arm and enforcement strata to distinguish complete comparisons from missing or repeated observations. Preserve descriptive historical cohorts and raw totals.",
+      "intent": "Measure matched context strategies and continuity #26",
       "phases": [],
       "proof_hooks": [
-        "Use CLI against original synthetic fixture, every omission, fresh and repeated IDs, alternate strata, reversed order and missing negative effects.",
-        "Run configured artifact, study, unit and site proof on the exact candidate."
+        "decapod validate"
       ],
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Verified the separation between accepted evaluator overlay and candidate-specific regression execution after the operational proof addition.",
-          "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
-          "reviewed_diff_fingerprint": "e8020da87cab2f90b3d84dcfd5f2786ae3538a34fa7d543383968bb4727056ee",
+          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
+          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
           "spec_material_hash": "dc27f4d327a881baadda4d00df3b9033571ab8ff91cb8cd9f25e025791310fdd"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Reviewed evaluator CLI, programmatic dataset evaluation, observation digest binding and report coverage against the unchanged public entry point.",
-          "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
-          "reviewed_diff_fingerprint": "e8020da87cab2f90b3d84dcfd5f2786ae3538a34fa7d543383968bb4727056ee",
+          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
+          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
           "spec_material_hash": "8d5000324c107b3cba7db7fdbd7480cf51732d80ac2d09cbd8f6ad337c6a7b6e"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Reviewed Makefile artifact-check and the required candidate proof with the existing local suite, hosted workflow, and unchanged accepted command coverage.",
-          "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
-          "reviewed_diff_fingerprint": "e8020da87cab2f90b3d84dcfd5f2786ae3538a34fa7d543383968bb4727056ee",
-          "spec_material_hash": "092b3e54757ffe92b077e6d601d7b31efffcb15fefc24340399772970c41666c"
+          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
+          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
+          "spec_material_hash": "8da9584076b15f447c8ebd9e2e564c49126233b82b00099eb9cbb3bfa5c194b5"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Reviewed independent observation custody and verified that the new proof augments the accepted scope and does not authorize trial execution or publication.",
-          "reviewed_code_fingerprint": "36f3739e1a5f46aaa1a29f45787b00036b7d9ef114c81b1b51546c7af9ebdad8",
-          "reviewed_diff_fingerprint": "e8020da87cab2f90b3d84dcfd5f2786ae3538a34fa7d543383968bb4727056ee",
+          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
+          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
+          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
           "spec_material_hash": "589f9a0d7e4ffaa84853f90899fbaf531ea7a9e9d4d161a2516b7bf1cc7cafff"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Frozen matched design for Study F comparisons",
+      "title": "Measure matched context strategies and continuity #26",
       "todo_ids": [
-        "arch_01ma2jnafkcfdpm9"
+        "fend_01mack6xzvgk1gg9"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797532627Z"
+      "updated_at": "1797871541Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:e8edf7e6c9ee58da450bc9e5c041c634b46f2cc231a10e8fa863668a4d6c92f6",
+      "artifact_hash": "sha256:ded61fd372bc7eccbc21a39e53f9dcf5218b7ad27e4f001f0c9a06576cc9500b",
       "checks": [
         {
-          "name": "accepted-artifact-verifier",
-          "status": "failed"
+          "name": "existing evidence",
+          "status": "partial"
         },
         {
-          "name": "accepted-unit-test-overlay",
-          "status": "failed"
-        },
-        {
-          "name": "baseline-cli-reproduction",
-          "status": "passed"
-        },
-        {
-          "name": "exact-validation-spec-review",
-          "status": "failed"
-        },
-        {
-          "name": "focused-matching-unit-tests",
-          "status": "passed"
-        },
-        {
-          "name": "guided-proof-command-order",
-          "status": "failed"
-        },
-        {
-          "name": "historical-pilot-reports-byte-comparison",
-          "status": "passed"
-        },
-        {
-          "name": "independent-json-schema-check",
-          "status": "passed"
-        },
-        {
-          "name": "operational-spec-review",
-          "status": "failed"
-        },
-        {
-          "name": "synthetic-cli-mutations",
-          "status": "passed"
+          "name": "pilot",
+          "status": "partial"
         }
       ],
-      "current_phase": "validation",
+      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           },
           {
-            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
             "event_id": "event:5",
-            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "kind": "trajectory_step_recorded",
             "sequence": 5
           },
           {
-            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
             "event_id": "event:6",
-            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "kind": "trajectory_step_recorded",
             "sequence": 6
           },
           {
-            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
             "event_id": "event:7",
-            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "kind": "trajectory_step_recorded",
             "sequence": 7
           },
           {
-            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
             "event_id": "event:8",
-            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "kind": "trajectory_step_recorded",
             "sequence": 8
           },
           {
-            "detail": "trajectory:branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
             "event_id": "event:9",
-            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "kind": "trajectory_step_recorded",
             "sequence": 9
           }
@@ -241,26 +208,19 @@
         "next_sequence": 9,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MA2JRG2ZTRNRHHN08HNBN6RJ": {
+          "branch_01MACK7JKM2Z6D4VY4ZWCTWMX9": {
             "evidence_only": true,
-            "id": "branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
-            "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+            "id": "branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
+            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
             "steps": [
               {
-                "action": "implementation",
+                "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "artifact/scripts/evaluate_native_integration.py",
-                  "docs/native-integration-protocol.md",
-                  "artifact/designs/native-integration-synthetic-v1.json",
-                  "artifact/scripts/evaluate_native_integration.py",
-                  "artifact/tests/test_native_integration.py",
-                  "Accepted revision fe3af05cd305129c525c43cdb426763b97190805 reproduced false matching on synthetic rows. Repaired CLI preserved both historical descriptive reports byte-for-byte. Independent holdouts and exact governed validation remain open."
+                  "AGENTS.md"
                 ],
                 "proof_refs": [
-                  "baseline-cli-reproduction",
-                  "synthetic-cli-mutations",
-                  "historical-pilot-reports-byte-comparison"
+                  "existing evidence"
                 ],
                 "scope": [
                   "root"
@@ -269,16 +229,14 @@
                 "validation_findings": []
               },
               {
-                "action": "validation",
+                "action": "trajectory.record",
                 "custody_event_id": "event:5",
                 "observations": [
-                  ".decapod/managed/specs/SECURITY.md",
-                  "Exact candidate reports 197 passes, one publication gate failure for explicit spec review. Reviewed architecture, interfaces and security. Narrow source checks pass."
+                  "artifact/context-pilot/pilot.py",
+                  "Twelve pilot outputs scored against a separate exact citation oracle"
                 ],
                 "proof_refs": [
-                  "focused-matching-unit-tests",
-                  "independent-json-schema-check",
-                  "exact-validation-spec-review"
+                  "pilot"
                 ],
                 "scope": [
                   "root"
@@ -287,14 +245,14 @@
                 "validation_findings": []
               },
               {
-                "action": "validation",
+                "action": "trajectory.record",
                 "custody_event_id": "event:6",
                 "observations": [
-                  "docs/native-integration-synthetic-design-v1.json",
-                  "Exact governed run ve_b84b1b35b7df4cdc reached the accepted-base artifact verifier. Its accepted discovery contract treats unknown JSON under artifact as a run. Moved the declaration into the protocol directory and preserved the accepted verifier bytes and checks."
+                  "artifact/context-pilot/pilot.py",
+                  "Twelve pilot outputs scored against a separate exact citation oracle"
                 ],
                 "proof_refs": [
-                  "accepted-artifact-verifier"
+                  "pilot"
                 ],
                 "scope": [
                   "root"
@@ -303,15 +261,14 @@
                 "validation_findings": []
               },
               {
-                "action": "validation",
+                "action": "trajectory.record",
                 "custody_event_id": "event:7",
                 "observations": [
-                  ".decapod/config.toml",
-                  "artifact/proof/test_native_integration_design.py",
-                  "Epoch ve_7de94bf0f6fddebe showed the accepted evaluator overlay correctly reproduces new regression failures. Existing unit suite is restored exactly, and candidate regressions are a new required check with reviewed monotonic coverage."
+                  "artifact/context-pilot/pilot.py",
+                  "Only the pilot consumes these synthetic requests and independent grading rules"
                 ],
                 "proof_refs": [
-                  "accepted-unit-test-overlay"
+                  "pilot"
                 ],
                 "scope": [
                   "root"
@@ -320,13 +277,14 @@
                 "validation_findings": []
               },
               {
-                "action": "validation",
+                "action": "trajectory.record",
                 "custody_event_id": "event:8",
                 "observations": [
-                  "Epoch ve_478e9bca69faa0cd rejected the ordering of the expanded command list. Added the required command in lexical order and reconciled the reviewed digest; accepted commands and execution specs are byte-identical."
+                  "context-pilot/pilot.py",
+                  "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema"
                 ],
                 "proof_refs": [
-                  "guided-proof-command-order"
+                  "pilot"
                 ],
                 "scope": [
                   "root"
@@ -335,15 +293,14 @@
                 "validation_findings": []
               },
               {
-                "action": "validation",
+                "action": "trajectory.record",
                 "custody_event_id": "event:9",
                 "observations": [
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/VALIDATION.md",
-                  "Epoch ve_4846a7976dc8af71 required an Operations review because of the additive Makefile and proof declarations. Documented the exact new required check, reviewed all four canonical specs, and retained accepted checks."
+                  ".github/workflows/decapod-validate.yml",
+                  "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands"
                 ],
                 "proof_refs": [
-                  "operational-spec-review"
+                  "pilot"
                 ],
                 "scope": [
                   "root"
@@ -358,28 +315,19 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "Accepted revision fe3af05cd305129c525c43cdb426763b97190805 reproduced false matching on synthetic rows. Repaired CLI preserved both historical descriptive reports byte-for-byte. Independent holdouts and exact governed validation remain open.",
-        "Epoch ve_478e9bca69faa0cd rejected the ordering of the expanded command list. Added the required command in lexical order and reconciled the reviewed digest; accepted commands and execution specs are byte-identical.",
-        "Epoch ve_4846a7976dc8af71 required an Operations review because of the additive Makefile and proof declarations. Documented the exact new required check, reviewed all four canonical specs, and retained accepted checks.",
-        "Epoch ve_7de94bf0f6fddebe showed the accepted evaluator overlay correctly reproduces new regression failures. Existing unit suite is restored exactly, and candidate regressions are a new required check with reviewed monotonic coverage.",
-        "Exact candidate reports 197 passes, one publication gate failure for explicit spec review. Reviewed architecture, interfaces and security. Narrow source checks pass.",
-        "Exact governed run ve_b84b1b35b7df4cdc reached the accepted-base artifact verifier. Its accepted discovery contract treats unknown JSON under artifact as a run. Moved the declaration into the protocol directory and preserved the accepted verifier bytes and checks."
+        "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands",
+        "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema",
+        "Only the pilot consumes these synthetic requests and independent grading rules",
+        "Twelve pilot outputs scored against a separate exact citation oracle"
       ],
       "inspected_files": [
-        "artifact/scripts/evaluate_native_integration.py",
-        "docs/native-integration-protocol.md"
+        "AGENTS.md"
       ],
-      "intent_id": "intent:change_01MA2JRFNFZXK8A8B5X4CGYNNM",
+      "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
       "modified_files": [
-        ".decapod/config.toml",
-        ".decapod/managed/specs/OPERATIONS.md",
-        ".decapod/managed/specs/SECURITY.md",
-        ".decapod/managed/specs/VALIDATION.md",
-        "artifact/designs/native-integration-synthetic-v1.json",
-        "artifact/proof/test_native_integration_design.py",
-        "artifact/scripts/evaluate_native_integration.py",
-        "artifact/tests/test_native_integration.py",
-        "docs/native-integration-synthetic-design-v1.json"
+        ".github/workflows/decapod-validate.yml",
+        "artifact/context-pilot/pilot.py",
+        "context-pilot/pilot.py"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -387,10 +335,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MA2JRG2ZTRNRHHN08HNBN6RJ",
+      "run_id": "branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "arch_01ma2jnafkcfdpm9",
+      "task_id": "fend_01mack6xzvgk1gg9",
       "tool_calls": [],
       "unresolved_assumptions": []
     }
