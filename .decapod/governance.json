@@ -36,6 +36,11 @@
       "id": "chk-aae-1",
       "summary": "Add canonical Decapod Labs wordmarks to pages/index.html, sync README v0.201.0 badge, and refresh managed specs/governance",
       "input_digest": "sha256:d47edb975babbff4ccbf4c24370d1f61f03e2541d3a11eb61f3a6a5fb6afdcce"
+    },
+    {
+      "id": "chk-aae-2",
+      "summary": "Refresh release-bound 0.201.0 agent entrypoints and specs manifest",
+      "input_digest": "sha256:4e9bafec9bca14767e2f37f2292cfec4e28b2c233a8f8cf16bfc48779437fd04"
     }
   ],
   "intents": {
