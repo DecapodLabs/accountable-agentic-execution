@@ -51,6 +51,11 @@
       "id": "chk-aae-4",
       "summary": "Reconcile reviewed_sources_digest in .decapod/config.toml for SHA-256-verified Decapod v0.201.1 CI workflow",
       "input_digest": "sha256:82b1ffe5b0adc076ef90aa3651606dac165fbaa8a6e0047c6618bd9e44c3def2"
+    },
+    {
+      "id": "chk-aae-5",
+      "summary": "Align .github/workflows/decapod-validate.yml, entrypoints, Dockerfile pin, badge, reviewed_sources_digest, and all living specs on SHA-256-verified Decapod v0.201.2",
+      "input_digest": "sha256:caf6ae2bade5e42c43fdf889b1ee56d40cc24bf21a7c32f356b3cc44f85ace69"
     }
   ],
   "intents": {
@@ -94,34 +99,34 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Updated ARCHITECTURE.md Deployment Topology to document SHA-256-verified Decapod v0.201.1 Linux release installation in .github/workflows/decapod-validate.yml alongside canonical pages/assets/logo-{a,b}.png brand wordmarks and reconciled .decapod/config.toml reviewed_sources_digest.",
-          "reviewed_code_fingerprint": "b482123dcf1e79300e96a51b458b388c7c4d472e33e890e3489f3006514ade7e",
-          "reviewed_diff_fingerprint": "9ebfe7d4fd64fa8403edc3f2e4f868eb8fc6380b654402fb1465b726c91353ad",
-          "spec_material_hash": "0031556be83263da4e8e6a9fe27a7f425252d663fdb333cc798b6e41202363ff"
+          "reason": "Updated ARCHITECTURE.md Deployment Topology to document SHA-256-verified Decapod v0.201.2 Linux release installation in .github/workflows/decapod-validate.yml alongside canonical pages/assets/logo-{a,b}.png brand wordmarks and reconciled .decapod/config.toml reviewed_sources_digest.",
+          "reviewed_code_fingerprint": "614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2",
+          "reviewed_diff_fingerprint": "71d6418647fb85ea219332b166999183afc6563019e5e27794d422ca7b58eb9a",
+          "spec_material_hash": "adebf4922493e05976718ea22eb1fb987cb8934184801723c6d2a84e25e96e48"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Updated INTERFACES.md Outbound Dependencies to reflect Decapod v0.201.1 local validation, SHA-256-verified Linux CI release binary in .github/workflows/decapod-validate.yml, reconciled reviewed_sources_digest, and managed Dockerfile pin.",
-          "reviewed_code_fingerprint": "b482123dcf1e79300e96a51b458b388c7c4d472e33e890e3489f3006514ade7e",
-          "reviewed_diff_fingerprint": "9ebfe7d4fd64fa8403edc3f2e4f868eb8fc6380b654402fb1465b726c91353ad",
-          "spec_material_hash": "3b6920dd88151919711ed29935c1857a233a32b2bbf9026b0d079455cb166099"
+          "reason": "Updated INTERFACES.md Outbound Dependencies to reflect Decapod v0.201.2 local validation, SHA-256-verified Linux CI release binary in .github/workflows/decapod-validate.yml, reconciled reviewed_sources_digest, and managed Dockerfile pin.",
+          "reviewed_code_fingerprint": "614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2",
+          "reviewed_diff_fingerprint": "71d6418647fb85ea219332b166999183afc6563019e5e27794d422ca7b58eb9a",
+          "spec_material_hash": "64577cabb65b7a88d2db5e2f01030f554e4cf5717441088279b3db22c39bc4b6"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Reviewed OPERATIONS.md against final candidate diff: updating .github/workflows/decapod-validate.yml to SHA-256-verified Decapod v0.201.1 Linux release, reconciling reviewed_sources_digest in .decapod/config.toml, and refreshing v0.201.1 projections preserves all documented local validation and research artifact operating procedures.",
-          "reviewed_code_fingerprint": "b482123dcf1e79300e96a51b458b388c7c4d472e33e890e3489f3006514ade7e",
-          "reviewed_diff_fingerprint": "9ebfe7d4fd64fa8403edc3f2e4f868eb8fc6380b654402fb1465b726c91353ad",
-          "spec_material_hash": "8da9584076b15f447c8ebd9e2e564c49126233b82b00099eb9cbb3bfa5c194b5"
+          "reason": "Updated OPERATIONS.md CI Workflows section to document SHA-256-verified prebuilt Decapod v0.201.2 Linux release installation, cache keying, version assertion, and reviewed_sources_digest reconciliation in .github/workflows/decapod-validate.yml.",
+          "reviewed_code_fingerprint": "614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2",
+          "reviewed_diff_fingerprint": "71d6418647fb85ea219332b166999183afc6563019e5e27794d422ca7b58eb9a",
+          "spec_material_hash": "4016f11b37bc65d1613629e32b638ed21fad59c8077a5d665a96f87d9bac877b"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Reviewed SECURITY.md against final candidate diff: replacing unverified cargo install with SHA-256-verified Decapod v0.201.1 Linux release binary installation in .github/workflows/decapod-validate.yml and updating reviewed_sources_digest strengthens CI supply-chain integrity without altering repository security boundaries.",
-          "reviewed_code_fingerprint": "b482123dcf1e79300e96a51b458b388c7c4d472e33e890e3489f3006514ade7e",
-          "reviewed_diff_fingerprint": "9ebfe7d4fd64fa8403edc3f2e4f868eb8fc6380b654402fb1465b726c91353ad",
-          "spec_material_hash": "589f9a0d7e4ffaa84853f90899fbaf531ea7a9e9d4d161a2516b7bf1cc7cafff"
+          "reason": "Updated SECURITY.md Threat Matrix to document CI validator supply-chain integrity mitigation via hardcoded x86_64/aarch64 SHA-256 verification and version enforcement for Decapod v0.201.2 in .github/workflows/decapod-validate.yml.",
+          "reviewed_code_fingerprint": "614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2",
+          "reviewed_diff_fingerprint": "71d6418647fb85ea219332b166999183afc6563019e5e27794d422ca7b58eb9a",
+          "spec_material_hash": "e58206aa4c0b1cf4544979c73d6411c461da01db217044c8a9ad136998b1084d"
         }
       ],
       "state": "APPROVED",
@@ -132,15 +137,19 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798134555Z"
+      "updated_at": "1798134749Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch",
         "Public repository hygiene; preserve validate_site.py invariants and academic honesty disclosures"
       ],
-      "artifact_hash": "sha256:df689de74550a92ea3f56e0b47d622f3590df00621a8ea2d3f522efcf564c084",
+      "artifact_hash": "sha256:c6179b43f29c5fec8a3e0153694ecf641c5860c8752b518fda85e4e5f8a2577a",
       "checks": [
+        {
+          "name": "decapod_v0_201_2_ci_and_specs_aligned",
+          "status": "passed"
+        },
         {
           "name": "reviewed_sources_digest_reconciled",
           "status": "passed"
@@ -185,10 +194,17 @@
             "intent_id": "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY",
             "kind": "trajectory_step_recorded",
             "sequence": 6
+          },
+          {
+            "detail": "trajectory:branch_01MAKCB2STGP45REKEWKCQSXXF",
+            "event_id": "event:7",
+            "intent_id": "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY",
+            "kind": "trajectory_step_recorded",
+            "sequence": 7
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 6,
+        "next_sequence": 7,
         "schema_version": "1.1.0",
         "trajectories": {
           "branch_01MAKCB2STGP45REKEWKCQSXXF": {
@@ -266,6 +282,30 @@
                 ],
                 "sequence": 6,
                 "validation_findings": []
+              },
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:7",
+                "observations": [
+                  ".github/workflows/decapod-validate.yml",
+                  ".decapod/config.toml",
+                  "README.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/SECURITY.md"
+                ],
+                "proof_refs": [
+                  "decapod_v0_201_2_ci_and_specs_aligned"
+                ],
+                "scope": [
+                  ".decapod/managed/specs/",
+                  "README.md",
+                  "pages/assets/logo-a.png",
+                  "pages/assets/logo-b.png",
+                  "pages/index.html",
+                  "root"
+                ],
+                "sequence": 7,
+                "validation_findings": []
               }
             ]
           }
@@ -292,6 +332,8 @@
         ".decapod/managed/specs/ARCHITECTURE.md",
         ".decapod/managed/specs/INTENT.md",
         ".decapod/managed/specs/INTERFACES.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/SECURITY.md",
         ".github/workflows/decapod-validate.yml",
         "README.md",
         "pages/assets/logo-a.png",

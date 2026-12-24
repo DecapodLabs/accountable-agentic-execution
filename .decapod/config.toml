@@ -62,7 +62,7 @@ required = true
 
 [proof.required_profile]
 id = "repo.pr-readiness.v1"
-reviewed_sources_digest = "sha256:640d84818e3de7513b4bb8172e1f15e473e2568f9e2467b4d2bdedb194b391f5"
+reviewed_sources_digest = "sha256:8f03e0f9953443b944d2ffeb8c0c320d1ab632afd4f4f77597311c2e7145764f"
 
 [proof.repository_contract]
 reviewed_commands_digest = "sha256:d877eb7666a82b5726f47e8ca1b169e5fd60d1846897c8c44984b795054876dd"

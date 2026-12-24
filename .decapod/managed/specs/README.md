@@ -31,7 +31,7 @@ These living specifications capture the repository-grounded contract for `accoun
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `b482123dcf1e79300e96a51b458b388c7c4d472e33e890e3489f3006514ade7e`
+- Repository signal fingerprint: `614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

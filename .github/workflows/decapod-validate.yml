@@ -20,19 +20,19 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.local/bin/decapod
-          key: ${{ runner.os }}-${{ runner.arch }}-decapod-v0.201.1-${{ hashFiles('AGENTS.md') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-decapod-v0.201.2-${{ hashFiles('AGENTS.md') }}
       - name: Install Decapod
         run: |
           set -euo pipefail
-          DECAPOD_VERSION="0.201.1"
+          DECAPOD_VERSION="0.201.2"
           case "$(uname -m)" in
             x86_64|amd64)
               TARGET="x86_64-unknown-linux-gnu"
-              EXPECTED_SHA256="1f7fb05280a51ae28c720a70c6ffeafccf18cc10f588ec5cd90a9340671d3fc4"
+              EXPECTED_SHA256="03cebd850a9a9fdd47f4e4abff4382aabfc8cd7b52c3191bd2dbd291396193f6"
               ;;
             aarch64|arm64)
               TARGET="aarch64-unknown-linux-gnu"
-              EXPECTED_SHA256="55de785e835bc3959d839fb6cfecda51b308ea807b3b26f92ed7a25ece5cf683"
+              EXPECTED_SHA256="845a2b16fb1c3b5f451d084ad8fb3f5bd273820c3e288a17054120c5df0910e5"
               ;;
             *)
               echo "::error::Unsupported runner architecture: $(uname -m)"

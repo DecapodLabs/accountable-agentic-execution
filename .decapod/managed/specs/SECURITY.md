@@ -35,6 +35,7 @@ flowchart LR
 | Undisclosed confounding | Logical scenario, task, repetition and planned arm | Frozen membership and exact controls govern matching. A submitted block label cannot supply a missing arm or turn a duplicate observation into independent evidence. | Omission, duplicate, wrong-run and undisclosed control tests in `artifact/tests/test_native_integration.py` |
 | Microbenchmark efficacy overclaim | `isolated_kernel_ipc_overhead_ms` | Quarantined outside `burden_improved` falsifier calculation with mandatory non-efficacy disclaimer | `test_negative_falsifier_triggers_when_native_burden_equal_despite_faster_kernel_latency` |
 | Credential or secret leakage | Future live pilot/empirical runs | `.env*`, `.decapod/data/*`, and raw `.jsonl` logs are gitignored; local-only Decapod backend (`mode = "local"`) requires no external credentials | `.gitignore` review + `decapod validate` |
+| CI validator supply-chain tampering or stale cached binary | `.github/workflows/decapod-validate.yml` | Downloads only the exact Decapod `v0.201.2` Linux release tarball verified against hardcoded `x86_64`/`aarch64` SHA-256 digests (`sha256sum -c`), keys the binary cache on runner OS/arch + `v0.201.2` + `AGENTS.md` hash, and checks `decapod system version` before running `decapod validate` | `.github/workflows/decapod-validate.yml` + `reviewed_sources_digest` in `.decapod/config.toml` |
 
 ## Trust Boundaries
 
@@ -75,7 +76,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `b482123dcf1e79300e96a51b458b388c7c4d472e33e890e3489f3006514ade7e`
+- Repository signal fingerprint: `614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
