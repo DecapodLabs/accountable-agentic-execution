@@ -77,7 +77,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `1afea4b62a06c1d9f6620f98d669e2d86ea9222f9d21e4254c158b6c9109b27f`
+- Repository signal fingerprint: `b482123dcf1e79300e96a51b458b388c7c4d472e33e890e3489f3006514ade7e`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
@@ -87,4 +87,4 @@ The matched packet experiment in `context-pilot/` measures exact answers and evi
 
 ## Public Brand Surface & Governance Alignment
 - `pages/assets/logo-b.png` (dark-surface polarity) and `pages/assets/logo-a.png` (light/print-surface polarity) carry the canonical Decapod Labs wordmark assets used in `pages/index.html` header and footer brand slots, preserving all pre-results disclosures, synthetic-fixture boundaries, and the dated July 13, 2026 ecological adoption snapshot.
-- `README.md` reflects the active `v0.201.0` Decapod release badge aligned with the refreshed managed Dockerfile and manifest surfaces.
+- `README.md`, release-bound agent entrypoints, `.decapod/managed/Dockerfile.decapod`, and `.github/workflows/decapod-validate.yml` (installing the SHA-256-verified `v0.201.1` Linux release binary) are aligned on Decapod `v0.201.1` alongside the refreshed `.decapod/config.toml` `reviewed_sources_digest` and spec projections.

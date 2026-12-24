@@ -37,7 +37,7 @@ Required top-level fields: `schema_version`, `study_id`, `evidence_class`, `data
 | Dependency | Purpose | Contract |
 | --- | --- | --- |
 | Python 3 standard library (`json`, `pathlib`, `argparse`, `unittest`, `html.parser`) | Offline deterministic validation and comparison | Zero third-party Python dependencies |
-| Git + Decapod CLI (`0.201.0` local validation and managed Dockerfile pin) | Worktree isolation, checkpoints, living-spec refresh, `decapod validate` | Local-first repository governance with static landing-page brand wordmark assets (`pages/assets/logo-b.png`, `pages/assets/logo-a.png`) validated alongside `pages/index.html` by `artifact/scripts/validate_site.py` |
+| Git + Decapod CLI (`0.201.1` local validation, SHA-256-verified Linux CI release binary, and managed Dockerfile pin) | Worktree isolation, checkpoints, living-spec refresh, `decapod validate` | Local-first repository governance with static landing-page brand wordmark assets (`pages/assets/logo-b.png`, `pages/assets/logo-a.png`) validated alongside `pages/index.html` by `artifact/scripts/validate_site.py` and `.github/workflows/decapod-validate.yml` |
 | GitHub Actions `xu-cheng/latex-action@v3` | Hosted PDF compilation in `.github/workflows/deploy-pages.yml` | CI-only (`ci_only = true` in `.decapod/config.toml`) |
 
 ## Data Ownership
@@ -93,7 +93,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `1afea4b62a06c1d9f6620f98d669e2d86ea9222f9d21e4254c158b6c9109b27f`
+- Repository signal fingerprint: `b482123dcf1e79300e96a51b458b388c7c4d472e33e890e3489f3006514ade7e`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

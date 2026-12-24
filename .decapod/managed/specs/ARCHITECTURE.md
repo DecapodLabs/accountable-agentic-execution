@@ -83,7 +83,7 @@ sequenceDiagram
 ## Deployment Topology
 
 - **Static publication:** `.github/workflows/deploy-pages.yml` builds `paper/Accountable_Agentic_Execution.pdf` and publishes `pages/index.html` to GitHub Pages on pushes to `main`. Static brand assets live alongside the landing page under `pages/assets/` (`logo-b.png` for the dark terminal surface and `logo-a.png` for `@media print` light-surface rendering) with zero external image hotlinks or third-party asset fetches.
-- **Validation CI:** `.github/workflows/decapod-validate.yml` runs `decapod validate` on pull requests and pushes to `main`.
+- **Validation CI:** `.github/workflows/decapod-validate.yml` installs the SHA-256-verified Decapod `v0.201.1` Linux release binary (`x86_64` / `aarch64`), runs `make check` and Study F synthetic fixture evaluation, and executes `decapod validate --format json` on pull requests and pushes to `main`.
 
 ## Data and Contracts
 
@@ -147,7 +147,7 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `1afea4b62a06c1d9f6620f98d669e2d86ea9222f9d21e4254c158b6c9109b27f`
+- Repository signal fingerprint: `b482123dcf1e79300e96a51b458b388c7c4d472e33e890e3489f3006514ade7e`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
