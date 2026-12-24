@@ -637,6 +637,49 @@
             main { padding-inline: 24px; }
         }
 
+        .brand-header-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .brand-logo-link {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none !important;
+            background: transparent !important;
+        }
+
+        .brand-wordmark {
+            height: 28px;
+            width: auto;
+            display: block;
+        }
+
+        .brand-wordmark-footer {
+            height: 22px;
+            width: auto;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .brand-wordmark-light { display: none; }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        @media print {
+            .brand-wordmark-dark { display: none !important; }
+            .brand-wordmark-light { display: inline-block !important; }
+        }
+
         @media (max-width: 768px) {
             header { margin: 12px 12px 0; }
             .hero-content { padding: 24px 20px; }
@@ -667,7 +710,13 @@
             <span class="terminal-state">PRE-RESULTS</span>
         </div>
         <div class="hero-content">
-            <span class="category-tag">Decapod Labs Technical Report</span>
+            <div class="brand-header-row">
+                <a href="https://decapodlabs.ai" class="brand-logo-link" id="brand-header-logo" aria-label="Decapod Labs">
+                    <img src="./assets/logo-b.png" alt="Decapod Labs" class="brand-wordmark brand-wordmark-dark" width="420" height="140">
+                    <img src="./assets/logo-a.png" alt="Decapod Labs" class="brand-wordmark brand-wordmark-light" width="420" height="140">
+                </a>
+                <span class="category-tag" style="margin-bottom: 0;">Technical Report</span>
+            </div>
             <h1 id="main-title">Intent, Custody, Trajectory, and Proof:<br>Toward Accountable Execution in Agentic Software Engineering</h1>
 
             <div class="author-block">
@@ -846,7 +895,13 @@
     </main>
 
     <footer>
-        <p>Copyright &copy; 2026 <a href="https://github.com/DecapodLabs">Decapod Labs</a>. All rights reserved.</p>
+        <div class="footer-brand">
+            <a href="https://github.com/DecapodLabs" class="brand-logo-link" id="brand-footer-logo" aria-label="Decapod Labs on GitHub">
+                <img src="./assets/logo-b.png" alt="Decapod Labs" class="brand-wordmark-footer brand-wordmark-dark" width="420" height="140">
+                <img src="./assets/logo-a.png" alt="Decapod Labs" class="brand-wordmark-footer brand-wordmark-light" width="420" height="140">
+            </a>
+            <span>Copyright &copy; 2026 <a href="https://github.com/DecapodLabs">Decapod Labs</a>. All rights reserved.</span>
+        </div>
         <p>Preprint technical report template designed for open science dissemination.</p>
     </footer>
 

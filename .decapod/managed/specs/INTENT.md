@@ -77,10 +77,14 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8`
+- Repository signal fingerprint: `614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
 
 ## Context selection pilot
 The matched packet experiment in `context-pilot/` measures exact answers and evidence continuity on synthetic requests. The agent-curated arm cannot estimate human selection or minutes of review. Its observed failures remain separate from the Study F comparison and Study A primary endpoint.
+
+## Public Brand Surface & Governance Alignment
+- `pages/assets/logo-b.png` (dark-surface polarity) and `pages/assets/logo-a.png` (light/print-surface polarity) carry the canonical Decapod Labs wordmark assets used in `pages/index.html` header and footer brand slots, preserving all pre-results disclosures, synthetic-fixture boundaries, and the dated July 13, 2026 ecological adoption snapshot.
+- `README.md`, release-bound agent entrypoints, `.decapod/managed/Dockerfile.decapod`, and `.github/workflows/decapod-validate.yml` (installing the SHA-256-verified `v0.201.2` Linux release binary) are aligned on Decapod `v0.201.2` alongside the refreshed `.decapod/config.toml` `reviewed_sources_digest` and spec projections.

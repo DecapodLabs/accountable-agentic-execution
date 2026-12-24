@@ -1,57 +1,65 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "4c3127310e80ea995d647a9d6b8d7b6cad12d305",
+    "accepted_commit": "e335d935d5ccd0600775bfd853d441a7c110a7ec",
     "unresolved": {
       "claim:frozen-matching": {
         "falsifier": "An omitted or repeated cell, wrong run provenance, missing required negative or unmatched population qualifies or raises a comparison score.",
         "statement": "The comparator evaluates only identical complete populations fixed before outcomes, and preserves raw historical observations.",
         "status": "open"
       },
+      "claim:study": {
+        "falsifier": "An omitted expected source or required answer passes as complete.",
+        "statement": "The frozen cases expose missed constraints against explicit expected evidence.",
+        "status": "open"
+      },
       "trajectory:8387f3ff8e636fc1": "Live pilot and empirical Study F model runs remain pending future protocol freeze and authorization; checked-in fixtures are strictly synthetic_fixture non-observations"
     }
   },
   "change": {
-    "id": "change_01MACK7JG2SZ1CF8FSX25FEWD1",
-    "base_commit": "4c3127310e80ea995d647a9d6b8d7b6cad12d305",
+    "id": "change_01MAKCB2MKCKWEV7GVK92VXDSY",
+    "base_commit": "e335d935d5ccd0600775bfd853d441a7c110a7ec",
     "target_base": "origin/main"
   },
   "claims": {
-    "study": {
-      "statement": "The frozen cases expose missed constraints against explicit expected evidence.",
-      "falsifier": "An omitted expected source or required answer passes as complete.",
-      "status": "open"
+    "claim-aae-brand-wordmark": {
+      "statement": "pages/index.html displays the verified canonical Decapod Labs wordmark (logo-b.png for dark surfaces, logo-a.png for light/print surfaces) from pages/assets/ while passing validate_site.py and preserving all academic honesty disclosures, and README.md reflects Decapod v0.201.0.",
+      "falsifier": "validate_site.py fails, SHA-256 of pages/assets/logo-{a,b}.png diverges from canonical decapodlabs.github.io blobs, or decapod validate fails.",
+      "status": "supported",
+      "proof_refs": [
+        "decapod validate"
+      ]
     }
   },
   "checkpoints": [
     {
-      "id": "study",
-      "summary": "Measure context selection on matched synthetic tasks (#26)",
-      "input_digest": "sha256:249c2effc9862f7783e4319094c04064bd7e2c897d60ddd6e5f8c792a18fbf7e"
+      "id": "chk-aae-1",
+      "summary": "Add canonical Decapod Labs wordmarks to pages/index.html, sync README v0.201.0 badge, and refresh managed specs/governance",
+      "input_digest": "sha256:d47edb975babbff4ccbf4c24370d1f61f03e2541d3a11eb61f3a6a5fb6afdcce"
     },
     {
-      "id": "study-fd14637",
-      "summary": "Refresh Decapod entrypoints and ignore transient memory state",
-      "input_digest": "sha256:786d86c939cd44f58eff271b0c138ba5ad8357c24a8df1b84f08bbac32bc7c4b"
+      "id": "chk-aae-2",
+      "summary": "Refresh release-bound 0.201.0 agent entrypoints and specs manifest",
+      "input_digest": "sha256:4e9bafec9bca14767e2f37f2292cfec4e28b2c233a8f8cf16bfc48779437fd04"
     },
     {
-      "id": "study-7fa68e2",
-      "summary": "Bind pilot spec reviews to refreshed project surfaces",
-      "input_digest": "sha256:cf16dd826294185ec19b8d2ecab9c92ac92f95c4542223fb6430096ba58381ad"
+      "id": "chk-aae-3",
+      "summary": "Align .github/workflows/decapod-validate.yml, entrypoints, Dockerfile pin, badge, and living specs on SHA-256-verified Decapod v0.201.1",
+      "input_digest": "sha256:7ebd958c6df654e941693ae26bbca82e38c036d0dd561427311ea7b5df6a2dbb"
     },
     {
-      "id": "study-c157017",
-      "summary": "Separate pilot corpus from the existing A–F schema",
-      "input_digest": "sha256:4629c03be03428603f54a28933a3f1898210865cd3824a899f487b6d40d46db5"
+      "id": "chk-aae-4",
+      "summary": "Reconcile reviewed_sources_digest in .decapod/config.toml for SHA-256-verified Decapod v0.201.1 CI workflow",
+      "input_digest": "sha256:82b1ffe5b0adc076ef90aa3651606dac165fbaa8a6e0047c6618bd9e44c3def2"
     },
     {
-      "id": "study-5614925",
-      "summary": "Align hosted Decapod install and cache with validated entrypoints",
-      "input_digest": "sha256:3c97deeb9d0a1065c88ad3e6dbea12dc094b7a3a831188decde2c1dc80371ce2"
+      "id": "chk-aae-5",
+      "summary": "Align .github/workflows/decapod-validate.yml, entrypoints, Dockerfile pin, badge, reviewed_sources_digest, and all living specs on SHA-256-verified Decapod v0.201.2",
+      "input_digest": "sha256:caf6ae2bade5e42c43fdf889b1ee56d40cc24bf21a7c32f356b3cc44f85ace69"
     }
   ],
   "intents": {
-    "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1": {
+    "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -61,14 +69,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
+      "id": "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Measure matched context strategies and continuity #26",
-      "refined_intent": "Measure matched context strategies and continuity #26",
+      "raw_intent": "Brand wordmark integration in pages/index.html and Decapod v0.201.0 badge sync",
+      "refined_intent": "Brand wordmark integration in pages/index.html and Decapod v0.201.0 badge sync",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -81,7 +89,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Measure matched context strategies and continuity #26",
+      "intent": "Brand wordmark integration in pages/index.html and Decapod v0.201.0 badge sync",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -89,139 +97,139 @@
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
-          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
-          "spec_material_hash": "dc27f4d327a881baadda4d00df3b9033571ab8ff91cb8cd9f25e025791310fdd"
+          "reason": "Updated ARCHITECTURE.md Deployment Topology to document SHA-256-verified Decapod v0.201.2 Linux release installation in .github/workflows/decapod-validate.yml alongside canonical pages/assets/logo-{a,b}.png brand wordmarks and reconciled .decapod/config.toml reviewed_sources_digest.",
+          "reviewed_code_fingerprint": "614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2",
+          "reviewed_diff_fingerprint": "71d6418647fb85ea219332b166999183afc6563019e5e27794d422ca7b58eb9a",
+          "spec_material_hash": "adebf4922493e05976718ea22eb1fb987cb8934184801723c6d2a84e25e96e48"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
-          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
-          "spec_material_hash": "8d5000324c107b3cba7db7fdbd7480cf51732d80ac2d09cbd8f6ad337c6a7b6e"
+          "reason": "Updated INTERFACES.md Outbound Dependencies to reflect Decapod v0.201.2 local validation, SHA-256-verified Linux CI release binary in .github/workflows/decapod-validate.yml, reconciled reviewed_sources_digest, and managed Dockerfile pin.",
+          "reviewed_code_fingerprint": "614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2",
+          "reviewed_diff_fingerprint": "71d6418647fb85ea219332b166999183afc6563019e5e27794d422ca7b58eb9a",
+          "spec_material_hash": "64577cabb65b7a88d2db5e2f01030f554e4cf5717441088279b3db22c39bc4b6"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
-          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
-          "spec_material_hash": "8da9584076b15f447c8ebd9e2e564c49126233b82b00099eb9cbb3bfa5c194b5"
+          "reason": "Updated OPERATIONS.md CI Workflows section to document SHA-256-verified prebuilt Decapod v0.201.2 Linux release installation, cache keying, version assertion, and reviewed_sources_digest reconciliation in .github/workflows/decapod-validate.yml.",
+          "reviewed_code_fingerprint": "614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2",
+          "reviewed_diff_fingerprint": "71d6418647fb85ea219332b166999183afc6563019e5e27794d422ca7b58eb9a",
+          "spec_material_hash": "4016f11b37bc65d1613629e32b638ed21fad59c8077a5d665a96f87d9bac877b"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands. The study keeps the ordinary baseline and existing release process.",
-          "reviewed_code_fingerprint": "129c92637314acd345800a6b4c63a98e810edb89294099264f04705f512366b8",
-          "reviewed_diff_fingerprint": "03792ec34f4f95466a35e1e2037375a5a7ad2d6034b8b4cded6cc65b958a9e05",
-          "spec_material_hash": "589f9a0d7e4ffaa84853f90899fbaf531ea7a9e9d4d161a2516b7bf1cc7cafff"
+          "reason": "Updated SECURITY.md Threat Matrix to document CI validator supply-chain integrity mitigation via hardcoded x86_64/aarch64 SHA-256 verification and version enforcement for Decapod v0.201.2 in .github/workflows/decapod-validate.yml.",
+          "reviewed_code_fingerprint": "614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2",
+          "reviewed_diff_fingerprint": "71d6418647fb85ea219332b166999183afc6563019e5e27794d422ca7b58eb9a",
+          "spec_material_hash": "e58206aa4c0b1cf4544979c73d6411c461da01db217044c8a9ad136998b1084d"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Measure matched context strategies and continuity #26",
+      "title": "Brand wordmark integration in pages/index.html and Decapod v0.201.0 badge sync",
       "todo_ids": [
-        "fend_01mack6xzvgk1gg9"
+        "test_01makby7d7j2rkr5"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797871541Z"
+      "updated_at": "1798134749Z"
     },
     "trajectory": {
       "active_boundaries": [
-        "Current claimed task and isolated work branch"
+        "Current claimed task and isolated work branch",
+        "Public repository hygiene; preserve validate_site.py invariants and academic honesty disclosures"
       ],
-      "artifact_hash": "sha256:ded61fd372bc7eccbc21a39e53f9dcf5218b7ad27e4f001f0c9a06576cc9500b",
+      "artifact_hash": "sha256:c6179b43f29c5fec8a3e0153694ecf641c5860c8752b518fda85e4e5f8a2577a",
       "checks": [
         {
-          "name": "existing evidence",
-          "status": "partial"
+          "name": "decapod_v0_201_2_ci_and_specs_aligned",
+          "status": "passed"
         },
         {
-          "name": "pilot",
-          "status": "partial"
+          "name": "reviewed_sources_digest_reconciled",
+          "status": "passed"
+        },
+        {
+          "name": "workflow_sha256_v0_201_1_aligned",
+          "status": "passed"
         }
       ],
-      "current_phase": "intent",
+      "current_phase": "verify",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
+            "intent_id": "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
+            "intent_id": "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
+            "detail": "trajectory:branch_01MAKCB2STGP45REKEWKCQSXXF",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
+            "intent_id": "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           },
           {
-            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
+            "detail": "trajectory:branch_01MAKCB2STGP45REKEWKCQSXXF",
             "event_id": "event:5",
-            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
+            "intent_id": "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY",
             "kind": "trajectory_step_recorded",
             "sequence": 5
           },
           {
-            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
+            "detail": "trajectory:branch_01MAKCB2STGP45REKEWKCQSXXF",
             "event_id": "event:6",
-            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
+            "intent_id": "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY",
             "kind": "trajectory_step_recorded",
             "sequence": 6
           },
           {
-            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
+            "detail": "trajectory:branch_01MAKCB2STGP45REKEWKCQSXXF",
             "event_id": "event:7",
-            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
+            "intent_id": "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY",
             "kind": "trajectory_step_recorded",
             "sequence": 7
-          },
-          {
-            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
-            "event_id": "event:8",
-            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
-            "kind": "trajectory_step_recorded",
-            "sequence": 8
-          },
-          {
-            "detail": "trajectory:branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
-            "event_id": "event:9",
-            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
-            "kind": "trajectory_step_recorded",
-            "sequence": 9
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 9,
+        "next_sequence": 7,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MACK7JKM2Z6D4VY4ZWCTWMX9": {
+          "branch_01MAKCB2STGP45REKEWKCQSXXF": {
             "evidence_only": true,
-            "id": "branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
-            "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
+            "id": "branch_01MAKCB2STGP45REKEWKCQSXXF",
+            "intent_id": "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY",
             "steps": [
               {
-                "action": "trajectory.record",
+                "action": "verify",
+                "command": "decapod rpc --op specs.refresh",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "AGENTS.md"
+                  "pages/index.html",
+                  "artifact/scripts/validate_site.py",
+                  "README.md",
+                  "pages/assets/logo-a.png",
+                  "pages/assets/logo-b.png",
+                  "pages/index.html",
+                  "README.md",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  "Canonical wordmark assets verified: logo-b.png sha256=59ffd1daee89d8270555c06643f3856a895a184ef1f11f14cc3adce95464e640, logo-a.png sha256=d8709478c718a204e8e35bd989709b856077c52b7256b472677fbe8ea6b74499"
                 ],
-                "proof_refs": [
-                  "existing evidence"
-                ],
+                "proof_refs": [],
                 "scope": [
                   "root"
                 ],
@@ -230,15 +238,26 @@
               },
               {
                 "action": "trajectory.record",
+                "command": "decapod rpc --op specs.refresh",
                 "custody_event_id": "event:5",
                 "observations": [
-                  "artifact/context-pilot/pilot.py",
-                  "Twelve pilot outputs scored against a separate exact citation oracle"
+                  ".github/workflows/decapod-validate.yml",
+                  ".decapod/config.toml",
+                  ".github/workflows/decapod-validate.yml",
+                  "README.md",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTERFACES.md"
                 ],
                 "proof_refs": [
-                  "pilot"
+                  "workflow_sha256_v0_201_1_aligned"
                 ],
                 "scope": [
+                  ".decapod/managed/specs/",
+                  "README.md",
+                  "pages/assets/logo-a.png",
+                  "pages/assets/logo-b.png",
+                  "pages/index.html",
                   "root"
                 ],
                 "sequence": 5,
@@ -248,13 +267,17 @@
                 "action": "trajectory.record",
                 "custody_event_id": "event:6",
                 "observations": [
-                  "artifact/context-pilot/pilot.py",
-                  "Twelve pilot outputs scored against a separate exact citation oracle"
+                  ".decapod/config.toml"
                 ],
                 "proof_refs": [
-                  "pilot"
+                  "reviewed_sources_digest_reconciled"
                 ],
                 "scope": [
+                  ".decapod/managed/specs/",
+                  "README.md",
+                  "pages/assets/logo-a.png",
+                  "pages/assets/logo-b.png",
+                  "pages/index.html",
                   "root"
                 ],
                 "sequence": 6,
@@ -264,81 +287,74 @@
                 "action": "trajectory.record",
                 "custody_event_id": "event:7",
                 "observations": [
-                  "artifact/context-pilot/pilot.py",
-                  "Only the pilot consumes these synthetic requests and independent grading rules"
+                  ".github/workflows/decapod-validate.yml",
+                  ".decapod/config.toml",
+                  "README.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/SECURITY.md"
                 ],
                 "proof_refs": [
-                  "pilot"
+                  "decapod_v0_201_2_ci_and_specs_aligned"
                 ],
                 "scope": [
+                  ".decapod/managed/specs/",
+                  "README.md",
+                  "pages/assets/logo-a.png",
+                  "pages/assets/logo-b.png",
+                  "pages/index.html",
                   "root"
                 ],
                 "sequence": 7,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:8",
-                "observations": [
-                  "context-pilot/pilot.py",
-                  "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema"
-                ],
-                "proof_refs": [
-                  "pilot"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 8,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:9",
-                "observations": [
-                  ".github/workflows/decapod-validate.yml",
-                  "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands"
-                ],
-                "proof_refs": [
-                  "pilot"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 9,
                 "validation_findings": []
               }
             ]
           }
         }
       },
-      "declared_commands": [],
+      "declared_commands": [
+        "decapod rpc --op specs.refresh",
+        "decapod validate --format json"
+      ],
       "destination": "pull request",
       "evidence": [
-        "Hosted run 50849455968 passed artifact checks and rejected mismatched entrypoints. Refresh CI install and cache together with unchanged test commands",
-        "Keep exploratory inputs outside the existing artifact run corpus so every study retains its independent schema",
-        "Only the pilot consumes these synthetic requests and independent grading rules",
-        "Twelve pilot outputs scored against a separate exact citation oracle"
+        "Canonical wordmark assets verified: logo-b.png sha256=59ffd1daee89d8270555c06643f3856a895a184ef1f11f14cc3adce95464e640, logo-a.png sha256=d8709478c718a204e8e35bd989709b856077c52b7256b472677fbe8ea6b74499"
       ],
       "inspected_files": [
-        "AGENTS.md"
-      ],
-      "intent_id": "intent:change_01MACK7JG2SZ1CF8FSX25FEWD1",
-      "modified_files": [
+        ".decapod/config.toml",
         ".github/workflows/decapod-validate.yml",
-        "artifact/context-pilot/pilot.py",
-        "context-pilot/pilot.py"
+        "README.md",
+        "artifact/scripts/validate_site.py",
+        "pages/index.html"
+      ],
+      "intent_id": "intent:change_01MAKCB2MKCKWEV7GVK92VXDSY",
+      "modified_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/SECURITY.md",
+        ".github/workflows/decapod-validate.yml",
+        "README.md",
+        "pages/assets/logo-a.png",
+        "pages/assets/logo-b.png",
+        "pages/index.html"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
+        ".decapod/managed/specs/",
+        "README.md",
+        "pages/assets/logo-a.png",
+        "pages/assets/logo-b.png",
+        "pages/index.html",
         "root"
       ],
-      "run_id": "branch_01MACK7JKM2Z6D4VY4ZWCTWMX9",
+      "run_id": "branch_01MAKCB2STGP45REKEWKCQSXXF",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "fend_01mack6xzvgk1gg9",
+      "task_id": "test_01makby7d7j2rkr5",
       "tool_calls": [],
       "unresolved_assumptions": []
     }
