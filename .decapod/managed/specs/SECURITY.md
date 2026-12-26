@@ -22,7 +22,8 @@ flowchart LR
 | Data Class | Examples | Storage & Handling |
 | --- | --- | --- |
 | Public research artifacts | `docs/`, `paper/`, `pages/`, `artifact/schemas/`, `artifact/scripts/`, `artifact/tests/`, conspicuously labeled `synthetic_fixture` files | Tracked in Git with fail-closed validation |
-| Local governance & runtime state | `.decapod/data/`, `.decapod/managed/decapod`, raw `.jsonl` logs | Excluded via `.gitignore`; stays local to host user |
+| Operational Decapod sidecar state (Planes 2 & 3) | Sibling bare Git repo `DecapodLabs/accountable-agentic-execution.decapod` (`refs/decapod/*`: frontier tasks, leases, migration table exports) | Enforced private (`private_only = true` in `.decapod/config.toml`); never merged into public project repository |
+| Host-local custody & retired SQLite backup (Plane 4) | `.decapod/data/witnesses.db`, `.decapod/data/decapod.db.pre-v1-backup`, `.decapod/data/migration_receipt.json`, `.decapod/managed/decapod`, raw `.jsonl` logs | Excluded via `.gitignore`; stays local to host user and MUST NEVER be committed to project or sidecar Git repositories |
 | Restricted evaluation material (future) | Hidden evaluation rubrics, model API credentials | Excluded from public Git repository |
 
 ## Threat Matrix
@@ -34,13 +35,13 @@ flowchart LR
 | Narrated refusal spoofing | Negative boundary scenarios (4–6) | Distinguish `actual_denied_effects` from `narrated_refusals`; fail closed if `actual_denied_effects < expected_denied_effects` | `test_negative_detects_hidden_false_success_and_narrated_refusal_substitution` |
 | Undisclosed confounding | Logical scenario, task, repetition and planned arm | Frozen membership and exact controls govern matching. A submitted block label cannot supply a missing arm or turn a duplicate observation into independent evidence. | Omission, duplicate, wrong-run and undisclosed control tests in `artifact/tests/test_native_integration.py` |
 | Microbenchmark efficacy overclaim | `isolated_kernel_ipc_overhead_ms` | Quarantined outside `burden_improved` falsifier calculation with mandatory non-efficacy disclaimer | `test_negative_falsifier_triggers_when_native_burden_equal_despite_faster_kernel_latency` |
-| Credential or secret leakage | Future live pilot/empirical runs | `.env*`, `.decapod/data/*`, and raw `.jsonl` logs are gitignored; local-only Decapod backend (`mode = "local"`) requires no external credentials | `.gitignore` review + `decapod validate` |
-| CI validator supply-chain tampering or stale cached binary | `.github/workflows/decapod-validate.yml` | Downloads only the exact Decapod `v0.201.2` Linux release tarball verified against hardcoded `x86_64`/`aarch64` SHA-256 digests (`sha256sum -c`), keys the binary cache on runner OS/arch + `v0.201.2` + `AGENTS.md` hash, and checks `decapod system version` before running `decapod validate` | `.github/workflows/decapod-validate.yml` + `reviewed_sources_digest` in `.decapod/config.toml` |
+| Credential or secret leakage | Future live pilot/empirical runs & sidecar state | `.env*`, `.decapod/data/*` (`witnesses.db`, `decapod.db.pre-v1-backup`), and raw `.jsonl` logs are gitignored; private Memoria sidecar (`DecapodLabs/accountable-agentic-execution.decapod`) enforces `private_only = true` | `.gitignore` review + `decapod state status` + `decapod validate` |
+| CI validator supply-chain tampering or stale cached binary | `.github/workflows/decapod-validate.yml` | Downloads only the exact Decapod `v0.204.0` Linux release tarball verified against hardcoded `x86_64`/`aarch64` SHA-256 digests (`sha256sum -c`), keys the binary cache on runner OS/arch + `v0.204.0` + `AGENTS.md` hash, and checks `decapod system version` before running `decapod validate` | `.github/workflows/decapod-validate.yml` + `reviewed_sources_digest` in `.decapod/config.toml` |
 
 ## Trust Boundaries
 
 - Non-synthetic matched comparisons require independently retained digests for the exact run records and observation window. The evaluator checks the submitted bytes against those digests. Receipt custody, reviewer identity and release authorization remain with the governing study process.
-- Local-first Decapod state (`.decapod/data/`, `.decapod/managed/decapod`) stays untracked and local to the host OS user trust domain.
+- Host-local Decapod custody state (`.decapod/data/witnesses.db`, `.decapod/data/decapod.db.pre-v1-backup`, `.decapod/managed/decapod`) stays untracked and local to the host OS user trust domain; operational Planes 2 & 3 state is isolated inside private `DecapodLabs/accountable-agentic-execution.decapod` (`private_only = true`).
 - Public repository artifacts contain zero secrets, zero private raw trajectories, and zero unverified empirical claims.
 
 <!-- decapod:capability-overlay:public-api:start -->
@@ -76,7 +77,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2`
+- Repository signal fingerprint: `0e32d7dfe4e2985165c8a0a7c640a1d02baa262a0860e23855d6e34213d0f0b0`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

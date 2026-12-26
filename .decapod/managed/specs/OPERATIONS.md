@@ -13,7 +13,7 @@ This repository produces static academic artifacts (LaTeX PDF, GitHub Pages land
 
 ## CI Workflows
 
-- `.github/workflows/decapod-validate.yml`: Installs the SHA-256-verified prebuilt Decapod `v0.201.2` Linux release binary (`x86_64-unknown-linux-gnu` / `aarch64-unknown-linux-gnu`, cached under `~/.local/bin/decapod` keyed on runner OS/arch, release `v0.201.2`, and `AGENTS.md` hash), verifies `decapod system version` against `0.201.2`, fetches the configured `origin/main` base ref, runs `make check` and the Study F synthetic dry-run, and executes `decapod validate --format json` with immutable PR/push change context (`CHANGE_EVENT`, `CHANGE_BASE`, `CHANGE_HEAD`, `DECAPOD_VALIDATE_REQUIRE_CHANGE_CONTEXT=1`) on pushes and PRs to `main`. Source-inventory pin `proof.required_profile.reviewed_sources_digest` in `.decapod/config.toml` is reconciled monotonically alongside workflow pin updates and `proof.repository_contract.reviewed_commands_digest` is reconciled when checks are added. The accepted commands, executors, and source coverage remain required.
+- `.github/workflows/decapod-validate.yml`: Installs the SHA-256-verified prebuilt Decapod `v0.204.0` Linux release binary (`x86_64-unknown-linux-gnu` / `aarch64-unknown-linux-gnu`, cached under `~/.local/bin/decapod` keyed on runner OS/arch, release `v0.204.0`, and `AGENTS.md` hash), verifies `decapod system version` against `0.204.0`, fetches the configured `origin/main` base ref, runs `make check` and the Study F synthetic dry-run, and executes `decapod validate --format json` with immutable PR/push change context (`CHANGE_EVENT`, `CHANGE_BASE`, `CHANGE_HEAD`, `DECAPOD_VALIDATE_REQUIRE_CHANGE_CONTEXT=1`) on pushes and PRs to `main`. Source-inventory pin `proof.required_profile.reviewed_sources_digest` in `.decapod/config.toml` is reconciled monotonically alongside workflow pin updates and `proof.repository_contract.reviewed_commands_digest` is reconciled when checks are added. The accepted commands, executors, and source coverage remain required.
 - `.github/workflows/deploy-pages.yml`: Compiles `paper/Accountable_Agentic_Execution.tex` via `xu-cheng/latex-action@v3` and publishes `pages/index.html` + `Accountable_Agentic_Execution.pdf` to GitHub Pages on pushes to `main`.
 
 ## Staged Execution Guardrails
@@ -33,6 +33,21 @@ This repository produces static academic artifacts (LaTeX PDF, GitHub Pages land
 
 - Every PR is checked by `.github/workflows/decapod-validate.yml` (`decapod validate`) and local `repo.pr-readiness.v1` proof commands (`artifact-validate`, `site-validate`, `study-f-dry-run`, `unit-tests`, `study-f-design-tests`).
 - Static Pages builds are monitored via GitHub Actions status on `.github/workflows/deploy-pages.yml`.
+
+## Decapod Memoria Sidecar State & Migration Operations
+
+- **Topology (`[repo].backend = "local"`, `[state].backend = "sidecar"`):**
+  - Declarative contract & signed living specs (Plane 1) stay in `DecapodLabs/accountable-agentic-execution` (`.decapod/config.toml`, `.decapod/governance.json`, `.decapod/managed/specs/*`).
+  - Operational orchestration, task frontier, leases, knowledge, and archived migration tables (Planes 2 & 3) live in the **private** sibling bare Git repository `DecapodLabs/accountable-agentic-execution.decapod` (`https://github.com/DecapodLabs/accountable-agentic-execution.decapod.git`, local sibling `<parent>/accountable-agentic-execution.decapod`, `private_only = true`).
+  - Host-local custody witnesses and nonces (Plane 4) remain strictly local in gitignored `.decapod/data/witnesses.db` and are never committed to either Git repository.
+- **Wave 1 Lift-and-Shift ETL Cutover Receipt (`decapod v0.204.0`, `#29`):**
+  - Executed `decapod state migrate --format json` and independently re-verified in a fresh process via `decapod state verify --format json` (`schema_version = "decapod.state-migration-receipt.v1"`).
+  - **Source baseline retired:** `.decapod/data/decapod.db` (`8,839,168` bytes / `8.4 MiB`, SHA-256 `5cbbdfbac7576873991926cc6fa0efefa65f7e0ea4da51ace2b70da1143a9084`), preserved locally in gitignored `.decapod/data/decapod.db.pre-v1-backup` (`backup_sha256_intact = true`).
+  - **Table & row parity:** `tables_checked = 37`, `total_source_rows = 15890`, `total_exported_rows = 2539`, `reclaimed_broker_read_rows = 13351` (`reclaimed_broker_read_bytes_est = 6015576` bytes reclaimed from `events`), `active_tasks_migrated = 6`, `completed_tasks_archived = 4`, `witness_store_count = 5`, `row_count_mismatches = []`, `sha256_mismatches = []`, `verified_ok = true`, and all 4 `live_query_checks` (`active_frontier_task_count`, `knowledge_plane_count`, `plane4_witness_isolation`, `policy_approvals_count`) passing.
+  - **Remote sidecar sync:** Provisioned private `DecapodLabs/accountable-agentic-execution.decapod` (`isPrivate = true`) and pushed all 39 `refs/decapod/*` refs (`~402 KB` Git objects / `1.5 MiB` on disk).
+- **Health Checks & Non-Destructive Rollback:**
+  - Verify live sidecar health with `decapod state status --format json` (`physical_state_backend = "sidecar"`, `legacy_sqlite_bytes = null`) and `decapod state verify --format json`.
+  - If an operational incident requires reverting to legacy SQLite mode, run `decapod state rollback --format json`, which verifies `.decapod/data/decapod.db.pre-v1-backup` against the exact pre-migration SHA-256 before restoring SQLite mode while preserving `<parent>/accountable-agentic-execution.decapod` intact.
 
 ## Incident Response
 
@@ -91,7 +106,7 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2`
+- Repository signal fingerprint: `0e32d7dfe4e2985165c8a0a7c640a1d02baa262a0860e23855d6e34213d0f0b0`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
