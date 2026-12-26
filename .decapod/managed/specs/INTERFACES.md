@@ -37,7 +37,7 @@ Required top-level fields: `schema_version`, `study_id`, `evidence_class`, `data
 | Dependency | Purpose | Contract |
 | --- | --- | --- |
 | Python 3 standard library (`json`, `pathlib`, `argparse`, `unittest`, `html.parser`) | Offline deterministic validation and comparison | Zero third-party Python dependencies |
-| Git + Decapod CLI (`0.201.2` local validation, SHA-256-verified Linux CI release binary, and managed Dockerfile pin) | Worktree isolation, checkpoints, living-spec refresh, `decapod validate` | Local-first repository governance with static landing-page brand wordmark assets (`pages/assets/logo-b.png`, `pages/assets/logo-a.png`) validated alongside `pages/index.html` by `artifact/scripts/validate_site.py` and `.github/workflows/decapod-validate.yml` |
+| Git + Decapod CLI (`0.204.0` local validation, SHA-256-verified Linux CI release binary, private `accountable-agentic-execution.decapod` Memoria sidecar, and managed Dockerfile pin) | Worktree isolation, remote-CAS task leases, checkpoints, living-spec refresh, `decapod state migrate|verify|status`, `decapod validate` | Local-first repository governance with `[repo].backend = "local"` + `[state].backend = "sidecar"` (`private_only = true`) and static landing-page brand wordmark assets (`pages/assets/logo-b.png`, `pages/assets/logo-a.png`) validated alongside `pages/index.html` by `artifact/scripts/validate_site.py` and `.github/workflows/decapod-validate.yml` |
 | GitHub Actions `xu-cheng/latex-action@v3` | Hosted PDF compilation in `.github/workflows/deploy-pages.yml` | CI-only (`ci_only = true` in `.decapod/config.toml`) |
 
 ## Data Ownership
@@ -93,7 +93,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2`
+- Repository signal fingerprint: `0e32d7dfe4e2985165c8a0a7c640a1d02baa262a0860e23855d6e34213d0f0b0`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

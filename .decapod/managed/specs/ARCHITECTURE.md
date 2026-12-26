@@ -32,7 +32,11 @@ flowchart LR
 - **Controlled fixtures & records:** `artifact/baselines/`, `artifact/decapod-runs/`, `artifact/fixtures/fleet/`, `artifact/fixtures/native-integration/` (pure `synthetic_fixture`).
 - **Pre-freeze pilot cohorts (segregated boundary):** `artifact/pilot/native-integration/` (strictly isolated `data_kind = "pilot"` diagnostic cohorts and quarantined deterministic kernel/parity qualification reports validated fail-closed by `validate_pilot()`; never pooled into `synthetic_fixture` or `empirical` aggregates).
 - **Observational records:** `artifact/observational/` (strictly isolated from controlled summaries).
-- **Governance store:** `.decapod/governance.json` and local SQLite `.decapod/data/decapod.db` (gitignored).
+- **Governance & state topology (Terraform state/ops separation via Decapod `v0.204.0`):**
+  - **Plane 1 (Project repo — declarative contract & signed specs):** `DecapodLabs/accountable-agentic-execution` tracks `.decapod/config.toml` (`[repo].backend = "local"`, `[state].backend = "sidecar"`, `suffix = ".decapod"`, `private_only = true`), `.decapod/governance.json`, and `.decapod/managed/specs/*`.
+  - **Planes 2 & 3 (Memoria sidecar repo — orchestration, knowledge & audit archive):** Private sibling bare Git repository `DecapodLabs/accountable-agentic-execution.decapod` (local sibling `<parent>/accountable-agentic-execution.decapod`, remote `https://github.com/DecapodLabs/accountable-agentic-execution.decapod.git`), hosting `refs/decapod/frontier/active`, `refs/decapod/meta/manifest`, `refs/decapod/leases/*`, and the 37 verified `refs/decapod/migration/sqlite-export/*` table exports (39 refs pushed at cutover; ~402 KB Git objects / 1.5 MiB on disk).
+  - **Plane 4 (Host-local custody witnesses — never pushed):** `.decapod/data/witnesses.db` (gitignored, 5 verified host witness records across `admission_decision`, `admission_nonce`, `execution_claim`, `execution_witness`, and `reconcile_receipt`).
+  - **Retired SQLite baseline:** Legacy `.decapod/data/decapod.db` (`8,839,168` bytes / `8.4 MiB`, SHA-256 `5cbbdfbac7576873991926cc6fa0efefa65f7e0ea4da51ace2b70da1143a9084`) was migrated via `decapod state migrate` (`v0.204.0`) and retired to local gitignored backup `.decapod/data/decapod.db.pre-v1-backup` (verified by `decapod state verify`: 37 tables checked, 15,890 source rows -> 2,539 exported rows + 13,351 reclaimed ephemeral broker read-amplification rows / ~6,015,576 bytes reclaimed, 0 row-count mismatches, 0 SHA-256 digest mismatches, `backup_sha256_intact = true`). No active `decapod.db` is recreated under normal sidecar operation.
 
 ## Subsystems and Source-Grounded Ownership
 
@@ -83,7 +87,7 @@ sequenceDiagram
 ## Deployment Topology
 
 - **Static publication:** `.github/workflows/deploy-pages.yml` builds `paper/Accountable_Agentic_Execution.pdf` and publishes `pages/index.html` to GitHub Pages on pushes to `main`. Static brand assets live alongside the landing page under `pages/assets/` (`logo-b.png` for the dark terminal surface and `logo-a.png` for `@media print` light-surface rendering) with zero external image hotlinks or third-party asset fetches.
-- **Validation CI:** `.github/workflows/decapod-validate.yml` installs the SHA-256-verified Decapod `v0.201.2` Linux release binary (`x86_64` / `aarch64`), runs `make check` and Study F synthetic fixture evaluation, and executes `decapod validate --format json` on pull requests and pushes to `main`.
+- **Validation CI:** `.github/workflows/decapod-validate.yml` installs the SHA-256-verified Decapod `v0.204.0` Linux release binary (`x86_64` / `aarch64`), runs `make check` and Study F synthetic fixture evaluation, and executes `decapod validate --format json` on pull requests and pushes to `main`.
 
 ## Data and Contracts
 
@@ -97,6 +101,7 @@ sequenceDiagram
 | ADR-001 | Pure Python stdlib verifiers | Accepted | Zero external dependency friction for offline reproducibility audits |
 | ADR-002 | Separate Study F schema with mirrored `kind == data_kind` | Accepted | Preserves Studies A–E untouched while enabling whole-tree single-kind isolation |
 | ADR-003 | Quarantine `isolated_kernel_ipc_overhead_ms` from falsifier | Accepted | Prevents isolated microbenchmarks from being misread as end-to-end agent efficacy |
+| ADR-004 | Private Git-native Memoria sidecar state topology (`#29`) | Accepted | Separates Plane 1 declarative specs (`DecapodLabs/accountable-agentic-execution`) from Planes 2 & 3 operational/orchestration state (`DecapodLabs/accountable-agentic-execution.decapod`, `private_only = true`) and Plane 4 host witnesses (`.decapod/data/witnesses.db`), eliminating `8.4 MiB` SQLite broker read-amplification bloat while preserving cryptographic table-parity verification and non-destructive rollback |
 
 ## Delivery Plan
 
@@ -147,7 +152,7 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `614e647822dcf59f079eaf8a80571b7c7113755a5fba34e0a13dc464cc1047a2`
+- Repository signal fingerprint: `0e32d7dfe4e2985165c8a0a7c640a1d02baa262a0860e23855d6e34213d0f0b0`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

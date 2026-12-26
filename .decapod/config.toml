@@ -62,7 +62,7 @@ required = true
 
 [proof.required_profile]
 id = "repo.pr-readiness.v1"
-reviewed_sources_digest = "sha256:8f03e0f9953443b944d2ffeb8c0c320d1ab632afd4f4f77597311c2e7145764f"
+reviewed_sources_digest = "sha256:609993ceaf266d4a294240ca05cef4daf1c1f283482936c9b5702cb6a3104889"
 
 [proof.repository_contract]
 reviewed_commands_digest = "sha256:d877eb7666a82b5726f47e8ca1b169e5fd60d1846897c8c44984b795054876dd"
@@ -164,6 +164,12 @@ primary_languages = ["Other"]
 product_name = "accountable-agentic-execution"
 product_summary = "> **Research paper and reproducible evaluation artifact investigating one-shot intent alignment, similar-but-distinct concurrent fleet work, and a portable agent-governance interoperability profile grounded in embedded constitutional authority, Intent, Custody, Trajectory, and Proof.**"
 product_type = "service_or_library"
+
+[state]
+backend = "sidecar"
+suffix = ".decapod"
+remote_url = "https://github.com/DecapodLabs/accountable-agentic-execution.decapod.git"
+private_only = true
 
 [tracker]
 provider = "decapod"
