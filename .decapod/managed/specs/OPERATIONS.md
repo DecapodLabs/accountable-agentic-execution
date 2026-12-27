@@ -21,6 +21,7 @@ This repository produces static academic artifacts (LaTeX PDF, GitHub Pages land
 - `protocol_frozen`, `confirmatory_execution_authorized`, `fleet_execution_authorized`, and `native_integration_execution_authorized` in `docs/protocol-manifest.json` all remain `false`.
 - No automated script in `artifact/scripts/` invokes paid LLM APIs without explicit real-run confirmation, immutable protocol tags, and frozen manifests.
 - Raw trajectory `.jsonl` logs are excluded from Git via `.gitignore`; only schemas, verification code, conspicuously labeled synthetic fixtures, and sanitized statistical summaries are committed.
+- Public adoption inventory surfaces (`README.md`, `docs/adoption-inventory.md`, `pages/index.html`, and `paper/sections/05-system.tex`) anonymize private repository slugs and URLs while retaining exact namespace counts (15 public, 3 private, 18 total) and methodological disclaimers.
 
 ## Service Level Objectives
 
@@ -106,7 +107,7 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `0e32d7dfe4e2985165c8a0a7c640a1d02baa262a0860e23855d6e34213d0f0b0`
+- Repository signal fingerprint: `e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

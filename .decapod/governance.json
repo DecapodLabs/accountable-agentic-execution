@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "82f847797161862cbef48183e81aa4cfaa374591",
+    "accepted_commit": "fbfe20b2106f8ceceb863eedd30e340774cffb7a",
     "unresolved": {
       "claim:frozen-matching": {
         "falsifier": "An omitted or repeated cell, wrong run provenance, missing required negative or unmatched population qualifies or raises a comparison score.",
@@ -17,37 +17,19 @@
     }
   },
   "change": {
-    "id": "change_01MAT4X3V28PXHZPAYWF9R0SMZ",
-    "base_commit": "82f847797161862cbef48183e81aa4cfaa374591",
+    "id": "change_01MAWW9VKZMR0799DHRDTA2RP1",
+    "base_commit": "fbfe20b2106f8ceceb863eedd30e340774cffb7a",
     "target_base": "origin/main"
-  },
-  "claims": {
-    "claim-wave1-memoria-sidecar-cutover": {
-      "statement": "DecapodLabs/accountable-agentic-execution migrated from legacy 8.4 MiB SQLite decapod.db to [repo].backend = local with private [state].backend = sidecar (DecapodLabs/accountable-agentic-execution.decapod, private_only = true) under Decapod v0.204.0 with 37/37 verified table parity, 0 row/SHA-256 mismatches, intact backup SHA-256, 39 refs pushed to the private remote, aligned v0.204.0 CI/entrypoints/specs, and zero recreated decapod.db.",
-      "falsifier": "decapod state verify reports any row-count or SHA-256 mismatch or corrupt backup; DecapodLabs/accountable-agentic-execution.decapod is not private; active .decapod/data/decapod.db is recreated during normal operation; or decapod validate fails publication_ready.",
-      "status": "supported",
-      "proof_refs": [
-        "decapod state migrate --format json",
-        "decapod state verify --format json",
-        "decapod validate --format json",
-        "gh repo view DecapodLabs/accountable-agentic-execution.decapod --json isPrivate"
-      ]
-    }
   },
   "checkpoints": [
     {
-      "id": "chk-wave1-etl-1",
-      "summary": "Cut over to [repo].backend = local Memoria sidecar (DecapodLabs/accountable-agentic-execution.decapod), align Decapod v0.204.0 CI/entrypoints/Dockerfile/badge, reconcile reviewed_sources_digest, and update living specs (#29)",
-      "input_digest": "sha256:1672fc939f3aed727b42d8cd830737090678b5c7956cfa065443489ccb15ffc5",
-      "proof_refs": [
-        "decapod state migrate --format json",
-        "decapod state verify --format json",
-        "decapod validate --format json"
-      ]
+      "id": "chk-anonymize-private-refs",
+      "summary": "Anonymize private repository identifiers in public adoption inventory, landing page, paper section, and living specs while preserving exact repository counts and all 15 public links",
+      "input_digest": "sha256:41ba9fa584ac9d5361b1da472fb54225857cf4dcb337df588a32b6f22362dd01"
     }
   ],
   "intents": {
-    "intent:change_01MAT4X3V28PXHZPAYWF9R0SMZ": {
+    "intent:change_01MAWW9VKZMR0799DHRDTA2RP1": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -57,14 +39,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAT4X3V28PXHZPAYWF9R0SMZ",
+      "id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "ops(decapod): lift-and-shift ETL cutover to [repo].backend = \"local\" Memoria sidecar (#29)\n\nExecute Wave 1 lift-and-shift ETL cutover from legacy SQLite decapod.db to [repo].backend = local Memoria sidecar (DecapodLabs/accountable-agentic-execution.decapod), update .decapod/config.toml and living specs, validate publication readiness, and close #29.",
-      "refined_intent": "ops(decapod): lift-and-shift ETL cutover to [repo].backend = \"local\" Memoria sidecar (#29)\n\nExecute Wave 1 lift-and-shift ETL cutover from legacy SQLite decapod.db to [repo].backend = local Memoria sidecar (DecapodLabs/accountable-agentic-execution.decapod), update .decapod/config.toml and living specs, validate publication readiness, and close #29.",
+      "raw_intent": "Anonymize private repository identifiers in public adoption inventory and research pages",
+      "refined_intent": "Anonymize private repository identifiers in public adoption inventory and research pages",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -77,7 +59,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "ops(decapod): lift-and-shift ETL cutover to [repo].backend = \"local\" Memoria sidecar (#29)\n\nExecute Wave 1 lift-and-shift ETL cutover from legacy SQLite decapod.db to [repo].backend = local Memoria sidecar (DecapodLabs/accountable-agentic-execution.decapod), update .decapod/config.toml and living specs, validate publication readiness, and close #29.",
+      "intent": "Anonymize private repository identifiers in public adoption inventory and research pages",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -85,68 +67,68 @@
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Documented four-plane Terraform state/ops Memoria sidecar topology (DecapodLabs/accountable-agentic-execution + private DecapodLabs/accountable-agentic-execution.decapod + Plane 4 .decapod/data/witnesses.db), retired 8.4 MiB SQLite baseline with verified 37-table v0.204.0 migration receipt, ADR-004, and v0.204.0 CI workflow alignment.",
-          "reviewed_code_fingerprint": "0e32d7dfe4e2985165c8a0a7c640a1d02baa262a0860e23855d6e34213d0f0b0",
-          "reviewed_diff_fingerprint": "82f2f8171e1f8a82d43225de0fd9b5eb64e7b58b28c1ae324228599f36ced7b7",
+          "reason": "System architecture, schemas, and verification scripts are unchanged by anonymizing private repository slugs in prose",
+          "reviewed_code_fingerprint": "e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915",
+          "reviewed_diff_fingerprint": "e96925e2fff23119cabb8a1f7647deb96222d1c6c7157cb3d9f551d0ea153205",
           "spec_material_hash": "910c98f3708d43a25fd11dc2ebd77a82ae5cf040e04b06cb822a0483b68e72e9"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Updated Outbound Dependencies to reflect Decapod v0.204.0 local validation, SHA-256-verified Linux CI release binary, and private Memoria sidecar remote-CAS task leases.",
-          "reviewed_code_fingerprint": "0e32d7dfe4e2985165c8a0a7c640a1d02baa262a0860e23855d6e34213d0f0b0",
-          "reviewed_diff_fingerprint": "82f2f8171e1f8a82d43225de0fd9b5eb64e7b58b28c1ae324228599f36ced7b7",
+          "reason": "CLI, schema, and script interfaces are unchanged by anonymizing private repository slugs in public documentation",
+          "reviewed_code_fingerprint": "e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915",
+          "reviewed_diff_fingerprint": "e96925e2fff23119cabb8a1f7647deb96222d1c6c7157cb3d9f551d0ea153205",
           "spec_material_hash": "f5157bb45f75ef18f2ae039c95f4aa2ea16b8e9e86e2465604c94583ae51c74c"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Documented Decapod v0.204.0 CI workflow pin/cache alignment, Wave 1 lift-and-shift ETL cutover verification receipt (37 tables, 15,890 -> 2,539 rows, 13,351 broker read rows / ~6.0 MB reclaimed, 0 mismatches, backup SHA-256 intact, 39 refs pushed to private sidecar), live health checks, and non-destructive rollback procedure.",
-          "reviewed_code_fingerprint": "0e32d7dfe4e2985165c8a0a7c640a1d02baa262a0860e23855d6e34213d0f0b0",
-          "reviewed_diff_fingerprint": "82f2f8171e1f8a82d43225de0fd9b5eb64e7b58b28c1ae324228599f36ced7b7",
-          "spec_material_hash": "9b5ad563d4beb0d48c9bfd615bcb443eb88674272619f9a3ae109e108985b18f"
+          "reason": "Documented public-disclosure hygiene boundary for adoption inventory across README, docs, static page, and LaTeX source",
+          "reviewed_code_fingerprint": "e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915",
+          "reviewed_diff_fingerprint": "e96925e2fff23119cabb8a1f7647deb96222d1c6c7157cb3d9f551d0ea153205",
+          "spec_material_hash": "53e14920f4d62ac657e13747aae8f2bad2410878eaa0fe971667c43dc1b99fb6"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Updated Data Classification, Threat Matrix, and Trust Boundaries to record private_only = true sidecar isolation (DecapodLabs/accountable-agentic-execution.decapod), Plane 4 host-local witnesses.db and decapod.db.pre-v1-backup gitignore isolation, and v0.204.0 CI SHA-256 verification.",
-          "reviewed_code_fingerprint": "0e32d7dfe4e2985165c8a0a7c640a1d02baa262a0860e23855d6e34213d0f0b0",
-          "reviewed_diff_fingerprint": "82f2f8171e1f8a82d43225de0fd9b5eb64e7b58b28c1ae324228599f36ced7b7",
+          "reason": "Security boundaries and fail-closed verification guards remain unchanged; anonymizing private repository identifiers strictly reduces public metadata exposure",
+          "reviewed_code_fingerprint": "e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915",
+          "reviewed_diff_fingerprint": "e96925e2fff23119cabb8a1f7647deb96222d1c6c7157cb3d9f551d0ea153205",
           "spec_material_hash": "44efcfff6520a53a1fc6e492a38e5451c273bf7b5e455e22b73b78261a9d43ea"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "ops(decapod): lift-and-shift ETL cutover to [repo].backend = \"local\" Memoria sidecar (#29)",
+      "title": "Anonymize private repository identifiers in public adoption inventory and research pages",
       "todo_ids": [
-        "bend_01mat4wgxjj899q2"
+        "arch_01maww90vjjbdbma"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798321833Z"
+      "updated_at": "1798413231Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:fbc17ede6b430ef56366005c81be6136459dce771e6c0a6acd889007869f3801",
+      "artifact_hash": "sha256:5f893812f36d10d4db17a31d448f7dd31ffdf573ad9971b79de81a6519527031",
       "checks": [
         {
-          "name": "decapod_state_migrate_v0_204_0",
+          "name": "artifact-validate",
           "status": "passed"
         },
         {
-          "name": "decapod_state_verify_37_tables_zero_mismatches",
+          "name": "site-validate",
           "status": "passed"
         },
         {
-          "name": "private_sidecar_repo_provisioned_and_pushed",
+          "name": "study-f-dry-run",
           "status": "passed"
         },
         {
-          "name": "reviewed_sources_digest_reconciled",
+          "name": "unit-tests",
           "status": "passed"
         }
       ],
@@ -155,20 +137,20 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAT4X3V28PXHZPAYWF9R0SMZ",
+            "intent_id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAT4X3V28PXHZPAYWF9R0SMZ",
+            "intent_id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAT4X3Y6JHP79BTEM8J8291N",
+            "detail": "trajectory:branch_01MAWW9VQ6BZ9V60H6JVSBRGYN",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAT4X3V28PXHZPAYWF9R0SMZ",
+            "intent_id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -177,41 +159,33 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAT4X3Y6JHP79BTEM8J8291N": {
+          "branch_01MAWW9VQ6BZ9V60H6JVSBRGYN": {
             "evidence_only": true,
-            "id": "branch_01MAT4X3Y6JHP79BTEM8J8291N",
-            "intent_id": "intent:change_01MAT4X3V28PXHZPAYWF9R0SMZ",
+            "id": "branch_01MAWW9VQ6BZ9V60H6JVSBRGYN",
+            "intent_id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
             "steps": [
               {
                 "action": "verify",
-                "command": "decapod state migrate --format json",
                 "custody_event_id": "event:4",
                 "observations": [
-                  ".decapod/config.toml",
-                  ".github/workflows/decapod-validate.yml",
                   "README.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/INTENT.md",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  ".decapod/managed/specs/SECURITY.md",
-                  ".decapod/config.toml",
-                  ".github/workflows/decapod-validate.yml",
+                  "docs/adoption-inventory.md",
+                  "pages/index.html",
+                  "paper/sections/05-system.tex",
+                  "artifact/scripts/validate_site.py",
                   "README.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/OPERATIONS.md",
+                  "docs/adoption-inventory.md",
+                  "pages/index.html",
+                  "paper/sections/05-system.tex",
                   ".decapod/managed/specs/INTENT.md",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  ".decapod/managed/specs/SECURITY.md",
-                  "migrate_receipt: 37 tables, 15890 source rows -> 2539 exported rows + 13351 reclaimed broker read rows (~6015576 bytes reclaimed), backup_db_sha256=5cbbdfbac7576873991926cc6fa0efefa65f7e0ea4da51ace2b70da1143a9084, active_tasks=6, completed_tasks=4, witnesses=5",
-                  "verify_receipt: verified_ok=true, backup_sha256_intact=true, tables_checked=37, row_count_mismatches=[], sha256_mismatches=[], all 4 live_query_checks=true",
-                  "sidecar_remote: https://github.com/DecapodLabs/accountable-agentic-execution.decapod isPrivate=true, 39 refs/decapod/* refs pushed, disk_bytes=402398"
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  "Anonymized 3 private repository identifiers across README.md, docs/adoption-inventory.md, pages/index.html, and paper/sections/05-system.tex while preserving 15 public links, 18 total repository count, and passing all Python proof checks."
                 ],
                 "proof_refs": [
-                  "decapod_state_migrate_v0_204_0",
-                  "decapod_state_verify_37_tables_zero_mismatches",
-                  "private_sidecar_repo_provisioned_and_pushed",
-                  "reviewed_sources_digest_reconciled"
+                  "artifact-validate",
+                  "site-validate",
+                  "study-f-dry-run",
+                  "unit-tests"
                 ],
                 "scope": [
                   "root"
@@ -223,52 +197,37 @@
           }
         }
       },
-      "declared_commands": [
-        "decapod rpc --op specs.refresh",
-        "decapod state migrate --format json",
-        "decapod state verify --format json"
-      ],
+      "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "migrate_receipt: 37 tables, 15890 source rows -> 2539 exported rows + 13351 reclaimed broker read rows (~6015576 bytes reclaimed), backup_db_sha256=5cbbdfbac7576873991926cc6fa0efefa65f7e0ea4da51ace2b70da1143a9084, active_tasks=6, completed_tasks=4, witnesses=5",
-        "sidecar_remote: https://github.com/DecapodLabs/accountable-agentic-execution.decapod isPrivate=true, 39 refs/decapod/* refs pushed, disk_bytes=402398",
-        "verify_receipt: verified_ok=true, backup_sha256_intact=true, tables_checked=37, row_count_mismatches=[], sha256_mismatches=[], all 4 live_query_checks=true"
+        "Anonymized 3 private repository identifiers across README.md, docs/adoption-inventory.md, pages/index.html, and paper/sections/05-system.tex while preserving 15 public links, 18 total repository count, and passing all Python proof checks."
       ],
       "inspected_files": [
-        ".decapod/config.toml",
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTENT.md",
-        ".decapod/managed/specs/INTERFACES.md",
-        ".decapod/managed/specs/OPERATIONS.md",
-        ".decapod/managed/specs/SECURITY.md",
-        ".github/workflows/decapod-validate.yml",
-        "README.md"
+        "README.md",
+        "artifact/scripts/validate_site.py",
+        "docs/adoption-inventory.md",
+        "pages/index.html",
+        "paper/sections/05-system.tex"
       ],
-      "intent_id": "intent:change_01MAT4X3V28PXHZPAYWF9R0SMZ",
+      "intent_id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
       "modified_files": [
-        ".decapod/config.toml",
-        ".decapod/managed/specs/ARCHITECTURE.md",
         ".decapod/managed/specs/INTENT.md",
-        ".decapod/managed/specs/INTERFACES.md",
         ".decapod/managed/specs/OPERATIONS.md",
-        ".decapod/managed/specs/SECURITY.md",
-        ".github/workflows/decapod-validate.yml",
-        "README.md"
+        "README.md",
+        "docs/adoption-inventory.md",
+        "pages/index.html",
+        "paper/sections/05-system.tex"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
-        ".decapod/config.toml",
-        ".decapod/managed/specs/",
-        ".github/workflows/decapod-validate.yml",
-        "README.md",
         "root"
       ],
-      "run_id": "branch_01MAT4X3Y6JHP79BTEM8J8291N",
+      "run_id": "branch_01MAWW9VQ6BZ9V60H6JVSBRGYN",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "bend_01mat4wgxjj899q2",
+      "task_id": "arch_01maww90vjjbdbma",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

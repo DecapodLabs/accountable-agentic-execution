@@ -32,6 +32,7 @@ Study F matches only independently frozen populations. A missing, unavailable, r
 ## Constraints
 
 - **Scientific honesty:** Synthetic fixtures (`synthetic_fixture`) remain non-observations and fail closed if mixed with `pilot` or `empirical` data.
+- **Selective public disclosure:** Public adoption inventory surfaces (`README.md`, `docs/adoption-inventory.md`, `pages/index.html`, and `paper/sections/05-system.tex`) anonymize private repository identifiers while preserving exact aggregate counts (18 repositories across three owner namespaces: 15 public and 3 private), all 15 public repository links, and all methodological caveats.
 - **Zero-dependency reproducibility:** All verification scripts under `artifact/scripts/` and tests under `artifact/tests/` rely solely on Python 3 standard library.
 - **Governance isolation:** All changes are authored in an isolated Decapod worktree with per-file checkpoints and validated via `decapod validate` before PR publication.
 
@@ -41,6 +42,7 @@ Study F matches only independently frozen populations. A missing, unavailable, r
 - [x] `artifact/schemas/native-integration-run.schema.json` and `native-integration-report.schema.json` enforce arm/mechanism/boundary stratification, all 6 scenario classes, exact version pins, anti-inflation rules, and falsifier structure.
 - [x] `artifact/scripts/evaluate_native_integration.py` and `artifact/tests/test_native_integration.py` verify positive matched 3-arm synthetic dry-run and all negative controls.
 - [x] Pre-freeze diagnostic Study F `pilot` cohorts (`artifact/pilot/native-integration/`: 24-run `pincher 0.3.0` baseline preserved untouched + 12-run versioned `pincher 0.3.1` process-parity requalification across `decapod 0.180.4` and `0.182.1` + 2 deterministic kernel/parity reports) recorded with strict synthetic/pilot segregation and explicit confounding disclosure.
+- [x] Private repository identifiers anonymized across public adoption inventory surfaces (`README.md`, `docs/adoption-inventory.md`, `pages/index.html`, and `paper/sections/05-system.tex`) with exact counts (15 public, 3 private, 18 total) and methodological boundaries preserved.
 - [ ] Frozen canonical task packages and unconfounded confirmatory `empirical` Study F observations (explicitly pending `pincher` CLI budget flags, `AGENTS.md` double-governance mitigation, protocol freeze, and authorized multi-repetition execution; `#20` remains open).
 
 ## Epistemic Custody
@@ -77,7 +79,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `0e32d7dfe4e2985165c8a0a7c640a1d02baa262a0860e23855d6e34213d0f0b0`
+- Repository signal fingerprint: `e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
