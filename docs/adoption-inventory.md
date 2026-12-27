@@ -4,7 +4,7 @@ Snapshot date: July 13, 2026.
 
 This inventory records 18 repositories identified by their maintainers as using Decapod. It is ecological deployment context only: inclusion does not establish a particular Decapod version, uniform operating practice, outcome improvement, fleet coherence, or adoption by an independent organization.
 
-The snapshot contains 18 repositories across three owner namespaces: 15 public and 3 private. The private repository names are included at the owner's direction; their contents are not part of this research artifact.
+The snapshot contains 18 repositories across three owner namespaces: 15 public and 3 private. Private repository identifiers are anonymized; their contents are not part of this research artifact.
 
 The `worldofgeese` maintainer discovered and adopted Decapod independently. The `alexhraber` and `DecapodLabs` repositories are author- or organization-affiliated. Repository counts therefore describe deployment footprint, not one independent adopter per repository.
 
@@ -21,8 +21,7 @@ The author reports running `decapod init` once when establishing each repository
 - [`alexhraber/tensors-to-consciousness`](https://github.com/alexhraber/tensors-to-consciousness) — public
 - [`alexhraber/go-scaling`](https://github.com/alexhraber/go-scaling) — public
 - [`alexhraber/nixos`](https://github.com/alexhraber/nixos) — public
-- [`alexhraber/cycle`](https://github.com/alexhraber/cycle) — private
-- [`alexhraber/mentora-automa`](https://github.com/alexhraber/mentora-automa) — private
+- Two private maintainer repositories (identifiers anonymized) — private
 
 ## `worldofgeese` — three repositories
 
@@ -33,9 +32,9 @@ The author reports running `decapod init` once when establishing each repository
 ## `DecapodLabs` — four repositories
 
 - [`DecapodLabs/decapod`](https://github.com/DecapodLabs/decapod) — public
-- [`DecapodLabs/gensor`](https://github.com/DecapodLabs/gensor) — private
 - [`DecapodLabs/accountable-agentic-execution`](https://github.com/DecapodLabs/accountable-agentic-execution) — public
 - [`DecapodLabs/pincher`](https://github.com/DecapodLabs/pincher) — public
+- One private organization repository (identifier anonymized) — private
 
 ## Verification boundary
 
