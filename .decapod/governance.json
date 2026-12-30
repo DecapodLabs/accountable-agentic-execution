@@ -41,6 +41,11 @@
       "id": "cp-aae-32-no-ai-disclosure",
       "summary": "Remove AI_DISCLOSURE.json and all AI-disclosure boilerplate from manuscript, PDF, manifests, Makefile, README, specs, and tests (#32)",
       "input_digest": "sha256:2256e10134147e7630b57de88370cde070b058a00a7377592a5a54b507e61265"
+    },
+    {
+      "id": "cp-aae-32-digest-reconcile",
+      "summary": "Reconcile proof.required_profile.reviewed_sources_digest after Makefile cleanup (#32)",
+      "input_digest": "sha256:214de4d2a17311ed20a67c0760cd7cb93604ac84b6503e2855071a0eed41a53a"
     }
   ],
   "intents": {
@@ -84,33 +89,33 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Removed AI_DISCLOSURE.json and all AI-disclosure boilerplate across manuscript, PDF, manifests, Makefile, README, specs, and tests per founder directive (#32).",
+          "reason": "Reconciled proof.required_profile.reviewed_sources_digest in .decapod/config.toml to sha256:b4063ce854f132d4d88479c745cb043ce21b31c25e9bd469a8841721fa208cbf after Makefile cleanup (#32).",
           "reviewed_code_fingerprint": "b76a4d0bd89f2e561c26b077bd2599da1e4572b25dadb503f2377e3100e8e3fc",
-          "reviewed_diff_fingerprint": "678d542b4cfc8ce529af047d693014a84bf64294efddd421348627dc4fba0059",
+          "reviewed_diff_fingerprint": "46ad5c7213c970a9a5fc50b41dfc3580fb642e8f17273e1c3daa74b793736570",
           "spec_material_hash": "0a8857bb56c0c570a8f70c1f417d1715fdafae4a7975b129f1e55d666068fc37"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Removed AI_DISCLOSURE.json and all AI-disclosure boilerplate across manuscript, PDF, manifests, Makefile, README, specs, and tests per founder directive (#32).",
+          "reason": "Reconciled proof.required_profile.reviewed_sources_digest in .decapod/config.toml to sha256:b4063ce854f132d4d88479c745cb043ce21b31c25e9bd469a8841721fa208cbf after Makefile cleanup (#32).",
           "reviewed_code_fingerprint": "b76a4d0bd89f2e561c26b077bd2599da1e4572b25dadb503f2377e3100e8e3fc",
-          "reviewed_diff_fingerprint": "678d542b4cfc8ce529af047d693014a84bf64294efddd421348627dc4fba0059",
+          "reviewed_diff_fingerprint": "46ad5c7213c970a9a5fc50b41dfc3580fb642e8f17273e1c3daa74b793736570",
           "spec_material_hash": "38f9ea37197acfbcb7555a163ccbf25dde0d69ce8927b1e72be20c1e09de1928"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Removed AI_DISCLOSURE.json and all AI-disclosure boilerplate across manuscript, PDF, manifests, Makefile, README, specs, and tests per founder directive (#32).",
+          "reason": "Reconciled proof.required_profile.reviewed_sources_digest in .decapod/config.toml to sha256:b4063ce854f132d4d88479c745cb043ce21b31c25e9bd469a8841721fa208cbf after Makefile cleanup (#32).",
           "reviewed_code_fingerprint": "b76a4d0bd89f2e561c26b077bd2599da1e4572b25dadb503f2377e3100e8e3fc",
-          "reviewed_diff_fingerprint": "678d542b4cfc8ce529af047d693014a84bf64294efddd421348627dc4fba0059",
+          "reviewed_diff_fingerprint": "46ad5c7213c970a9a5fc50b41dfc3580fb642e8f17273e1c3daa74b793736570",
           "spec_material_hash": "5a70cbb2b55ceeb32896e9b274ad5fa67403e6b41177813b7606050b1ff776f3"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Removed AI_DISCLOSURE.json and all AI-disclosure boilerplate across manuscript, PDF, manifests, Makefile, README, specs, and tests per founder directive (#32).",
+          "reason": "Reconciled proof.required_profile.reviewed_sources_digest in .decapod/config.toml to sha256:b4063ce854f132d4d88479c745cb043ce21b31c25e9bd469a8841721fa208cbf after Makefile cleanup (#32).",
           "reviewed_code_fingerprint": "b76a4d0bd89f2e561c26b077bd2599da1e4572b25dadb503f2377e3100e8e3fc",
-          "reviewed_diff_fingerprint": "678d542b4cfc8ce529af047d693014a84bf64294efddd421348627dc4fba0059",
+          "reviewed_diff_fingerprint": "46ad5c7213c970a9a5fc50b41dfc3580fb642e8f17273e1c3daa74b793736570",
           "spec_material_hash": "50eecbe2bd7a4b2f3c9120243b5d6b3ebe3be3b9743ab44c72cf1e4bbd0cd964"
         }
       ],
@@ -122,7 +127,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798590565Z"
+      "updated_at": "1798590998Z"
     },
     "trajectory": {
       "active_boundaries": [
