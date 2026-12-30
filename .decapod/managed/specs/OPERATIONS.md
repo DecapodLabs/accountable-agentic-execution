@@ -13,8 +13,8 @@ This repository produces static academic artifacts (LaTeX PDF, GitHub Pages land
 
 ## CI Workflows
 
-- `.github/workflows/decapod-validate.yml`: Installs the SHA-256-verified prebuilt Decapod `v0.204.0` Linux release binary (`x86_64-unknown-linux-gnu` / `aarch64-unknown-linux-gnu`, cached under `~/.local/bin/decapod` keyed on runner OS/arch, release `v0.204.0`, and `AGENTS.md` hash), verifies `decapod system version` against `0.204.0`, fetches the configured `origin/main` base ref, runs `make check` and the Study F synthetic dry-run, and executes `decapod validate --format json` with immutable PR/push change context (`CHANGE_EVENT`, `CHANGE_BASE`, `CHANGE_HEAD`, `DECAPOD_VALIDATE_REQUIRE_CHANGE_CONTEXT=1`) on pushes and PRs to `main`. Source-inventory pin `proof.required_profile.reviewed_sources_digest` in `.decapod/config.toml` is reconciled monotonically alongside workflow pin updates and `proof.repository_contract.reviewed_commands_digest` is reconciled when checks are added. The accepted commands, executors, and source coverage remain required.
-- `.github/workflows/deploy-pages.yml`: Compiles `paper/Accountable_Agentic_Execution.tex` via `xu-cheng/latex-action@v3` and publishes `pages/index.html` + `Accountable_Agentic_Execution.pdf` to GitHub Pages on pushes to `main`.
+- `.github/workflows/decapod-validate.yml`: Installs the SHA-256-verified prebuilt Decapod `v0.206.0` Linux release binary (`x86_64-unknown-linux-gnu` / `aarch64-unknown-linux-gnu`, cached under `~/.local/bin/decapod` keyed on runner OS/arch, release `v0.206.0`, and `AGENTS.md` hash), verifies `decapod system version` against `0.206.0`, fetches the configured `origin/main` base ref, runs `make check` and the Study F synthetic dry-run, and executes `decapod validate --format json` with immutable PR/push change context (`CHANGE_EVENT`, `CHANGE_BASE`, `CHANGE_HEAD`, `DECAPOD_VALIDATE_REQUIRE_CHANGE_CONTEXT=1`) on pushes and PRs to `main`. Source-inventory pin `proof.required_profile.reviewed_sources_digest` in `.decapod/config.toml` is reconciled monotonically alongside workflow pin updates and `proof.repository_contract.reviewed_commands_digest` is reconciled when checks are added. The accepted commands, executors, and source coverage remain required.
+- `.github/workflows/deploy-pages.yml`: Compiles canonical `paper/Accountable_Agentic_Engineering.tex` via `xu-cheng/latex-action@v3` and publishes `pages/index.html`, `pages/assets/`, canonical `Accountable_Agentic_Engineering.pdf`, and preserved archival v1 `Accountable_Agentic_Execution.pdf` to GitHub Pages on pushes to `main`.
 
 ## Staged Execution Guardrails
 
@@ -107,8 +107,8 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `4ec58193de0daa666648fbdcbb77cde3807aeccd371347de2148e4e0fd9ba613`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `archive/` (1 files), `artifact/` (22 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
 

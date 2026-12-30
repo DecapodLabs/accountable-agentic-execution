@@ -34,6 +34,12 @@ def main() -> None:
         raise SystemExit("site must retain pre-results and synthetic-data boundaries")
     if re.search(r"(?:38\.3|45\.7|82\.9)", text):
         raise SystemExit("legacy synthetic metric values remain in public page source")
+    if "\u2014" in text:
+        raise SystemExit("disallowed U+2014 em-dash character found in pages/index.html")
+    paper_pdf_map = {
+        "./Accountable_Agentic_Engineering.pdf": root / "paper" / "Accountable_Agentic_Engineering.pdf",
+        "./Accountable_Agentic_Execution.pdf": root / "paper" / "Accountable_Agentic_Execution.pdf",
+    }
     for href in parser.hrefs:
         if href.startswith(("http://", "https://", "mailto:")):
             continue
@@ -41,9 +47,10 @@ def main() -> None:
             if href[1:] not in parser.ids:
                 raise SystemExit(f"missing local anchor: {href}")
             continue
-        target = (page.parent / href).resolve()
-        if href == "./Accountable_Agentic_Execution.pdf":
-            target = root / "paper" / "Accountable_Agentic_Execution.pdf"
+        if href in paper_pdf_map:
+            target = paper_pdf_map[href]
+        else:
+            target = (page.parent / href).resolve()
         if not target.exists():
             raise SystemExit(f"missing local page link target: {href}")
     print(f"validated site HTML with {len(parser.ids)} ids and {len(parser.hrefs)} links")

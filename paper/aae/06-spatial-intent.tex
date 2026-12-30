@@ -1,0 +1,61 @@
+\section{Spatial Intent}
+\label{sec:spatial-intent}
+
+In conversational AI workflows, intent is typically treated as a scalar utterance: a prompt string emitted once at the start of a chat. That representation fails systematically in complex systems engineering because an engineering objective is never a single point; it is a constrained region of acceptable target states together with rules restricting how the system may move from its present state to that region. We formalize this structure operationally as \emph{Spatial Intent}---explicitly as a mathematical constraint geometry over state space $\StateSpace$, never as an informal metaphor.
+
+\subsection{Operational Formalization}
+
+\begin{definition}[Spatial Intent]
+\label{def:spatial-intent}
+At governing epoch $t$, the \emph{Spatial Intent} component $I_t$ of governing state $G_t$ is a four-tuple
+\[
+    I_t \;=\; \bigl(\Omega_t,\, \mathcal{M}_t,\, \mathcal{T}^{\mathrm{adm}}_t,\, \Pi_t\bigr),
+\]
+defined over artifact state space $\StateSpace$ and transition steps $\StateSpace \times \StateSpace$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Target Outcome Region} $\Omega_t \subseteq \StateSpace$: the set of acceptable terminal artifact states satisfying the functional objectives requested by human principals $H_t$.
+    \item \textbf{Invariant Constraint Manifold} $\mathcal{M}_t \subseteq \StateSpace$: the intersection of all mandatory safety, security, architectural, compatibility, and non-goal invariants
+    \[
+        \mathcal{M}_t \;=\; \bigcap_{c \in C_t} \{s \in \StateSpace \mid c(s) = 1\},
+    \]
+    which must hold not only at termination but across every admitted state along the undertaking's evolution.
+    \item \textbf{Admissible Transformation Trajectories} $\mathcal{T}^{\mathrm{adm}}_t \subseteq \StateSpace^+$: the set of finite state sequences $\sigma = (s_0, s_1, \dots, s_k)$ starting at accepted base $s_0 \in \mathcal{M}_t$ such that:
+    \begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=1pt]
+        \item $s_k \in \Omega_t \cap \mathcal{M}_t$ (terminal acceptability within the invariant manifold);
+        \item every intermediate promoted checkpoint satisfies $s_i \in \mathcal{M}_t$; and
+        \item every step $(s_{i-1}, s_i)$ respects declared scope boundaries (e.g., forbidden path mutations, non-destructive migration rules, or monotonicity of security policy).
+    \end{enumerate}
+    \item \textbf{Escalation Predicate Set} $\Pi_t$: a set of decidable ambiguity, conflict, and authority-boundary predicates $\pi: \Gstate \times \Op \to \{0,1\}$ that, when triggered, halt autonomous transition and require principal resolution $h \in H_t$ rather than speculative completion.
+\end{enumerate}
+\end{definition}
+
+Under Definition~\ref{def:spatial-intent}, a natural-language user prompt $u$ is merely a partial \emph{projection} of $I_t$: it typically names a coarse superset $\widehat{\Omega}(u) \supseteq \Omega_t$ while leaving the vast majority of $\mathcal{M}_t$, $\mathcal{T}^{\mathrm{adm}}_t$, and $\Pi_t$ implicit in repository architecture, specifications, security policies, and prior decisions. The role of pre-inference context resolution is to recover an explicit, provenance-bearing representation of $\mathcal{M}_t$ and $\mathcal{T}^{\mathrm{adm}}_t$ from governing state $G_t$ before candidate generation begins.
+
+\subsection{Underdetermination and the Context-Poisoning Boundary}
+
+\begin{proposition}[Prompt Underdetermination and Invariant Reachability]
+\label{prop:underdetermination}
+Let $u$ be a natural-language prompt whose induced feasible region is $\widehat{\Omega}(u) \subseteq \StateSpace$, and suppose the true undertaking intent satisfies $\Omega_t \cap \mathcal{M}_t \subsetneq \widehat{\Omega}(u)$ (strict inclusion: there exist states satisfying the literal prompt that violate unstated invariants in $C_t$). Let $\mathcal{G}$ be any generator conditioned solely on $(S_t, u)$ with strictly positive support over $\widehat{\Omega}(u) \setminus (\Omega_t \cap \mathcal{M}_t)$. Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item Even with zero syntactic errors and complete adherence to $u$, $\mathcal{G}$ produces an inadmissible candidate $s \notin \Omega_t \cap \mathcal{M}_t$ with strictly positive probability $p_{\mathrm{drift}} > 0$.
+    \item Let $R: \Gstate \times \mathrm{TaskID} \to \Sigma_{\mathrm{obs}}$ be a pre-inference context resolver supplying an explicit constraint subset $C^{\mathrm{res}} \subseteq C_t$ whose induced manifold is $\mathcal{M}^{\mathrm{res}} = \bigcap_{c \in C^{\mathrm{res}}} \{s \mid c(s)=1\}$. Whenever $C^{\mathrm{res}}$ excludes strictly inadmissible regions ($\widehat{\Omega}(u) \cap \mathcal{M}^{\mathrm{res}} \subsetneq \widehat{\Omega}(u)$) without introducing false constraints ($\Omega_t \cap \mathcal{M}_t \subseteq \mathcal{M}^{\mathrm{res}}$), the feasible search space of inadmissible candidates strictly contracts while all valid solutions remain reachable.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Claim~(1) follows immediately from $\widehat{\Omega}(u) \setminus (\Omega_t \cap \mathcal{M}_t) \neq \varnothing$ and positive generative support on that difference set: conditioning on $(S_t, u)$ supplies zero information separating $s \in \Omega_t \cap \mathcal{M}_t$ from $s' \in \widehat{\Omega}(u) \setminus (\Omega_t \cap \mathcal{M}_t)$. For Claim~(2), by hypothesis $\Omega_t \cap \mathcal{M}_t \subseteq \mathcal{M}^{\mathrm{res}}$ and $\widehat{\Omega}(u) \cap \mathcal{M}^{\mathrm{res}} \subsetneq \widehat{\Omega}(u)$. Intersecting both inclusions with $\widehat{\Omega}(u)$ yields
+\[
+    \Omega_t \cap \mathcal{M}_t \;\subseteq\; \widehat{\Omega}(u) \cap \mathcal{M}^{\mathrm{res}} \;\subsetneq\; \widehat{\Omega}(u),
+\]
+so the inadmissible complement shrinks strictly: $(\widehat{\Omega}(u) \cap \mathcal{M}^{\mathrm{res}}) \setminus (\Omega_t \cap \mathcal{M}_t) \subsetneq \widehat{\Omega}(u) \setminus (\Omega_t \cap \mathcal{M}_t)$, while the valid target set $\Omega_t \cap \mathcal{M}_t$ is preserved identically.
+\end{proof}
+
+\begin{counterexample}[Context Poisoning and Over-Specification Failure]
+\label{ce:context-poisoning}
+Proposition~\ref{prop:underdetermination}(2) relies critically on the soundness hypothesis $\Omega_t \cap \mathcal{M}_t \subseteq \mathcal{M}^{\mathrm{res}}$ and ignores finite model attention budgets. When either fails, pre-inference context injection \emph{degrades} execution:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Stale or contradictory constraints (over-constraint):} If $C^{\mathrm{res}}$ includes an obsolete architectural rule $c_{\mathrm{stale}}$ such that $(\Omega_t \cap \mathcal{M}_t) \cap \{s \mid c_{\mathrm{stale}}(s)=1\} = \varnothing$, then $\mathcal{M}^{\mathrm{res}}$ renders the true objective unreachable---forcing either endless retry loops or unauthorized violation of $C^{\mathrm{res}}$.
+    \item \textbf{Attention dilution and instruction-following overhead:} As demonstrated empirically by \citet{gloaguen2026agentsmd}, injecting lengthy repository-level instruction files (\texttt{AGENTS.md}) into coding agents failed to improve average task success while increasing inference cost by over $20\%$ and inducing unnecessary exploration and test execution. Even when every supplied constraint is formally true, irrelevant constraints act as distracting context that consumes finite token budgets and triggers spurious tool loops (further corroborated by the matched context-selection pilot in Section~\ref{sec:empirical}, where the full packet appended an obsolete plan on a handoff task while shorter packets omitted a required override citation).
+\end{enumerate}
+Hence Spatial Intent cannot be operationalized by dumping unbounded prose into prompts; it requires \emph{scoped, provenance-audited, minimally sufficient} projections paired with empirical relevance checks.
+\end{counterexample}

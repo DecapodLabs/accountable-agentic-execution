@@ -4,7 +4,7 @@ Study F matches only independently frozen populations. A missing, unavailable, r
 
 ## Product Outcome
 
-`accountable-agentic-execution` is a research paper and reproducible evaluation artifact investigating one-shot walk-away delegation (Study A), cross-session/fleet coherence (Studies B–D), observational dogfooding facts (Study E), and native runtime versus model-mediated governance integration (Study F: `native_vs_model_mediated`) grounded in **Intent, Custody, Trajectory, and Proof**.
+`accountable-agentic-execution` hosts the reconstructed foundational manuscript **Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems** (`paper/Accountable_Agentic_Engineering.tex` / `.pdf`, modular sections under `paper/aae/`, verified bibliography `paper/aae_references.bib`), the complete verbatim archival snapshot of the July 13, 2026 v1 manuscript (`archive/v1-accountable-agentic-execution/` with SHA-256 `ARCHIVE_MANIFEST.json` and preserved original `paper/Accountable_Agentic_Execution.pdf`), and the reproducible Study A-F evaluation artifact investigating one-shot walk-away delegation (Study A), cross-session/fleet coherence (Studies B-D), observational dogfooding facts (Study E), and native runtime versus model-mediated governance integration (Study F: `native_vs_model_mediated`). Canonical public corpus deposits target `https://github.com/DecapodLabs/research` (`studies/DL-RES-001-accountable-agentic-engineering/`).
 
 ## Users and Outcomes
 
@@ -43,11 +43,12 @@ Study F matches only independently frozen populations. A missing, unavailable, r
 - [x] `artifact/scripts/evaluate_native_integration.py` and `artifact/tests/test_native_integration.py` verify positive matched 3-arm synthetic dry-run and all negative controls.
 - [x] Pre-freeze diagnostic Study F `pilot` cohorts (`artifact/pilot/native-integration/`: 24-run `pincher 0.3.0` baseline preserved untouched + 12-run versioned `pincher 0.3.1` process-parity requalification across `decapod 0.180.4` and `0.182.1` + 2 deterministic kernel/parity reports) recorded with strict synthetic/pilot segregation and explicit confounding disclosure.
 - [x] Private repository identifiers anonymized across public adoption inventory surfaces (`README.md`, `docs/adoption-inventory.md`, `pages/index.html`, and `paper/sections/05-system.tex`) with exact counts (15 public, 3 private, 18 total) and methodological boundaries preserved.
+- [x] Canonical v2 manuscript reconstructed (`paper/Accountable_Agentic_Engineering.tex` / `.pdf`, 14 modular sections under `paper/aae/`, verified `paper/aae_references.bib`, companion `ABSTRACT.md`, `AI_DISCLOSURE.json`, `REPRODUCIBILITY_MANIFEST.json`, `AUTHOR_REVIEW_PACKAGE.md`, `CITATION.cff`, `paper/citation.bib`), v1 archived verbatim into `archive/v1-accountable-agentic-execution/` with exact SHA-256 parity and preserved original `paper/Accountable_Agentic_Execution.pdf`, landing page and Pages CI updated for v2 + archival v1 continuity, and deterministic verification added in `artifact/tests/test_aae_reconstruction.py` (`#32`).
 - [ ] Frozen canonical task packages and unconfounded confirmatory `empirical` Study F observations (explicitly pending `pincher` CLI budget flags, `AGENTS.md` double-governance mitigation, protocol freeze, and authorized multi-repetition execution; `#20` remains open).
 
 ## Epistemic Custody
 
-- **Measured facts:** `make check` validates 1 task package, 546 synthetic run records across Studies A–F, 1 observational Study E snapshot, 36 segregated Study F `pilot` records across two versioned cohorts (`comparison_mode = "descriptive_only"`, `confounded = true`), 2 deterministic kernel/parity qualification reports (`all_6_invariants_verified = true`), 15 unit tests (`test_study_boundaries.py` + `test_native_integration.py`), JSON syntax, and static site HTML.
+- **Measured facts:** `make check` validates 1 task package, 546 synthetic run records across Studies A-F, 1 observational Study E snapshot, 36 segregated Study F `pilot` records across two versioned cohorts (`comparison_mode = "descriptive_only"`, `confounded = true`), 2 deterministic kernel/parity qualification reports (`all_6_invariants_verified = true`), 22 unit tests (`test_study_boundaries.py` + `test_native_integration.py` + `test_aae_reconstruction.py`), 6 frozen-design proof tests (`artifact/proof/test_native_integration_design.py`), JSON syntax across artifact/protocol/archive/disclosure/reproducibility manifests, and static site HTML (24 ids, 14 links, zero `U+2014`). Tectonic `0.17.0` compiled `paper/Accountable_Agentic_Engineering.pdf` with 0 LaTeX errors, 0 undefined citations, and 0 undefined references.
 - **Unresolved empirical obligations:** Unconfounded matched confirmatory executions remain unauthorized (`confirmatory_execution_authorized = false`, `native_integration_execution_authorized = false`, `protocol_frozen = false`); while `pincher 0.3.1` resolved the `v0.3.0` `--transport process` `todo.claim` RPC defect (`0/5 -> 5/5` mutating startup and S6 parity across `decapod 0.180.4` and `0.182.1`), budget-flag parity and double-governance token overhead remain open before protocol freeze.
 
 <!-- decapod:declared-capabilities:start -->
@@ -71,7 +72,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Contract Snapshot
 
-- Tracked significant codebase files: 30 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `artifact/` (21), `context-pilot/` (2), `lab-example/` (3)
+- Tracked significant codebase files: 32 across `.github/` (2), `Makefile/` (1), `README.md/` (1), `archive/` (1), `artifact/` (22), `context-pilot/` (2), `lab-example/` (3)
 - Core modules: 0 | Workflows: 2 | Integration targets: 0
 <!-- decapod:codebase-contract:end -->
 
@@ -79,8 +80,8 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `4ec58193de0daa666648fbdcbb77cde3807aeccd371347de2148e4e0fd9ba613`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `archive/` (1 files), `artifact/` (22 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
 
@@ -89,4 +90,4 @@ The matched packet experiment in `context-pilot/` measures exact answers and evi
 
 ## Public Brand Surface & Governance Alignment
 - `pages/assets/logo-b.png` (dark-surface polarity) and `pages/assets/logo-a.png` (light/print-surface polarity) carry the canonical Decapod Labs wordmark assets used in `pages/index.html` header and footer brand slots, preserving all pre-results disclosures, synthetic-fixture boundaries, and the dated July 13, 2026 ecological adoption snapshot.
-- `README.md`, release-bound agent entrypoints, `.decapod/managed/Dockerfile.decapod`, and `.github/workflows/decapod-validate.yml` (installing the SHA-256-verified `v0.204.0` Linux release binary) are aligned on Decapod `v0.204.0` alongside the refreshed `.decapod/config.toml` `[state]` sidecar declaration, `reviewed_sources_digest`, and spec projections.
+- `README.md`, release-bound agent entrypoints, `.decapod/managed/Dockerfile.decapod`, and `.github/workflows/decapod-validate.yml` (installing the SHA-256-verified `v0.206.0` Linux release binary) are aligned on Decapod `v0.206.0` alongside the refreshed `.decapod/config.toml` `[state]` sidecar declaration, `reviewed_sources_digest`, and spec projections.

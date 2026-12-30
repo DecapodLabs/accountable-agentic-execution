@@ -1,0 +1,59 @@
+\section{Compositional Correctness}
+\label{sec:compositional}
+
+A widespread assumption in contemporary multi-agent coding architectures is that isolating concurrent agents into separate Git branches or worktrees solves multi-agent concurrency so long as each branch passes its own test suite and merges cleanly without textual conflicts. We prove that this assumption is mathematically false: \emph{individual invariant preservation is not closed under syntactic composition}, even when modifications touch completely disjoint files and three-way merge succeeds automatically.
+
+\subsection{Formal Non-Closure Under Syntactic Composition}
+
+Let $\StateSpace = \prod_{k \in \mathcal{F}} \mathcal{D}_k$ represent a repository state indexed by a finite set of files or state variables $\mathcal{F}$, where $S[k] \in \mathcal{D}_k$ denotes the content of component $k$ in state $S$. For a candidate transformation $f: \StateSpace \to \StateSpace$, define its \emph{write footprint}
+\[
+    \mathrm{Write}(f) \;=\; \{k \in \mathcal{F} \mid \exists\, S \in \StateSpace : f(S)[k] \neq S[k]\}.
+\]
+Two transformations $f_1, f_2$ are \emph{syntactically disjoint} if $\mathrm{Write}(f_1) \cap \mathrm{Write}(f_2) = \varnothing$. When $f_1$ and $f_2$ are syntactically disjoint, a standard three-way syntactic merge $\mathrm{Merge}_3(S, f_1(S), f_2(S))$ succeeds unconditionally with zero merge conflicts and equals the sequential composition $(f_2 \circ f_1)(S) = (f_1 \circ f_2)(S)$ (applying $f_1$'s writes on $\mathrm{Write}(f_1)$ and $f_2$'s writes on $\mathrm{Write}(f_2)$).
+
+\begin{theorem}[Failure of Compositional Closure Under Individually Invariant-Preserving Transformations]
+\label{thm:compositional-failure}
+Let $\Phi: \StateSpace \to \{0,1\}$ be a system-wide semantic invariant depending jointly on at least two distinct components $k_1, k_2 \in \mathcal{F}$ ($k_1 \neq k_2$)---formally, $\Phi$ is not separable as $\Phi_1(S[k_1]) \land \Phi_2(S[k_2])$ across $\mathrm{Write}(f_1)$ and $\mathrm{Write}(f_2)$. Then there exist an admissible base state $S_0 \in \StateSpace$ with $\Phi(S_0) = 1$ and two syntactically disjoint transformations $f_1, f_2: \StateSpace \to \StateSpace$ ($\mathrm{Write}(f_1) \cap \mathrm{Write}(f_2) = \varnothing$) such that:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+    \item $\Phi(f_1(S_0)) = 1$ (candidate $f_1$ individually preserves $\Phi$ and passes all checks against $S_0$);
+    \item $\Phi(f_2(S_0)) = 1$ (candidate $f_2$ individually preserves $\Phi$ and passes all checks against $S_0$);
+    \item $\mathrm{Merge}_3(S_0, f_1(S_0), f_2(S_0))$ succeeds with zero textual conflicts and equals $f_2(f_1(S_0)) = f_1(f_2(S_0))$; yet
+    \item $\Phi\bigl(\mathrm{Merge}_3(S_0, f_1(S_0), f_2(S_0))\bigr) = \Phi\bigl(f_2(f_1(S_0))\bigr) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give a direct constructive proof via a minimal concrete software system with two disjoint files $\mathcal{F} = \{\texttt{pricing.py}, \texttt{limits.py}\}$ and global business invariant $\Phi(S) \equiv (\text{effective\_fee}(S) \ge 0) \land (\text{effective\_fee}(S) \le \text{cap}(S))$, specialized to a conservation invariant over two coupled parameters $x = S[\texttt{file\_A}] \in \mathbb{Z}$ and $y = S[\texttt{file\_B}] \in \mathbb{Z}$:
+\[
+    \Phi(x, y) \;\iff\; x + y \;\le\; 100.
+\]
+Let the accepted base state be $S_0 = (x_0, y_0) = (40, 40)$, which satisfies $\Phi(S_0) = 1$ since $40 + 40 = 80 \le 100$ (slack $= 20$).
+Consider two concurrent autonomous agents operating in separate isolated worktrees branched from $S_0$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item Agent~1 implements $f_1(x, y) = (x + 15, y)$ with write footprint $\mathrm{Write}(f_1) = \{\texttt{file\_A}\}$. Against $S_0$, $f_1(S_0) = (55, 40)$, so $55 + 40 = 95 \le 100$ and $\Phi(f_1(S_0)) = 1$.
+    \item Agent~2 implements $f_2(x, y) = (x, y + 15)$ with write footprint $\mathrm{Write}(f_2) = \{\texttt{file\_B}\}$. Against $S_0$, $f_2(S_0) = (40, 55)$, so $40 + 55 = 95 \le 100$ and $\Phi(f_2(S_0)) = 1$.
+\end{itemize}
+Because $\mathrm{Write}(f_1) \cap \mathrm{Write}(f_2) = \{\texttt{file\_A}\} \cap \{\texttt{file\_B}\} = \varnothing$, Git's three-way merge succeeds cleanly with zero textual conflict and yields
+\[
+    S_{\mathrm{merged}} \;=\; \mathrm{Merge}_3(S_0, f_1(S_0), f_2(S_0)) \;=\; f_2(f_1(S_0)) \;=\; (55, 55).
+\]
+Evaluating the global invariant on $S_{\mathrm{merged}}$ gives $55 + 55 = 110 > 100$, hence $\Phi(S_{\mathrm{merged}}) = 0$. More generally, the exact same construction applies to any non-separable cross-module contract---API schema producer/consumer polarity, authentication header naming, latency/memory budget allocation, or rate-limit coupling: whenever each patch relies on a read-assumption over the other patch's write footprint, individual branch verification cannot detect mutual interference.
+\end{proof}
+
+Theorem~\ref{thm:compositional-failure} is the software-artifact analogue of two classical concurrency results: \citet{owicki1976axiomatic} showed that proving parallel programs correct requires not only isolated sequential proofs for each thread, but an explicit \emph{interference-freedom} proof across shared invariants; similarly, \citet{herlihy1990linearizability} highlighted that sequential consistency is \emph{not} a local (compositional) property, whereas linearizability requires stronger per-object real-time ordering guarantees. In multi-agent software engineering, a Git branch test suite verifies only an isolated sequential trajectory from $S_0$; it proves nothing about interference-freedom against concurrent branches.
+
+\begin{corollary}[Insufficiency of Syntactic Worktree Isolation]
+\label{cor:worktree-insufficient}
+Isolating concurrent autonomous agents into separate Git worktrees and requiring green branch-local tests is strictly insufficient to preserve cross-module system invariants. Worktree isolation eliminates direct filesystem write collisions ($\mathrm{Write}$ trampling), but it defers semantic non-interference failures to integration time. Therefore, admission into the accepted baseline MUST verify the \emph{post-composition} candidate state against the exact current target baseline.
+\end{corollary}
+
+Note that this theoretical non-closure was directly observed in the cross-host qualification apparatus reported in Section~\ref{sec:empirical}: two individually green concurrent worker patches merged cleanly under Git yet failed the independent external behavior oracle (\texttt{combined\_independent\_oracle\_pass = false}).
+
+\begin{counterexample}[Exact Sufficient Condition for Safe Parallelism (Boundary of Validity)]
+\label{ce:safe-parallelism}
+Theorem~\ref{thm:compositional-failure} must not be misread as implying that all concurrent agent work must be serialized globally. Define the \emph{invariant support} $\Supp(\psi) \subseteq \mathcal{F}$ of a predicate $\psi$ as the minimal subset of components whose values affect $\psi(S)$. Suppose the global invariant decomposes into a conjunction $\Phi(S) = \bigwedge_{j=1}^r \Phi_j(S)$, and two transformations $f_1, f_2$ satisfy \emph{support-disjointness}:
+\[
+    \forall\, j \in \{1, \dots, r\}: \quad \neg\Bigl(\bigl(\mathrm{Write}(f_1) \cap \Supp(\Phi_j) \neq \varnothing\bigr) \;\land\; \bigl(\mathrm{Write}(f_2) \cap \Supp(\Phi_j) \neq \varnothing\bigr)\Bigr).
+\]
+Then for every $j$, at most one of $f_1, f_2$ modifies any variable in $\Supp(\Phi_j)$; consequently $\Phi_j(f_2(f_1(S_0)))$ equals either $\Phi_j(f_1(S_0)) = 1$, $\Phi_j(f_2(S_0)) = 1$, or $\Phi_j(S_0) = 1$, so $\Phi(f_2(f_1(S_0))) = 1$ is guaranteed! This delineates the exact architectural boundary between \emph{false serialization} (unnecessarily blocking support-disjoint work) and \emph{missed semantic overlap} (permitting coupled modifications to merge without post-composition re-verification).
+\end{counterexample}

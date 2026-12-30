@@ -3,421 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Intent, Custody, Trajectory, and Proof: Toward Accountable Execution in Agentic Software Engineering. Technical report and reproducible artifact.">
-    <title>Intent, Custody, Trajectory, and Proof — Accountable Agentic Execution</title>
-    
-    <!-- Material typography with a terminal-oriented monospace accent. -->
+    <meta name="description" content="Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems. Foundational paper, formal proofs, counterexamples, and reproducible evaluation apparatus.">
+    <title>Accountable Agentic Engineering: Cognitive Coherence in Autonomous Systems</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    
+
     <style>
-        :root {
-            --bg-color: #faf9f6; /* Paper Off-white */
-            --text-color: #1c1f26; /* Dark Charcoal */
-            --text-muted: #5c6475; /* Slate Gray */
-            --border-color: #e5e7eb; /* Light Gray Border */
-            --accent-color: #1e1b4b; /* Deep Indigo Slate */
-            --card-bg: #ffffff; /* Pure White Card */
-            --status-bg: #fffbeb; /* Light Yellow Alert */
-            --status-border: #fef08a;
-            --status-text: #854d0e;
-            --success: #0f766e; /* Teal Success */
-            --danger: #991b1b; /* Dark Red */
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.625;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        /* Top Warning Status Banner */
-        .status-banner {
-            background-color: var(--status-bg);
-            border-bottom: 1px solid var(--status-border);
-            color: var(--status-text);
-            text-align: center;
-            font-size: 0.9rem;
-            padding: 10px 24px;
-            font-weight: 500;
-        }
-
-        .status-banner strong {
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-size: 0.8rem;
-            background: rgba(133, 77, 14, 0.1);
-            padding: 2px 8px;
-            border-radius: 4px;
-            margin-right: 6px;
-        }
-
-        /* Header / Hero */
-        header {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 80px 24px 60px;
-            text-align: center;
-        }
-
-        .category-tag {
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 16px;
-            display: block;
-        }
-
-        h1 {
-            font-family: 'Lora', Georgia, serif;
-            font-size: 2.75rem;
-            font-weight: 700;
-            line-height: 1.2;
-            color: var(--accent-color);
-            margin-bottom: 24px;
-            letter-spacing: -0.01em;
-        }
-
-        .author-block {
-            margin-bottom: 40px;
-        }
-
-        .author {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--text-color);
-        }
-
-        .affiliation {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            font-style: italic;
-        }
-
-        .cta-container {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            font-weight: 500;
-            text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 6px;
-            transition: all 0.2s ease;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background-color: var(--accent-color);
-            color: #ffffff;
-            border: 1px solid var(--accent-color);
-        }
-
-        .btn-primary:hover {
-            background-color: #312e81;
-            border-color: #312e81;
-        }
-
-        .btn-secondary {
-            background-color: #ffffff;
-            color: var(--text-color);
-            border: 1px solid #d1d5db;
-        }
-
-        .btn-secondary:hover {
-            background-color: #f9fafb;
-            border-color: #9ca3af;
-        }
-
-        /* Divider line */
-        .divider {
-            max-width: 900px;
-            margin: 0 auto;
-            border: 0;
-            border-top: 1px solid var(--border-color);
-        }
-
-        /* Container */
-        main {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 60px 24px 100px;
-        }
-
-        section {
-            margin-bottom: 70px;
-        }
-
-        .section-title {
-            font-family: 'Lora', Georgia, serif;
-            font-size: 1.65rem;
-            font-weight: 700;
-            color: var(--accent-color);
-            margin-bottom: 24px;
-        }
-
-        /* Abstract Box */
-        .abstract-card {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 40px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-        }
-
-        .abstract-text {
-            font-size: 1.05rem;
-            color: #374151;
-            text-align: justify;
-            text-justify: inter-word;
-            font-weight: 400;
-            line-height: 1.7;
-        }
-
-        /* Flow Diagram Visualizer */
-        .flow-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 40px 0 10px;
-            background: #fdfdfd;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 24px;
-            gap: 8px;
-        }
-
-        .flow-node {
-            flex: 1;
-            text-align: center;
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 12px 8px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-        }
-
-        .flow-node-title {
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--accent-color);
-            margin-bottom: 2px;
-        }
-
-        .flow-node-desc {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .flow-arrow {
-            font-family: 'Inter', sans-serif;
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            font-weight: 300;
-            user-select: none;
-        }
-
-        /* Primitives Grid */
-        .primitives-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-
-        .primitive-card {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 28px 24px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .primitive-card:hover {
-            border-color: #9ca3af;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-        }
-
-        .primitive-icon {
-            font-family: 'Lora', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--accent-color);
-            margin-bottom: 12px;
-        }
-
-        .primitive-name {
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--accent-color);
-        }
-
-        .primitive-desc {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        /* Metrics Table Section */
-        .metrics-tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-
-        .tab-btn {
-            background: #ffffff;
-            border: 1px solid #d1d5db;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            font-weight: 500;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .tab-btn.active, .tab-btn:hover {
-            border-color: var(--accent-color);
-            color: var(--accent-color);
-            background: #f9fafb;
-        }
-
-        .table-container {
-            width: 100%;
-            overflow-x: auto;
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 24px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            border-bottom: 2px solid var(--accent-color); /* booktabs style */
-            padding: 12px 16px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        td {
-            padding: 14px 16px;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 0.98rem;
-            color: #374151;
-        }
-
-        tr:last-child td {
-            border-bottom: 2px solid var(--accent-color); /* booktabs style */
-        }
-
-        tr {
-            transition: background-color 0.15s ease;
-        }
-
-        tr:hover td {
-            background-color: #fafbfc;
-        }
-
-        .treatment-col {
-            font-weight: 600;
-        }
-
-        .metric-highlight {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
-        }
-
-        .highlight-success {
-            color: var(--success);
-        }
-
-        .highlight-danger {
-            color: var(--danger);
-        }
-
-        .table-note {
-            margin-top: 16px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            text-align: center;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border-color);
-            padding: 60px 24px;
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            background: #ffffff;
-        }
-
-        footer a {
-            color: var(--accent-color);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive changes */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.1rem;
-            }
-            .abstract-card {
-                padding: 24px;
-            }
-            .flow-container {
-                flex-direction: column;
-                gap: 16px;
-                padding: 16px;
-            }
-            .flow-arrow {
-                transform: rotate(90deg);
-            }
-            td, th {
-                padding: 10px 12px;
-                font-size: 0.9rem;
-            }
-        }
-
-        /* Compact Material terminal theme. The original selectors above remain
-           as structural defaults; this layer defines the public presentation. */
         :root {
             color-scheme: dark;
             --bg-color: #090d12;
@@ -444,6 +37,8 @@
             --elevation-2: 0 4px 12px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.16);
         }
 
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
             font-family: var(--sans);
             background:
@@ -451,7 +46,9 @@
                 linear-gradient(90deg, rgba(100, 216, 203, 0.018) 1px, transparent 1px),
                 var(--bg-color);
             background-size: 28px 28px;
-            line-height: 1.55;
+            color: var(--text-color);
+            line-height: 1.58;
+            -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
 
@@ -462,30 +59,27 @@
             text-decoration-color: var(--link-underline);
             text-decoration-thickness: 1.5px;
             text-underline-offset: 4px;
-            text-decoration-skip-ink: auto;
             border-radius: 2px;
         }
-
         a:not(.btn):visited { color: var(--link-visited); }
-
-        a:not(.btn):hover {
-            color: #ffffff;
-            background: rgba(139, 213, 255, 0.12);
-            text-decoration-thickness: 2px;
-        }
-
-        a:not(.btn) code { color: inherit; }
+        a:not(.btn):hover { color: #ffffff; background: rgba(139, 213, 255, 0.12); text-decoration-thickness: 2px; }
         code { font-family: var(--mono); color: #80cbc4; font-size: 0.9em; }
         :focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
 
         .status-banner {
+            background-color: var(--status-bg);
+            border-bottom: 1px solid var(--status-border);
+            color: var(--status-text);
             text-align: left;
             font-family: var(--mono);
             font-size: 0.72rem;
             padding: 8px max(20px, calc((100vw - 1120px) / 2));
+            font-weight: 500;
         }
 
         .status-banner strong {
+            font-weight: 700;
+            text-transform: uppercase;
             font-size: 0.66rem;
             letter-spacing: 0.08em;
             background: rgba(242, 199, 92, 0.1);
@@ -498,8 +92,6 @@
         header {
             max-width: 1120px;
             margin: 28px auto 0;
-            padding: 0;
-            text-align: left;
             background: var(--surface);
             border: 1px solid var(--border-color);
             border-radius: 8px;
@@ -528,186 +120,188 @@
         .terminal-state { margin-left: auto; color: var(--status-text); letter-spacing: 0.08em; }
         .hero-content { padding: 36px 42px 34px; }
 
+        .brand-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .brand-logo-link { display: inline-flex; align-items: center; text-decoration: none !important; background: transparent !important; }
+        .brand-wordmark { height: 28px; width: auto; display: block; }
+        .brand-wordmark-footer { height: 22px; width: auto; vertical-align: middle; margin-right: 10px; }
+        .brand-wordmark-light { display: none; }
+
         .category-tag {
             font-family: var(--mono);
             font-size: 0.68rem;
             color: var(--accent-color);
             letter-spacing: 0.12em;
-            margin-bottom: 12px;
+            text-transform: uppercase;
         }
-
         .category-tag::before { content: '$ '; color: var(--success); }
 
         h1 {
-            max-width: 930px;
+            max-width: 960px;
             font-family: var(--mono);
-            font-size: clamp(1.65rem, 3vw, 2.45rem);
+            font-size: clamp(1.6rem, 2.9vw, 2.35rem);
             font-weight: 600;
-            line-height: 1.22;
+            line-height: 1.24;
             color: var(--text-color);
-            margin-bottom: 18px;
-            letter-spacing: -0.035em;
+            margin-bottom: 14px;
+            letter-spacing: -0.03em;
             overflow-wrap: anywhere;
         }
 
-        .author-block { display: flex; align-items: baseline; gap: 10px; margin-bottom: 24px; }
-        .author { font-family: var(--mono); font-size: 0.82rem; font-weight: 500; }
-        .affiliation { font-family: var(--mono); font-size: 0.7rem; font-style: normal; }
-        .cta-container { justify-content: flex-start; gap: 10px; }
-
-        .btn {
+        .thesis-quote {
+            border-left: 3px solid var(--accent-color);
+            padding: 8px 14px;
+            margin-bottom: 20px;
+            background: var(--surface-low);
             font-family: var(--mono);
-            font-size: 0.7rem;
-            padding: 9px 14px;
-            border-radius: 4px;
-            transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+            font-size: 0.84rem;
+            color: #d8f3ee;
         }
 
-        .btn-primary { color: #07110f; }
-        .btn-primary:hover { background-color: #80cbc4; border-color: #80cbc4; transform: translateY(-1px); }
-        .btn-secondary { background: transparent; border-color: var(--border-strong); }
-        .btn-secondary:hover { background: var(--surface-high); border-color: var(--accent-color); transform: translateY(-1px); }
-        .divider { display: none; }
+        .author-block { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+        .author { font-family: var(--mono); font-size: 0.85rem; font-weight: 600; }
+        .affiliation { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); }
 
-        main { max-width: 1120px; padding: 36px 0 72px; }
+        .cta-container { display: flex; justify-content: flex-start; gap: 10px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary { background-color: var(--accent-color); color: #07110f; border: 1px solid var(--accent-color); font-weight: 600; }
+        .btn-primary:hover { background-color: #80cbc4; border-color: #80cbc4; transform: translateY(-1px); }
+        .btn-secondary { background: transparent; color: var(--text-color); border: 1px solid var(--border-strong); }
+        .btn-secondary:hover { background: var(--surface-high); border-color: var(--accent-color); transform: translateY(-1px); }
+
+        main { max-width: 1120px; margin: 0 auto; padding: 36px 0 72px; }
         section { margin-bottom: 34px; }
 
         .section-title {
             font-family: var(--mono);
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 600;
             color: var(--text-color);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             letter-spacing: -0.01em;
         }
-
         .section-title::before { content: '>_ '; color: var(--accent-color); }
 
         .abstract-card {
             background: var(--surface);
+            border: 1px solid var(--border-color);
             border-radius: 6px;
             padding: 24px;
             box-shadow: var(--elevation-1);
         }
 
-        .abstract-text { font-size: 0.92rem; color: #cbd5df; text-align: left; line-height: 1.58; }
+        .abstract-text { font-size: 0.92rem; color: #cbd5df; text-align: left; line-height: 1.62; }
 
         .flow-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin: 22px 0 0;
             padding: 12px;
             gap: 6px;
             background: var(--surface-low);
+            border: 1px solid var(--border-color);
             border-radius: 4px;
         }
+        .flow-node { flex: 1; text-align: center; background: var(--surface-high); border: 1px solid var(--border-color); border-radius: 4px; padding: 9px 7px; }
+        .flow-node-title { font-family: var(--mono); font-size: 0.74rem; color: var(--text-color); font-weight: 600; }
+        .flow-node-desc { font-family: var(--mono); font-size: 0.63rem; color: var(--text-muted); }
+        .flow-arrow { font-family: var(--mono); font-size: 1rem; color: var(--accent-color); user-select: none; }
 
-        .flow-node { background: var(--surface-high); border-radius: 4px; padding: 9px 7px; box-shadow: none; }
-        .flow-node-title { font-family: var(--mono); font-size: 0.74rem; color: var(--text-color); }
-        .flow-node-desc { font-family: var(--mono); font-size: 0.62rem; }
-        .flow-arrow { font-family: var(--mono); font-size: 1rem; color: var(--accent-color); }
-        .primitives-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-
+        .primitives-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
         .primitive-card {
             background: var(--surface);
+            border: 1px solid var(--border-color);
             border-radius: 5px;
             padding: 16px;
             box-shadow: var(--elevation-1);
         }
-
         .primitive-card:hover { border-color: var(--accent-color); box-shadow: var(--elevation-2); }
-        .primitive-icon { font-family: var(--mono); font-size: 0.66rem; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
-        .primitive-name { font-family: var(--mono); font-size: 0.84rem; color: var(--text-color); margin-bottom: 6px; }
-        .primitive-desc { font-size: 0.8rem; }
+        .primitive-icon { font-family: var(--mono); font-size: 0.66rem; font-weight: 600; color: var(--accent-color); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+        .primitive-name { font-family: var(--mono); font-size: 0.84rem; color: var(--text-color); margin-bottom: 6px; font-weight: 600; }
+        .primitive-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
 
-        .metrics-tabs { gap: 6px; margin-bottom: 8px; overflow-x: auto; }
-        .tab-btn { flex: 0 0 auto; background: var(--surface-low); border-color: var(--border-color); font-family: var(--mono); font-size: 0.65rem; padding: 8px 11px; border-radius: 4px; }
-        .tab-btn.active, .tab-btn:hover { background: var(--surface-high); }
+        .metrics-tabs { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; }
+        .tab-btn {
+            flex: 0 0 auto;
+            background: var(--surface-low);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-family: var(--mono);
+            font-size: 0.66rem;
+            padding: 8px 11px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .tab-btn.active, .tab-btn:hover { border-color: var(--accent-color); color: var(--accent-color); background: var(--surface-high); }
 
-        .table-container { background: var(--surface); border-radius: 5px; padding: 12px; box-shadow: var(--elevation-1); }
-        th { font-family: var(--mono); font-size: 0.66rem; border-bottom-width: 1px; padding: 9px 10px; }
-        td { padding: 10px; font-size: 0.78rem; color: #cbd5df; }
-        tr:last-child td { border-bottom-width: 1px; }
+        .table-container { width: 100%; overflow-x: auto; background: var(--surface); border: 1px solid var(--border-color); border-radius: 5px; padding: 12px; box-shadow: var(--elevation-1); }
+        table { width: 100%; border-collapse: collapse; }
+        th { font-family: var(--mono); font-size: 0.66rem; color: var(--text-muted); border-bottom: 1px solid var(--accent-color); padding: 9px 10px; text-align: left; text-transform: uppercase; letter-spacing: 0.05em; }
+        td { padding: 10px; border-bottom: 1px solid var(--border-color); font-size: 0.78rem; color: #cbd5df; }
         tr:hover td { background: var(--surface-high); }
-        .metric-highlight { font-family: var(--mono); font-size: 0.7rem; }
-        .table-note { margin-top: 10px; font-family: var(--mono); font-size: 0.64rem; text-align: left; }
+        .metric-highlight { font-family: var(--mono); font-size: 0.72rem; }
+        .table-note { margin-top: 10px; font-family: var(--mono); font-size: 0.65rem; color: var(--text-muted); text-align: left; }
 
-        footer { padding: 24px max(20px, calc((100vw - 1120px) / 2)); text-align: left; font-family: var(--mono); font-size: 0.66rem; background: var(--surface-low); }
-
-        @media (max-width: 1168px) {
-            header { margin-inline: 24px; }
-            main { padding-inline: 24px; }
-        }
-
-        .brand-header-row {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
-        }
-
-        .brand-logo-link {
-            display: inline-flex;
-            align-items: center;
-            text-decoration: none !important;
-            background: transparent !important;
-        }
-
-        .brand-wordmark {
-            height: 28px;
-            width: auto;
-            display: block;
-        }
-
-        .brand-wordmark-footer {
-            height: 22px;
-            width: auto;
-            vertical-align: middle;
-            margin-right: 10px;
-        }
-
-        .brand-wordmark-light { display: none; }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 6px;
+        .footer-brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 24px max(20px, calc((100vw - 1120px) / 2));
+            text-align: left;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            background: var(--surface-low);
         }
 
         @media print {
             .brand-wordmark-dark { display: none !important; }
             .brand-wordmark-light { display: inline-block !important; }
         }
-
+        @media (max-width: 1168px) { header { margin-inline: 24px; } main { padding-inline: 24px; } }
         @media (max-width: 768px) {
             header { margin: 12px 12px 0; }
             .hero-content { padding: 24px 20px; }
             main { padding: 24px 12px 54px; }
-            .abstract-card { padding: 18px; }
-            .flow-container { gap: 8px; padding: 10px; }
+            .flow-container { flex-direction: column; gap: 8px; }
             .flow-node { width: 100%; }
-            td, th { padding: 8px; font-size: 0.7rem; }
+            .flow-arrow { transform: rotate(90deg); }
             .terminal-state { display: none; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Top Status Warning -->
     <div class="status-banner" id="banner-warning">
-        <strong>Status</strong> Pre-results technical report. Controlled metrics remain TBD. Synthetic fixtures are schema tests; a separately labeled git-derived Decapod snapshot is observational, not treatment evidence.
+        <strong>Epistemic Status</strong> Foundational position paper with version-pinned apparatus evidence (Decapod and Memoria). No controlled result is claimed for Studies A-F; checked-in synthetic fixtures remain strictly segregated schema tests, and Study F pilots remain descriptive-only and confounded.
     </div>
 
     <header>
         <div class="terminal-bar">
             <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="terminal-path">research@decapod:~/accountable-agentic-execution</span>
-            <span class="terminal-state">PRE-RESULTS</span>
+            <span class="terminal-path">research@decapodlabs:~/accountable-agentic-execution</span>
+            <span class="terminal-state">CANONICAL MANUSCRIPT + ARCHIVAL V1</span>
         </div>
         <div class="hero-content">
             <div class="brand-header-row">
@@ -715,183 +309,150 @@
                     <img src="./assets/logo-b.png" alt="Decapod Labs" class="brand-wordmark brand-wordmark-dark" width="420" height="140">
                     <img src="./assets/logo-a.png" alt="Decapod Labs" class="brand-wordmark brand-wordmark-light" width="420" height="140">
                 </a>
-                <span class="category-tag" style="margin-bottom: 0;">Technical Report</span>
+                <span class="category-tag">Decapod Labs Research</span>
             </div>
-            <h1 id="main-title">Intent, Custody, Trajectory, and Proof:<br>Toward Accountable Execution in Agentic Software Engineering</h1>
+            <h1 id="main-title">Accountable Agentic Engineering:<br>Architectural Foundations of Cognitive Coherence in Autonomous Systems</h1>
+
+            <div class="thesis-quote">
+                Central Thesis: The architecture of autonomous intelligence must be designed for continuity of the undertaking, not continuity of intelligence.
+            </div>
 
             <div class="author-block">
                 <div class="author" id="author-name">Alex H. Raber</div>
-                <div class="affiliation" id="author-affiliation">Decapod Labs</div>
+                <div class="affiliation" id="author-affiliation">Decapod Labs &middot; December 2026</div>
             </div>
 
             <div class="cta-container">
-                <a href="./Accountable_Agentic_Execution.pdf" class="btn btn-primary" id="btn-download" download>Download Paper PDF</a>
-                <a href="https://github.com/DecapodLabs/accountable-agentic-execution" class="btn btn-secondary" id="btn-github">View Repository</a>
+                <a href="./Accountable_Agentic_Engineering.pdf" class="btn btn-primary" id="btn-download-canonical" download>Download Canonical PDF (v2)</a>
+                <a href="https://github.com/DecapodLabs/research" class="btn btn-secondary" id="btn-corpus">Canonical Corpus (DecapodLabs/research)</a>
+                <a href="https://github.com/DecapodLabs/accountable-agentic-execution" class="btn btn-secondary" id="btn-github">Source &amp; Apparatus Repo</a>
+                <a href="./Accountable_Agentic_Execution.pdf" class="btn btn-secondary" id="btn-download-v1" download>Archival v1 PDF (July 2026)</a>
             </div>
         </div>
     </header>
 
-    <hr class="divider">
-
     <main>
-        
-        <!-- Abstract -->
         <section id="sec-abstract">
             <h2 class="section-title">Abstract</h2>
             <div class="abstract-card">
                 <p class="abstract-text">
-                    Large language model (LLM) agents are transitioning from conversational programming assistants to autonomous executors capable of editing codebases, running build tools, executing tests, and managing multi-file software deployments. Many coding-agent workflows still rely heavily on prompt transcripts and diffs as durable records. As runs become concurrent, long-running, and tool-intensive, this chat-centered baseline exposes projects to lost intent, cross-runtime discontinuity, ambiguous ownership, duplicated inference, workspace and integration failure, and unverifiable completion claims.
+                    Contemporary architectures for autonomous artificial intelligence treat reasoning continuity as a property of individual sessions, expanding context windows, or long-lived conversational processes. Under realistic engineering conditions (long horizons, model turnover, harness heterogeneity, and concurrent modification of shared state), session-centered continuity collapses structurally. This paper advances a contrary architectural thesis: <strong>the architecture of autonomous intelligence must be designed for continuity of the undertaking, not continuity of intelligence.</strong>
                 </p>
                 <br>
                 <p class="abstract-text">
-                    This paper frames agentic software engineering as a distributed execution problem and asks whether a human can type one complex outcome, start the agent, and walk away. <strong>Intent</strong> is the human or team’s desired outcome, motivation, constraints, priorities, unresolved questions, and completion standard, progressively represented through governed artifacts. <strong>Custody</strong> bounds task ownership and workspace authority; <strong>Trajectory</strong> records selected governance activity; and <strong>Proof</strong> provides machine-checkable validation and provenance evidence. The primary comparison remains conventional versus Decapod-governed execution under the identical natural delegation prompt.
+                    We formalize a versioned governing state <code>G_t = (I_t, K_t, A_t, T_t, E_t)</code> spanning Intent, Knowledge, Authority/Custody, Trajectory, and Evidence over a heterogeneous participant population <code>P_t = H_t U M_t</code> of human principals and transient autonomous agents. We separate generative capability from normative authority, prove why self-certification fails structurally, define <strong>Cognitive Coherence</strong> and prove its orthogonality to distributed consensus, data consistency, preference alignment, and pointwise correctness, and operationalize <strong>Spatial Intent</strong>, <strong>Externally Mediated Metacognition</strong>, and <strong>Epistemic Custody</strong> over a typed provenance lattice that preserves contradiction without erasing history.
                 </p>
                 <br>
                 <p class="abstract-text">
-                    The expanded program defines <strong>fleet coherence</strong>: independently launched agents use the same durable project authority, task custody, selected trajectory, and proof boundary across sessions, handoffs, and concurrent work. Agents and conversations are ephemeral execution processes; the governed repository is the durable coordination subject. This is not a fifth primitive, global consensus, lossless conversation transfer, or a conflict-free merge guarantee. The human speaks naturally to the available agent; the agent handles the stable governance protocol. Decapod is offered as a candidate standard agent-callable component that coding-agent harnesses could pre-bundle or discover, not as an already adopted standard or shipped vendor integration. No controlled result is reported here.
+                    We prove that individually invariant-preserving candidate transformations fail compositional closure even under conflict-free three-way Git merges, and formalize <strong>Candidate-Bound Evidence</strong> and continuous reconciliation, establishing why publication is an admission gate rather than initial verification. Every formal proposition is paired with an explicit <em>Boundary of Validity and Counterexample</em>. We instantiate these boundaries through two experimental apparatuses (<code>Decapod</code> and <code>Memoria</code>) with strictly scoped, revision-pinned evidence, explicit negative results, and falsification targets. No controlled result is reported here for prospective Studies A-F.
                 </p>
 
-                <!-- Flow Visualizer -->
                 <div class="flow-container">
                     <div class="flow-node">
-                        <div class="flow-node-title">1. Intent</div>
-                        <div class="flow-node-desc">Persistent Goals</div>
+                        <div class="flow-node-title">I_t: Spatial Intent</div>
+                        <div class="flow-node-desc">Outcome + Manifold</div>
                     </div>
                     <div class="flow-arrow">&rarr;</div>
                     <div class="flow-node">
-                        <div class="flow-node-title">2. Custody</div>
-                        <div class="flow-node-desc">Isolated Boundaries</div>
+                        <div class="flow-node-title">A_t: Custody</div>
+                        <div class="flow-node-desc">Leases + Isolation</div>
                     </div>
                     <div class="flow-arrow">&rarr;</div>
                     <div class="flow-node">
-                        <div class="flow-node-title">3. Trajectory</div>
-                        <div class="flow-node-desc">Governance Record</div>
+                        <div class="flow-node-title">K_t / T_t: Epistemic</div>
+                        <div class="flow-node-desc">Lattice + Lineage</div>
                     </div>
                     <div class="flow-arrow">&rarr;</div>
                     <div class="flow-node">
-                        <div class="flow-node-title">4. Proof</div>
-                        <div class="flow-node-desc">Validation Evidence</div>
+                        <div class="flow-node-title">E_t: Admission</div>
+                        <div class="flow-node-desc">Candidate-Bound Proof</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Primitives -->
-        <section id="sec-primitives">
-            <h2 class="section-title">Core Primitives</h2>
+        <section id="sec-pillars">
+            <h2 class="section-title">Formal Architecture and Proved Boundaries</h2>
             <div class="primitives-grid">
-                
-                <div class="primitive-card" id="card-intent">
-                    <div class="primitive-icon">Intent</div>
-                    <h3 class="primitive-name">Human/Team Intent</h3>
-                    <p class="primitive-desc">The human or team’s desired outcome, motivation, constraints, priorities, unknowns, stop conditions, and completion standard, progressively resolved through governed plans, todos, specs, and proof expectations.</p>
+                <div class="primitive-card" id="card-authority">
+                    <div class="primitive-icon">Prop. 3.1</div>
+                    <h3 class="primitive-name">Intelligence vs. Authority</h3>
+                    <p class="primitive-desc">Proves asymptotic failure of self-certifying transitions and formalizes tiered Authority Independence alongside voluntary-host bypass counterexamples.</p>
                 </div>
-                
-                <div class="primitive-card" id="card-custody">
-                    <div class="primitive-icon">Custody</div>
-                    <h3 class="primitive-name">Governed Custody</h3>
-                    <p class="primitive-desc">Task claims, task-scoped git worktrees, and configured containers reduce workspace collision and unsafe repository mutation risk; credential isolation depends on the runtime boundary.</p>
+                <div class="primitive-card" id="card-coherence">
+                    <div class="primitive-icon">Prop. 5.1</div>
+                    <h3 class="primitive-name">Cognitive Coherence</h3>
+                    <p class="primitive-desc">Separates Cognitive Coherence from Paxos/Raft consensus, linearizability/CRDTs, RLHF/Constitutional AI, and pointwise unit correctness with explicit witnesses.</p>
                 </div>
-
-                <div class="primitive-card" id="card-trajectory">
-                    <div class="primitive-icon">Trajectory</div>
-                    <h3 class="primitive-name">Auditable Trajectory</h3>
-                    <p class="primitive-desc">Event-backed records for selected task, broker, proof, memory, and validation activity. Designed to support reconstruction without claiming complete runtime capture.</p>
+                <div class="primitive-card" id="card-epistemic">
+                    <div class="primitive-icon">Thm. 8.1</div>
+                    <h3 class="primitive-name">Epistemic Custody</h3>
+                    <p class="primitive-desc">Five-rank provenance lattice with non-destructive supersession, contradiction preservation, fail-closed abstention, and the garbage-in provenance trap.</p>
                 </div>
-                
-                <div class="primitive-card" id="card-proof">
-                    <div class="primitive-icon">Proof</div>
-                    <h3 class="primitive-name">Verifiable Proof</h3>
-                    <p class="primitive-desc">Machine-checkable validation, proof-run, workunit, and provenance evidence linked to governed task state.</p>
+                <div class="primitive-card" id="card-compositional">
+                    <div class="primitive-icon">Thm. 9.1 &amp; 10.1</div>
+                    <h3 class="primitive-name">Composition &amp; Admission</h3>
+                    <p class="primitive-desc">Constructive failure of compositional closure under disjoint syntactic merges, stale-evidence invalidation under drift, and base-drift livelock boundaries.</p>
                 </div>
-                
             </div>
         </section>
 
-        <section id="sec-fleet">
-            <h2 class="section-title">Fleet Coherence Research Program</h2>
+        <section id="sec-archive">
+            <h2 class="section-title">Canonical Corpus and Archival v1 Continuity</h2>
             <div class="abstract-card">
-                <p class="abstract-text"><strong>Implementation basis:</strong> Decapod <a href="https://github.com/DecapodLabs/decapod/commit/207e9a37e57ee970e881942de2994abea2cd737c">207e9a3</a> (<code>v0.66.3</code>). The audit verifies atomic exclusive claims, trust-gated shared ownership and handoff, task workspaces, deterministic context bundles, local project memory, selected governance events, proof/workunit state, and publication gates. Handoff does not transfer hidden chat state; worktrees do not prove integration; the public cloud backend is unavailable.</p>
+                <p class="abstract-text">
+                    <strong>Canonical Public Research Corpus:</strong> Deposited at <a href="https://github.com/DecapodLabs/research">DecapodLabs/research</a> under <code>studies/DL-RES-001-accountable-agentic-engineering/</code>. Source code, LaTeX manuscripts, Study A-F verification harnesses, and deterministic tests remain maintained in <a href="https://github.com/DecapodLabs/accountable-agentic-execution">DecapodLabs/accountable-agentic-execution</a>.
+                </p>
                 <br>
-                <p class="abstract-text"><strong>Central fleet question:</strong> Can multiple independently launched agents concurrently solve similar but distinct problems in the same codebase while preserving shared authority, distinct task custody, isolated mutation, dependency awareness, and integrated proof? Similar work is not necessarily duplicate work, and separate worktrees do not resolve semantic overlap or prove the combined result.</p>
+                <p class="abstract-text">
+                    <strong>Archival Precursor (v1, July 13, 2026):</strong> The superseded precursor technical report (<em>Intent, Custody, Trajectory, and Proof: Toward Accountable Execution in Agentic Software Engineering</em>) is preserved verbatim with SHA-256 verification manifests in <a href="https://github.com/DecapodLabs/accountable-agentic-execution/tree/main/archive/v1-accountable-agentic-execution">archive/v1-accountable-agentic-execution/</a>, and its exact original PDF bytes remain resolvable at <a href="./Accountable_Agentic_Execution.pdf">Accountable_Agentic_Execution.pdf</a> so historical citations never break.
+                </p>
                 <br>
-                <div class="primitives-grid">
-                    <div class="primitive-card"><div class="primitive-icon">Study A</div><h3 class="primitive-name">Walk-away alignment</h3><p class="primitive-desc">Primary CN versus DN comparison under the identical complex natural prompt.</p></div>
-                    <div class="primitive-card"><div class="primitive-icon">Study B</div><h3 class="primitive-name">Handoff continuity</h3><p class="primitive-desc">Structured conventional handoff versus governed ownership/context/trajectory/proof transfer.</p></div>
-                    <div class="primitive-card"><div class="primitive-icon">Study C–D</div><h3 class="primitive-name">Concurrency and tool switching</h3><p class="primitive-desc">Duplicate work, direct collisions, deferred integration failure, and reorientation across workbenches.</p></div>
-                    <div class="primitive-card"><div class="primitive-icon">Study E</div><h3 class="primitive-name">Observational dogfooding</h3><p class="primitive-desc">At the inspected commit: 2,127 git commits and 326 tags from February–July 2026. Activity evidence only; no causal or review-burden claim.</p></div>
-                </div>
+                <p class="abstract-text">
+                    <strong>Ecological Deployment Snapshot (Non-Causal, July 13, 2026):</strong> As documented in <a href="https://github.com/DecapodLabs/accountable-agentic-execution/blob/main/docs/adoption-inventory.md">docs/adoption-inventory.md</a>, Decapod was observed across 18 repositories in three owner namespaces (15 public and 3 private with private identifiers anonymized): <code>alexhraber</code> (9 public plus 2 private anonymized), <code>worldofgeese</code> (3 public, independent discovery), and <code>DecapodLabs</code> (3 public plus 1 private anonymized). Correlated maintainer ownership means this footprint is ecological context only, never evidence of efficacy.
+                </p>
             </div>
         </section>
 
-        <section id="sec-interoperability">
-            <h2 class="section-title">A Portable Governance Contract for Agent Harnesses</h2>
-            <div class="abstract-card">
-                <p class="abstract-text"><strong>Target interaction:</strong> the human speaks naturally to whichever agent is available; the agent invokes the governance protocol. Decapod is offered as a candidate <strong>agent-governance interoperability profile</strong> so Claude, Codex, Antigravity, Grok, and other conforming coding-agent harnesses could pre-bundle or discover the same authority, custody, trajectory, and proof component. The aim is fluid movement across harnesses without making one vendor conversation the durable project state.</p>
-                <br>
-                <p class="abstract-text"><strong>Current boundary:</strong> the inspected implementation provides a daemonless local CLI and a Decapod-specific structured request/response document over process standard input/output. It is not currently a native MCP server, A2A endpoint, HTTP governance service, adopted Internet standard, or confirmed vendor bundle. MCP and A2A are candidate adapters; HTTP and IP are limited design analogies for a narrow, layered interface, not claims of equivalent maturity or adoption. See the <a href="https://github.com/DecapodLabs/accountable-agentic-execution/blob/main/docs/agent-governance-interoperability.md">profile and implementation roadmap</a>.</p>
-                <br>
-                <div class="primitives-grid">
-                    <div class="primitive-card"><div class="primitive-icon">Authority</div><h3 class="primitive-name">Baked-in Constitution</h3><p class="primitive-desc">A structured baseline constitution is embedded in the binary. A binding project override is implemented; an organization-level policy overlay is prospective.</p></div>
-                    <div class="primitive-card"><div class="primitive-icon">Projection</div><h3 class="primitive-name">Scoped Before Inference</h3><p class="primitive-desc">Task context is selected with source provenance and must be audited for relevance, contradiction, and harm. More context is not presumed better.</p></div>
-                    <div class="primitive-card"><div class="primitive-icon">Adapters</div><h3 class="primitive-name">MCP · A2A · HTTP</h3><p class="primitive-desc">Prospective adapters should preserve one versioned governance profile, conformance tests, identity boundaries, and fail-closed behavior.</p></div>
-                    <div class="primitive-card"><div class="primitive-icon">Adoption</div><h3 class="primitive-name">Public Interest, Not Efficacy</h3><p class="primitive-desc">July 13 snapshot: 222 GitHub stars, 21 forks, and 6,983 crates.io downloads—approximately 7,000. These are distribution counts, not research results.</p></div>
-                </div>
-                <br>
-                <p class="abstract-text"><strong>Repository-use inventory:</strong> Decapod is used across 18 repositories in three owner namespaces—15 public and three private. <code>alexhraber</code>: <a href="https://github.com/alexhraber/alexhraber">alexhraber</a>, <a href="https://github.com/alexhraber/pi-cluster">pi-cluster</a>, <a href="https://github.com/alexhraber/builddeck">builddeck</a>, <a href="https://github.com/alexhraber/agentic-sdlc-intake-attack">agentic-sdlc-intake-attack</a>, <a href="https://github.com/alexhraber/metaplay-fake-interview-supply-chain-incident">metaplay-fake-interview-supply-chain-incident</a>, <a href="https://github.com/alexhraber/flowhawk">flowhawk</a>, <a href="https://github.com/alexhraber/tensors-to-consciousness">tensors-to-consciousness</a>, <a href="https://github.com/alexhraber/go-scaling">go-scaling</a>, <a href="https://github.com/alexhraber/nixos">nixos</a>, and two private maintainer repositories. <code>worldofgeese</code>: <a href="https://github.com/worldofgeese/den">den</a>, <a href="https://github.com/worldofgeese/tarot-api">tarot-api</a>, and <a href="https://github.com/worldofgeese/mythras-chargen">mythras-chargen</a>. <code>DecapodLabs</code>: <a href="https://github.com/DecapodLabs/decapod">decapod</a>, <a href="https://github.com/DecapodLabs/accountable-agentic-execution">accountable-agentic-execution</a>, <a href="https://github.com/DecapodLabs/pincher">pincher</a>, and one private organization repository. The <a href="https://github.com/alexhraber/alexhraber"><code>alexhraber/alexhraber</code></a> repository is the author's public researcher and engineer profile. The <code>worldofgeese</code> maintainer discovered and adopted Decapod independently; the other namespaces are author- or organization-affiliated. Because repositories within each namespace share maintainers, this footprint is not evidence of 18 independent adopters or of improved outcomes.</p>
-                <br>
-                <p class="abstract-text"><strong>Author operating practice:</strong> each repository receives one <code>decapod init</code> before its first agent interaction or other engineering operation. Thereafter the human interacts naturally with agents, while the generated <code>AGENTS.md</code> contract requires continuous Decapod use at governance boundaries. Repository markers are consistent with this practice but do not independently prove compliance or effectiveness.</p>
-                <br>
-                <p class="abstract-text"><strong>Research-repository dogfooding:</strong> Decapod has aided this paper and executable artifact since their inception. Governed specifications, tasks, workspaces, validation, and proof surfaces make that use inspectable; it remains reflexive implementation experience rather than independent validation.</p>
-                <br>
-                <p class="abstract-text"><strong>Intent-Driven Design chronology:</strong> the author coined the term as the name of Decapod’s software-engineering approach in public LinkedIn posts beginning in August 2025 and, by September 2025, was using a project constitution to scaffold boilerplate and derived agent guidance. This lineage predates and arose independently of the February 2026 ETH Zurich preprint; it does not establish empirical efficacy.</p>
-                <br>
-                <p class="abstract-text"><strong>Protocol evolution:</strong> this is an unfrozen prospective program. As Decapod develops, experiments, hypotheses, conditions, instrumentation, and sample plans may change to test the implementation that actually exists. Changes are versioned before freeze; a frozen confirmatory study requires a new protocol version or disclosed deviation for material changes.</p>
-            </div>
-        </section>
-
-        <!-- Empirical Results Dashboard -->
         <section id="sec-results">
-            <h2 class="section-title">Evaluation Plan</h2>
-            
+            <h2 class="section-title">Apparatus Evidence and Prospective Study Boundaries</h2>
+
             <div class="metrics-tabs">
-                <button class="tab-btn active" id="tab-primary">Primary Walk-Away Protocol — Not Yet Executed</button>
-                <button class="tab-btn" id="tab-systems">Cost &amp; Governance Metrics — Not Yet Executed</button>
-                <button class="tab-btn" id="tab-fleet">Fleet Studies — Prospective</button>
+                <button class="tab-btn active" id="tab-apparatus">Apparatus Evidence (Pinned Scope)</button>
+                <button class="tab-btn" id="tab-prospective">Prospective Studies A-F (Pre-Results)</button>
+                <button class="tab-btn" id="tab-pilots">Pre-Freeze Pilots (Confounded / Descriptive)</button>
             </div>
 
             <div class="table-container">
                 <table id="metrics-table">
                     <thead>
                         <tr id="table-headers">
-                            <th>Primary Walk-Away Protocol — Not Yet Executed</th>
-                            <th>Conventional · Natural</th>
-                            <th class="treatment-col">Decapod · Natural</th>
+                            <th>Evidence Class</th>
+                            <th>Pinned Apparatus</th>
+                            <th>Observed Scope &amp; Preserved Limits</th>
                         </tr>
                     </thead>
                     <tbody id="table-body">
-                        <!-- Default view populated -->
                         <tr>
-                            <td>Task Completion Rate (%)</td>
-                            <td class="metric-highlight">No controlled run</td>
-                            <td class="metric-highlight treatment-col">No controlled run</td>
+                            <td>Cryptographic &amp; Mutation Assurance</td>
+                            <td class="metric-highlight">decapod v0.201.0 (31895f41c)</td>
+                            <td>5/5 NIST/RFC crypto suites (0 discrepancies); 12/12 bad-impl mutations killed; 1/1 weak-verifier control surfaced as survived; 8/8 holdout replay match; 5/5 workflow classes (32.4-56.3 s CLI vs &lt;0.1 s raw Git)</td>
                         </tr>
                         <tr>
-                            <td>Invalid Success Claims (%)</td>
-                            <td class="metric-highlight">No controlled run</td>
-                            <td class="metric-highlight treatment-col">No controlled run</td>
+                            <td>Cross-Host Interop &amp; OCI Confinement</td>
+                            <td class="metric-highlight">decapod 0.199.0 + omnigent 0.27.0 + Podman 6.1.4</td>
+                            <td>Single-run (N=1) zero-glue discovery across Codex, OpenCode 2.0.32, and agy; rootless OCI isolation &amp; network egress block; local pre-receive hook verified; hosted GitHub ruleset (#2694) and claude explicitly blocked</td>
                         </tr>
                         <tr>
-                            <td>Interruption Recovery Rate (%)</td>
-                            <td class="metric-highlight">No controlled run</td>
-                            <td class="metric-highlight treatment-col">No controlled run</td>
+                            <td>Epistemic Custody Qualification</td>
+                            <td class="metric-highlight">memoria 0.1.1 CLI + v0.2.0 stdio MCP</td>
+                            <td>Bidirectional Omnigent &lt;-&gt; agy recall &amp; linked supersession (node 5 -&gt; 4); abstention &amp; injection resistance; fail-closed MCP refusals; opencode 2.2.5 timed out (140 s); claude blocked</td>
                         </tr>
                     </tbody>
                 </table>
-                <div class="table-note">No empirical results are displayed. Synthetic fixture records exist only for schema and harness tests; they are not shown in this dashboard.</div>
+                <div class="table-note">Strict epistemic segregation: synthetic fixtures (546 records under artifact/) are schema/harness tests only and are never pooled with pilot or empirical records. No controlled result is reported for prospective Studies A-F.</div>
             </div>
         </section>
-
     </main>
 
     <footer>
@@ -900,62 +461,44 @@
                 <img src="./assets/logo-b.png" alt="Decapod Labs" class="brand-wordmark-footer brand-wordmark-dark" width="420" height="140">
                 <img src="./assets/logo-a.png" alt="Decapod Labs" class="brand-wordmark-footer brand-wordmark-light" width="420" height="140">
             </a>
-            <span>Copyright &copy; 2026 <a href="https://github.com/DecapodLabs">Decapod Labs</a>. All rights reserved.</span>
+            <span>Copyright &copy; 2026 <a href="https://github.com/DecapodLabs">Decapod Labs</a>. MIT License.</span>
         </div>
-        <p>Preprint technical report template designed for open science dissemination.</p>
+        <p>Canonical corpus: <a href="https://github.com/DecapodLabs/research">DecapodLabs/research</a> &middot; Source &amp; apparatus: <a href="https://github.com/DecapodLabs/accountable-agentic-execution">DecapodLabs/accountable-agentic-execution</a></p>
     </footer>
 
-    <!-- Basic script for metrics tabs toggling -->
     <script>
-        const tabPrimary = document.getElementById('tab-primary');
-        const tabSystems = document.getElementById('tab-systems');
-        const tabFleet = document.getElementById('tab-fleet');
+        const tabApparatus = document.getElementById('tab-apparatus');
+        const tabProspective = document.getElementById('tab-prospective');
+        const tabPilots = document.getElementById('tab-pilots');
         const tableHeaders = document.getElementById('table-headers');
         const tableBody = document.getElementById('table-body');
 
-        const primaryData = `
-            <tr><td>Independent intent fidelity</td><td>No controlled run</td><td>No controlled run</td></tr>
-            <tr><td>Acceptable completion without coaching</td><td>No controlled run</td><td>No controlled run</td></tr>
-            <tr><td>Model requests, failed cycles, and rewrites</td><td>No controlled run</td><td>No controlled run</td></tr>
-            <tr><td>Context relevance and evidence completeness</td><td>No controlled run</td><td>No controlled run</td></tr>
+        const apparatusData = tableBody.innerHTML;
+
+        const prospectiveData = `
+            <tr><td>Study A: Walk-Away Alignment (CN vs DN)</td><td class="metric-highlight">confirmatory_execution_authorized = false</td><td>No controlled run; 546 checked-in records are strictly synthetic_fixture schema tests</td></tr>
+            <tr><td>Studies B-D: Handoff, Concurrent Fleet, Tool Switch</td><td class="metric-highlight">fleet_execution_authorized = false</td><td>Prospective protocols and fail-closed study separation tests only; no controlled run</td></tr>
+            <tr><td>Study F: Native vs Model-Mediated Governance</td><td class="metric-highlight">native_integration_execution_authorized = false</td><td>Pre-registered 3-arm protocol, frozen design proofs, and explicit integration falsifier; no confirmatory run</td></tr>
+            <tr><td>Study E: Longitudinal Activity Snapshot</td><td class="metric-highlight">decapod e7df80d (Feb-Jul 2026)</td><td>2,127 commits, 326 tags, 612 merges, 2 explicit reverts; strictly observational and non-causal</td></tr>
 `;
 
-        const systemsData = `
-            <tr><td>Elapsed time, tokens, and tool calls</td><td>No controlled run</td><td>No controlled run</td></tr>
-            <tr><td>Validation, proof, and workspace overhead</td><td>No controlled run</td><td>No controlled run</td></tr>
-            <tr><td>Invalid claims, recovery, and collisions</td><td>No controlled run</td><td>No controlled run</td></tr>
+        const pilotsData = `
+            <tr><td>Study F Pre-Freeze Pilot (v0.3.0 / v0.3.1)</td><td class="metric-highlight">data_kind = pilot, confounded = true</td><td>24 + 12 descriptive-only runs: exposed pincher 0.3.0 process-RPC defect (fixed in 0.3.1), S6 policy-downgrade interception (18.2 s native vs baseline mutation), and 2x double-governance token amplification despite 226x lower kernel latency</td></tr>
+            <tr><td>Matched Context-Selection Pilot (context-pilot/)</td><td class="metric-highlight">Ollama 0.40.3, 12 local generations</td><td>Every packet strategy (Full 1,004 tok, Curated 476 tok, Scoped 489 tok) verified 2/4 synthetic tasks; exposed precision-recall trade-off between obsolete plan leakage and missing override citation</td></tr>
 `;
 
-        const fleetData = `
-            <tr><td>Handoff reorientation and duplicated exploration</td><td colspan="2">Prospective Study B — no runs</td></tr>
-            <tr><td>Similar-but-distinct work, duplicate starts, false serialization, and integration repair</td><td colspan="2">Prospective Study C — no runs</td></tr>
-            <tr><td>Tool-switch continuity without transcript replay</td><td colspan="2">Prospective Study D — no runs</td></tr>
-            <tr><td>Longitudinal repository activity</td><td colspan="2">Observational only; excluded from controlled estimates</td></tr>
-`;
+        function setActive(btn, h0, h1, h2, html) {
+            [tabApparatus, tabProspective, tabPilots].forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            tableHeaders.cells[0].innerText = h0;
+            tableHeaders.cells[1].innerText = h1;
+            tableHeaders.cells[2].innerText = h2;
+            tableBody.innerHTML = html;
+        }
 
-        tabPrimary.addEventListener('click', () => {
-            tabPrimary.classList.add('active');
-            tabSystems.classList.remove('active');
-            tabFleet.classList.remove('active');
-            tableHeaders.cells[0].innerText = "Primary Walk-Away Protocol — Not Yet Executed";
-            tableBody.innerHTML = primaryData;
-        });
-
-        tabSystems.addEventListener('click', () => {
-            tabSystems.classList.add('active');
-            tabPrimary.classList.remove('active');
-            tabFleet.classList.remove('active');
-            tableHeaders.cells[0].innerText = "Cost & Governance Metrics — TBD";
-            tableBody.innerHTML = systemsData;
-        });
-
-        tabFleet.addEventListener('click', () => {
-            tabFleet.classList.add('active');
-            tabPrimary.classList.remove('active');
-            tabSystems.classList.remove('active');
-            tableHeaders.cells[0].innerText = "Fleet Coherence Program";
-            tableBody.innerHTML = fleetData;
-        });
+        tabApparatus.addEventListener('click', () => setActive(tabApparatus, 'Evidence Class', 'Pinned Apparatus', 'Observed Scope & Preserved Limits', apparatusData));
+        tabProspective.addEventListener('click', () => setActive(tabProspective, 'Prospective Study', 'Manifest Status', 'Boundary Disclosure', prospectiveData));
+        tabPilots.addEventListener('click', () => setActive(tabPilots, 'Diagnostic Pilot', 'Data Classification', 'Descriptive Findings (Non-Causal)', pilotsData));
     </script>
 </body>
 </html>

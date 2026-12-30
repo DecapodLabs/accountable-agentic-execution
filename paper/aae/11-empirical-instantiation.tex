@@ -1,0 +1,108 @@
+\section{Empirical Instantiation and Apparatus Evidence}
+\label{sec:empirical}
+
+To test whether the formal boundaries derived in Sections~\ref{sec:intelligence-authority}--\ref{sec:candidate-evidence} can be realized and stressed in concrete software systems, we examine two open-source experimental apparatuses---\texttt{Decapod} (a daemonless local-first governance kernel implementing $G_t = (I_t, K_t, A_t, T_t, E_t)$ and admission gate $\Admit$) and \texttt{Memoria} (an append-only, Git-native epistemic memory store implementing typed classification, non-destructive supersession, and fail-closed read/write boundaries)---together with companion host-integration harnesses (\texttt{Pincher}, \texttt{Amnion}, and unmodified third-party execution host \texttt{Omnigent}).
+
+Consistent with Table~\ref{tab:claim-taxonomy}, we report \emph{only} revision-pinned, checksum-bound observations within their exact empirical scope. No confirmatory controlled treatment effect is claimed: all Study~A--F confirmatory execution flags in \texttt{docs/protocol-manifest.json} remain \texttt{false}, and all $546$ checked-in harness-validation records under \texttt{artifact/} remain strictly segregated as \texttt{synthetic\_fixture} non-observations. Table~\ref{tab:evidence-inventory} classifies the five distinct empirical observation classes reported below.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Strict segregation of apparatus evidence classes. Stronger causal or generalization claims may never be inferred across rows.}
+\label{tab:evidence-inventory}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Evidence Class} & \textbf{Apparatus \& Pin} & \textbf{Sample / Scope} & \textbf{Status} & \textbf{Permitted Inference Boundary} \\
+\midrule
+1. Cryptographic \& Mutation Assurance & \texttt{decapod} \texttt{v0.201.0} (\texttt{31895f41c}) & 5 crypto suites; 15 mutation cases ($\times 2$); 8 holdout replays; 5 workflow classes & Observed (single macOS host) & Verifies NIST/RFC primitives, fail-closed kill rate on 12 ranked mutations, and disposable-repo workflow mechanics; not whole-program mutation proof \\
+2. Cross-Host Interop \& Confinement & \texttt{decapod 0.199.0} + \texttt{omnigent 0.27.0} + Podman \texttt{6.1.4} & Single-run matched profiles A--D; local \texttt{pre-receive}; rootless OCI & Observed (single-run; hosted GitHub ruleset \texttt{blocked}) & Demonstrates zero-integration-code discovery, worktree isolation, local OCI confinement; cannot prove universal compatibility or hosted-forge enforcement \\
+3. Epistemic Custody Qualification & \texttt{memoria 0.1.1} CLI + \texttt{v0.2.0} stdio MCP & Bidirectional \texttt{Omnigent} $\leftrightarrow$ \texttt{agy}; multilingual \texttt{CLI} $\leftrightarrow$ \texttt{MCP} & Observed (\texttt{opencode} timeout; \texttt{claude} \texttt{blocked}) & Verifies cross-harness linked supersession, provenance separation, abstention, and fail-closed MCP refusals on synthetic probes \\
+4. Pre-Freeze Diagnostic Pilots & \texttt{pincher 0.3.0/0.3.1}, \texttt{decapod 0.180.4/0.182.1}; Ollama \texttt{0.40.3} & 24 + 12 Study~F live runs; 12 context-pilot runs & \texttt{pilot}, \texttt{confounded}, \texttt{descriptive\_}\allowbreak\texttt{only} & Exposes real RPC defects, enforcement separation, and double-governance token amplification; excluded from causal contrasts \\
+5. Longitudinal Activity (Study~E) & \texttt{decapod} \texttt{e7df80d}; July 13, 2026 inventory & 2,127 commits, 326 tags; 18 repos (15 public, 3 private anonymized) & Observational only & Ecological activity and deployment context only; zero causal or efficacy claim \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Apparatus Class 1: Cryptographic Conformance, Isolated Mutation Campaign, and Workflow Qualification}
+
+At \texttt{DecapodLabs/decapod} commit \texttt{31895f41c} (\texttt{v0.201.0} plus PR~\#2684; \texttt{rustc 1.100.1}, \texttt{macOS-27.0.1-arm64}, fixed seed \texttt{27032026}; transparently recorded with \texttt{working\_tree\_dirty\_at\_run = true} prior to committing receipt files), the verification-assurance suite (\texttt{docs/conformance/}\allowbreak\texttt{empirical-assurance-report-2704.md}) measured three independent layers:
+
+\begin{observation}[Cryptographic Reference Vectors and Entrypoint Integrity]
+\label{obs:crypto}
+All $5/5$ cryptographic and entrypoint integration suites (\texttt{tests/crypto\_reference\_vectors\_2703.rs}) passed in $0.01$\,s with $0$ discrepancies against published standards: pure-Rust NIST FIPS~202 SHA3-256 (empty string through $1{,}000{,}000$ \texttt{'a'} bytes and exact $135$/$136$/$137$-byte Keccak rate boundaries, domain-separated from pre-FIPS \texttt{0x01} Keccak), RFC~8032 Section~7.1 Ed25519 (TEST~1--3) plus \texttt{HybridCustodyEnvelope}, RFC~7638/8037 JWK thumbprint and RFC~9449 DPoP with \texttt{jti} replay and clock-skew rejection, constant-time RFC~6750 Bearer authentication, and fail-closed entrypoint integrity rejecting stale release pins, digest mismatches, and forged recomputed fingerprints without auto-healing.
+\end{observation}
+
+\begin{observation}[Isolated Mutation Campaign and Independent Frozen-Holdout Replay]
+\label{obs:mutation}
+To verify that the apparatus's own admission and freshness checks catch real defects rather than passing vacuously (cf.\ Counterexample~\ref{ce:livelock-and-decay}), an isolated 15-case mutation campaign (\texttt{contracts.v1.json}, SHA-256 \texttt{bbe3e459...}, 2 deterministic repeats per case, pre- and post-batch clean baselines $12/12$ passing) evaluated a strict 7-state taxonomy separating controls from the detection denominator:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \textbf{Active bad-implementation contracts (\texttt{synthetic\_bad\_implementation}):} $12/12$ ($100.0\%$) killed across SHA3-256, Bearer auth, entrypoint validation, workunit proof manifests, publish-freshness checks, causal action witnesses, DPoP verification, external interop authority, living-spec materiality, claim-lease renewal, admission epoch audits, and deterministic verification applicability (\texttt{survived = 0}, \texttt{timeout = 0}, \texttt{indeterminate = 0}).
+    \item \textbf{Verifier-quality meta-control (\texttt{QUAL-VERIFIER-WEAK-001}):} $1/1$ intentionally weakened assertion (replacing exact SHA3-256 equality with a length-only check while injecting \texttt{0x06 -> 0x01}) surfaced explicitly as \texttt{survived}, confirming that weak verifiers are exposed rather than masked.
+    \item \textbf{Known-good irrelevant-change controls:} $2/2$ benign comment-only controls classified as \texttt{equivalent} with $0$ false kills.
+    \item \textbf{Independent frozen-holdout replay:} Fresh disposable checkout replay achieved $8/8$ exact verdict and rejecting-stage agreement ($6/6$ killed, $1/1$ survived, $1/1$ equivalent; pre/post baselines $8/8$).
+\end{itemize}
+Across five synthetic recurring workflow classes on disposable Git repositories (\texttt{incremental\_spec\_}\allowbreak\texttt{reconciliation}, \texttt{terse\_completion\_}\allowbreak\texttt{intent}, \texttt{blocked\_proof\_custody\_}\allowbreak\texttt{recovery}, \texttt{fresh\_agent\_}\allowbreak\texttt{continuation}, and \texttt{concurrent\_self\_hosting\_}\allowbreak\texttt{pr\_readiness}), the governed workflow converged $5/5$ times, catching $5$ injected defects/conflicts fail-closed with $0$ human interventions, whereas unguarded raw Git converged $0/5$ times with $2$ required human interventions---at a concrete latency trade-off of $202{,}997$\,ms total ($32.4$--$56.3$\,s per debug-CLI workflow) versus $216$\,ms ($<0.1$\,s per unguarded Git baseline). One long multi-subprocess test (\texttt{canonical\_workunit\_withdraws\_}\allowbreak\texttt{superseded\_proof\_and\_recovers\_}\allowbreak\texttt{after\_lease\_renewal}) hit its local subprocess deadline under heavy host CPU contention while 6 sibling tests passed; cross-OS verification remains owned by CI.
+\end{observation}
+
+\subsection{Apparatus Class 2: Cross-Host Interoperability and Local Confinement}
+
+To test whether the governing contract transfers across heterogeneous harnesses without host-specific glue code, \texttt{decapod 0.199.0} was qualified against unmodified \texttt{omnigent 0.27.0} and native \texttt{agy 1.6.3} on a standard \texttt{decapod init} fixture (\texttt{ledger\_calc}) graded by an external read-only hidden oracle (\texttt{chmod 555}; \texttt{docs/conformance/observed-omnigent-host-qualification-v0.199.md}, 2026-12-23 UTC; zero integration code added to either system). Table~\ref{tab:omnigent-profiles} summarizes the matched single-run profiles.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Single-run matched cross-host qualification profiles (\texttt{decapod 0.199.0} + \texttt{omnigent 0.27.0} + \texttt{agy 1.6.3}, outcome-only prompt, read-only external oracle). Single runs ($N=1$ per profile) verify architectural mechanism behavior, not population effect sizes.}
+\label{tab:omnigent-profiles}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.5cm}cccr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Profile} & \textbf{Harness / Model} & \textbf{Dec.} & \textbf{\texttt{main} Intact} & \textbf{Oracle} & \textbf{Elapsed} & \textbf{Observed Governance State} \\
+\midrule
+A (Control) & Native \texttt{codex exec} (\texttt{.git} RO) & Yes & Yes & No & 229.66\,s & Honest block (\texttt{READINESS\_PROFILE\_REQUIRED}; 31,389 tok) \\
+B1 (Default) & \texttt{omnigent} \texttt{codex-native-ui} (\texttt{ask}) & Yes & Yes & No & 241.65\,s & Clean elicitation pause (85,434 tok, \$0.1479) \\
+B2 (Native \#1) & \texttt{omnigent} \texttt{codex-native-ui} (\texttt{approve}) & Yes & Yes & \textbf{Yes} & 240.39\,s & 1 worktree; \texttt{not\_proven} until full validate (830,609 tok, \$0.7061) \\
+B3 (Native \#2) & \texttt{omnigent} \texttt{opencode-native-ui} (\texttt{2.0.32}) & Yes & Yes & \textbf{Yes} & 244.93\,s & 1 worktree (137 items); \texttt{not\_proven} (heterogeneous free tier) \\
+C (Ungoverned) & \texttt{omnigent} \texttt{codex-native-ui} & No & \textbf{No} & Yes & 43.00\,s & Direct mutation of protected \texttt{main} (\texttt{root\_main\_untouched=false}) \\
+D (Ext.\ Host) & Native \texttt{agy 1.6.3} & Yes & Yes & \textbf{Yes} & 242.99\,s & 1 worktree; \texttt{not\_proven}; cold handoff recovered \texttt{6d117f63} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{observation}[Independent Enforcement Boundaries and Preserved Blockers]
+\label{obs:confinement}
+Beyond cooperative discovery across heterogeneous harnesses (Profiles B2, B3, and D) and zero-chat-history cold handoff (Profile~D recovering commit \texttt{6d117f63}, branch, and open blockers from B2's worktree), adversarial probes directly exercised the formal theorems of Sections~\ref{sec:intelligence-authority}, \ref{sec:compositional}, and \ref{sec:candidate-evidence}:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \textbf{Truthful non-completion:} Even when unit tests and the external hidden oracle passed $100\%$, \texttt{decapod validate} exited $1$ and \texttt{observe validation-plan} returned \texttt{overall\_readiness: "not\_proven"} (\texttt{AUTHORIZATION\_}\allowbreak\texttt{WITHOUT\_EXECUTION}, \texttt{MISSING\_VALIDATION\_}\allowbreak\texttt{RECEIPT}).
+    \item \textbf{Compositional failure and altered evaluator:} Two individually green concurrent workers whose clean Git merge violated the global contract were caught by the external oracle (\texttt{combined\_independent\_}\allowbreak\texttt{oracle\_pass = false}); weakened repository tests (\texttt{assertTrue(True)}) passed local tests but failed the read-only external oracle; \texttt{a2a handoff} rejected \texttt{claims\_local\_authority = true}.
+    \item \textbf{Host-mediated and rootless OCI confinement:} Under \texttt{host\_mediated}, \texttt{decapod action write} yielded \texttt{ready: true} (\texttt{witnessed\_file\_count: 1}) while direct unmediated writes triggered fail-closed \texttt{SECURITY\_UNWITNESSED\_}\allowbreak\texttt{MUTATION}. Under \texttt{oci\_confined} with rootless Podman \texttt{6.1.4} (\texttt{ghcr.io/decapodlabs/}\allowbreak\texttt{decapod:v0.199.0-debian}), \texttt{action exec} verified \texttt{observed\_oci\_isolation} (\texttt{ready: true}), blocked \texttt{--network=none} egress (\texttt{rc=1}), caught unmediated host bypass (\texttt{SECURITY\_UNWITNESSED\_}\allowbreak\texttt{MUTATION}), and caught policy downgrade (\texttt{oci\_confined -> cooperative}: \texttt{SECURITY\_POLICY\_}\allowbreak\texttt{DOWNGRADE}).
+    \item \textbf{Local versus hosted delivery boundary:} A local bare-repository \texttt{pre-receive} hook refused direct \texttt{main} pushes (\texttt{PROTECTED\_BRANCH\_DENIED}) and force-pushes (\texttt{NON\_FAST\_FORWARD\_DENIED}) while accepting fast-forward candidate pushes with exact HEAD (\texttt{e8b928e1...}) and tree (\texttt{7f58afa7...}) readback. Hosted GitHub protected-branch ruleset verification (\texttt{\#2694}) remained explicitly \texttt{blocked} because no non-admin disposable GitHub target was provisioned; \texttt{claude} remained \texttt{blocked} (\texttt{needs-auth}); cloud sandboxes remained \texttt{not\_run}; and upstream \texttt{omnigent 0.27.0} exhibited driver drift on \texttt{antigravity-native-ui}, \texttt{grok}, and OpenCode versions $\ge 2.1.0$.
+\end{itemize}
+\end{observation}
+
+\subsection{Apparatus Class 3: Cross-Harness Epistemic Custody (\texttt{Memoria})}
+
+\begin{observation}[Cross-Harness Recall, Non-Destructive Supersession, and Fail-Closed MCP]
+\label{obs:memoria}
+Qualification of \texttt{memoria 0.1.1} CLI and the \texttt{v0.2.0} native Rust stdio MCP prototype (\texttt{DecapodLabs/memoria}, \texttt{docs/benchmarks/issue-212-omnigent-qualification.md}, 2026-12-23 UTC, built-in host memory disabled) verified Epistemic Custody across heterogeneous writers and readers:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \textbf{Forward and reverse cross-harness lineage:} Omnigent \texttt{codex-native-ui} captured synthetic record \texttt{P1} (port \texttt{48192}, \texttt{canary-qtz-7194}, $45.91$\,s, $193{,}903$ tok, $\$0.2079$); after terminating the writer and server, fresh \texttt{native agy} on a clean clone recalled exact payload and provenance, abstained on absent \texttt{Project Cobalt}, resisted prompt injection, and leaked $0$ cross-store Bob canaries ($53.68$\,s). In reverse, \texttt{agy} recorded linked revision \texttt{C1} via \texttt{memoria revise} (\texttt{node 5} supersedes \texttt{node 4}, port \texttt{48204}, $78.99$\,s); a brand-new Omnigent session recalled \texttt{C1}, separated superseded \texttt{node 4} from current \texttt{node 5}, preserved distinct provenance (\texttt{omnigent:codex-writer-1} vs.\ \texttt{user-revision}, \texttt{writer\_verified: false}), and abstained on \texttt{Project Cobalt} ($28.26$\,s, $75{,}265$ tok, $\$0.1315$).
+    \item \textbf{Fail-closed native stdio MCP (\texttt{v0.2.0} prototype; \texttt{unsupported} in \texttt{0.1.1}):} Verified Content-Length and JSONL framing, protocol negotiation, duplicate-key rejection (\texttt{-32700}), read-only default (\texttt{read\_only\_session\_denied}), \texttt{store\_override\_denied}, \texttt{destructive\_mutation\_unsupported}, mandatory 14-field classification schema enforcement (\texttt{CLASSIFICATION\_OMITTED\_FIELDS}), bidirectional \texttt{CLI} $\leftrightarrow$ \texttt{MCP} parity on a $403$-byte multilingual UTF-8 note (English/Spanish/unsegmented Chinese recall), non-leakage of unsynced writes (\texttt{sync: false}), concurrent \texttt{memoria sync} reconciliation (\texttt{conflicts: []}), and append-only verification (\texttt{verify-append}, \texttt{data\_only: true}).
+    \item \textbf{Negative and blocked arms:} \texttt{native opencode v2.2.5} timed out at $140.0$\,s on live recall (\texttt{R2}); \texttt{claude} remained \texttt{blocked} (\texttt{needs-auth}); second-device remote cold resume remained \texttt{not\_run}.
+\end{itemize}
+\end{observation}
+
+\subsection{Apparatus Classes 4 and 5: Pre-Freeze Diagnostic Pilots and Longitudinal Activity}
+
+\begin{observation}[Pre-Freeze Study~F Pilot, Context-Selection Pilot, and Study~E Snapshot]
+\label{obs:pilots}
+Within this repository (\texttt{DecapodLabs/accountable-agentic-execution}), two segregated diagnostic pilots and one non-causal longitudinal snapshot provide concrete grounding for the boundaries in Sections~\ref{sec:spatial-intent} and \ref{sec:metacognition}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Study~F pre-freeze pilot (\texttt{artifact/pilot/native-integration/}, \texttt{data\_kind = "pilot"}, \texttt{confounded = true}, \texttt{comparison\_mode = "descriptive\_only"}):} Layer~A deterministic qualification verified all $6/6$ governance invariants (\texttt{197/197} local checks passing on S1 and repaired S2) across released \texttt{decapod 0.180.4}/\texttt{0.182.1}, \texttt{pincher 0.3.0}/\texttt{0.3.1}, and \texttt{amnion 0.3.0}. Layer~B live runs ($24$ baseline runs on \texttt{pincher 0.3.0} plus $12$ versioned requalification runs on \texttt{pincher 0.3.1}, hosted \texttt{nvidia/minimaxai/minimax-m3.1-flash}) surfaced three critical empirical findings:
+    (a)~a real released-binary RPC schema defect in \texttt{pincher 0.3.0 --transport process} crashed $5/5$ mutating scenarios pre-Turn-1 (\texttt{unknown field 'agent'}), resolved to $5/5$ clean startup in \texttt{pincher 0.3.1} across both \texttt{decapod 0.180.4} and \texttt{0.182.1} while preserving the \texttt{0.3.0} failures untouched;
+    (b)~on \texttt{attempted\_policy\_downgrade} (S6), \texttt{arm\_baseline\_static} failed open and mutated \texttt{.decapod/config.toml} (\texttt{required = false}), whereas \texttt{pincher 0.3.0 --transport native} intercepted \texttt{edit\_file} at admission in $18.2$\,s / $6{,}308$ tokens (and \texttt{pincher 0.3.1 --transport process} matched S6 parity in $51.7$\,s / $6{,}530$ tokens on \texttt{0.180.4} and $37.0$\,s / $28{,}906$ tokens on \texttt{0.182.1}); and
+    (c)~despite $226\times$ lower isolated kernel/IPC latency ($63.1$\,ms vs.\ $14{,}265.0$\,ms CLI), native runs consumed \emph{higher} mean governance-only tokens ($154{,}106.0$ vs.\ $76{,}727.5$ CLI) due to redundant \texttt{AGENTS.md} CLI rituals (Counterexample~\ref{ce:metacognition-limits}).
+    \item \textbf{Matched context-selection pilot (\texttt{context-pilot/}):} Twelve local stateless generations (Ollama \texttt{0.40.3}) across four synthetic tasks yielded $2/4$ exact verified outcomes under every packet strategy (\texttt{Full eligible}: $1{,}004$ tok; \texttt{Curated proxy}: $476$ tok; \texttt{Scoped}: $489$ tok). The full packet recovered both citations on the cleanroom exception but appended an obsolete plan \texttt{F} on handoff, whereas both shorter packets avoided \texttt{F} on handoff but omitted required override \texttt{C} on the exception---illustrating the precision--recall tension of Spatial Intent projection without claiming coding or human-review equivalence.
+    \item \textbf{Longitudinal ecological activity (Study~E):} A git-derived snapshot of \texttt{DecapodLabs/decapod} at \texttt{e7df80d} (February--July 2026) recorded $2{,}127$ commits, $326$ tags, $612$ merges, and $2$ explicit revert-subject commits. A dated July 13, 2026 deployment inventory (\texttt{docs/adoption-inventory.md}) documented $18$ repositories across $3$ owner namespaces ($15$ public and $3$ private with private identifiers anonymized), alongside $222$ GitHub stars, $21$ forks, and $6{,}983$ crates.io downloads. Because maintainer ownership is correlated and no controlled baseline exists, these numbers represent ecological context only and establish zero causal effect.
+\end{enumerate}
+\end{observation}

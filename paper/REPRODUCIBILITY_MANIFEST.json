@@ -1,0 +1,186 @@
+{
+  "schema_version": "aae-reproducibility-manifest.v1",
+  "manuscript_title": "Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems",
+  "author": "Alex H. Raber",
+  "affiliation": "Decapod Labs",
+  "source_repository_url": "https://github.com/DecapodLabs/accountable-agentic-execution",
+  "canonical_corpus_url": "https://github.com/DecapodLabs/research",
+  "canonical_corpus_path": "studies/DL-RES-001-accountable-agentic-engineering/",
+  "base_commit_before_reconstruction": "d0ea9e060245ff4752ec494f46e1a06a7c1e90df",
+  "build_toolchain": {
+    "typesetter": "Tectonic 0.17.0",
+    "build_command": "cd paper && tectonic Accountable_Agentic_Engineering.tex",
+    "ci_latex_action": "xu-cheng/latex-action@v3 (-pdf -interaction=nonstopmode)",
+    "python_verification": "make check && python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture"
+  },
+  "apparatus_versions_cited": {
+    "decapod_assurance_report": {
+      "repo": "https://github.com/DecapodLabs/decapod",
+      "version": "v0.201.0 + PR #2684",
+      "commit": "31895f41cd11ef535c79ed912efe30031001f656",
+      "report_path": "docs/conformance/empirical-assurance-report-2704.md",
+      "contracts_sha256": "bbe3e45908a47e188d8906f296499f83c8346015703e4bd133543b8e5bf2bd26"
+    },
+    "decapod_cross_host_qualification": {
+      "repo": "https://github.com/DecapodLabs/decapod",
+      "version": "0.199.0",
+      "omnigent_version": "0.27.0",
+      "podman_version": "6.1.4",
+      "container_image": "ghcr.io/decapodlabs/decapod:v0.199.0-debian",
+      "report_path": "docs/conformance/observed-omnigent-host-qualification-v0.199.md"
+    },
+    "memoria_qualification": {
+      "repo": "https://github.com/DecapodLabs/memoria",
+      "cli_version": "0.1.1",
+      "mcp_prototype_version": "v0.2.0",
+      "report_path": "docs/benchmarks/issue-212-omnigent-qualification.md"
+    },
+    "study_f_pre_freeze_pilots": {
+      "decapod_versions": [
+        "0.180.4",
+        "0.182.1"
+      ],
+      "pincher_versions": [
+        "0.3.0",
+        "0.3.1"
+      ],
+      "amnion_version": "0.3.0",
+      "status": "descriptive_only (confounded = true; confirmatory_execution_authorized = false)"
+    },
+    "study_e_longitudinal_snapshot": {
+      "repo": "https://github.com/DecapodLabs/decapod",
+      "commit": "e7df80d8234a80c490f6fe2119a6cff32135a386",
+      "status": "observational_non_causal"
+    }
+  },
+  "artifacts": {
+    "canonical_tex": {
+      "path": "paper/Accountable_Agentic_Engineering.tex",
+      "sha256": "0a6e8454f0b450fed4eec410c39eac7d48bed8a4984cc2318ec87ab3c519c64e",
+      "bytes": 7806
+    },
+    "canonical_pdf": {
+      "path": "paper/Accountable_Agentic_Engineering.pdf",
+      "sha256": "980f8c14ea0684c9b8b40ea3de7d479840efb07a16fed7427b254cddc6d0bb05",
+      "bytes": 359514
+    },
+    "bibliography": {
+      "path": "paper/aae_references.bib",
+      "sha256": "c84ae0be23c3b0f2ec629f3118e791fbe9f728d9d0a826d7e561481f7f76a9d1",
+      "bytes": 12944
+    },
+    "abstract_md": {
+      "path": "paper/ABSTRACT.md",
+      "sha256": "4d703b4e74fdf45e5e00befc364c627aca36b154222f7124ef1bd351a8e01e51",
+      "bytes": 2997
+    },
+    "ai_disclosure": {
+      "path": "paper/AI_DISCLOSURE.json",
+      "sha256": "7a262169e6d6bd013f81d321db1dbd5874684867b47a42391924e5458564789e",
+      "bytes": 4096
+    },
+    "author_review_package": {
+      "path": "paper/AUTHOR_REVIEW_PACKAGE.md",
+      "sha256": "74ed5beef166e7c881c9ca65feeef9b88e3470dec853e427e337c0c03f79b00d",
+      "bytes": 3965
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "sha256": "b04370b2ca7b625d0d6ac973ecddc910ef57bb86fe7a08e4481de060ce5a69da",
+      "bytes": 1748
+    },
+    "citation_bib": {
+      "path": "paper/citation.bib",
+      "sha256": "dcb12490035ade63abeec9582d2f7236861cf41715ba000f749868f0e327d6b6",
+      "bytes": 638
+    },
+    "archival_v1_pdf": {
+      "path": "paper/Accountable_Agentic_Execution.pdf",
+      "sha256": "d7ef845109e2093b113f0a6ba77b544ff7f12c1cc32e452d8091a40ce354c68d",
+      "bytes": 222301
+    },
+    "archival_v1_manifest": {
+      "path": "archive/v1-accountable-agentic-execution/ARCHIVE_MANIFEST.json",
+      "sha256": "c2d370e6dcb317906110b2308316b88da6af7bfca6b114bc02394af51be05d2b",
+      "bytes": 6850
+    },
+    "sections": [
+      {
+        "path": "paper/aae/01-introduction.tex",
+        "sha256": "8b63a900c6a370169502e3196ea0b2e77984296d08a090b9e66bae57ec7bd560",
+        "bytes": 9500
+      },
+      {
+        "path": "paper/aae/02-externalization.tex",
+        "sha256": "a2f4fc5313401549d9ab04c30846c697490150e07a7e9f6651684c9d4dc8facb",
+        "bytes": 7229
+      },
+      {
+        "path": "paper/aae/03-intelligence-vs-authority.tex",
+        "sha256": "45072fd75ab7f35d88f455bdf01636651a7e9a21a7b4401370d7566a43c7c192",
+        "bytes": 9036
+      },
+      {
+        "path": "paper/aae/04-formal-model.tex",
+        "sha256": "b6a89c1596ab14447af1f0f3626c2c19285fe2c3ed1811598dfc6b0b20e71e47",
+        "bytes": 14051
+      },
+      {
+        "path": "paper/aae/05-cognitive-coherence.tex",
+        "sha256": "cb36e5fe15236aa9d3c846b90a841abe043f4ae8f1c567e58333c2b793debdf0",
+        "bytes": 9788
+      },
+      {
+        "path": "paper/aae/06-spatial-intent.tex",
+        "sha256": "5b55fdf12a83c12a18aac27179392db1a14aab200e473fea5ca31f70e722c3d4",
+        "bytes": 7940
+      },
+      {
+        "path": "paper/aae/07-externally-mediated-metacognition.tex",
+        "sha256": "9a2c66039fa62d8a7f0aa30b61d9aaef4f59b252f333d46cb12533da510b3717",
+        "bytes": 7968
+      },
+      {
+        "path": "paper/aae/08-epistemic-custody.tex",
+        "sha256": "9da26dc61d4285336fa6275835bc974c579452d7a7f59b7cddc4a535dbc6b347",
+        "bytes": 11443
+      },
+      {
+        "path": "paper/aae/09-compositional-correctness.tex",
+        "sha256": "5c51540532f0692c40b2555bdd6d61d61c104a0e51d51536be0a54af0f879ded",
+        "bytes": 7870
+      },
+      {
+        "path": "paper/aae/10-candidate-bound-evidence.tex",
+        "sha256": "2ef35dd0f004a6ac4919cbbf7cc66ed66c36e4d7a1b72facaf63bca1e462fdb6",
+        "bytes": 7828
+      },
+      {
+        "path": "paper/aae/11-empirical-instantiation.tex",
+        "sha256": "2f575e82b651c1d3c79e570e3500cabc345522fa1234427eaed220f90ff3a847",
+        "bytes": 20046
+      },
+      {
+        "path": "paper/aae/12-related-work.tex",
+        "sha256": "fbb79e76e0cdf3f3dc20f9b059db28708bcedd08dedab611614050c280e11160",
+        "bytes": 9248
+      },
+      {
+        "path": "paper/aae/13-negative-results-and-falsification.tex",
+        "sha256": "a621836472e5f6e409737015b8a593af2687f2be1d3262cf53166fb33e3157a6",
+        "bytes": 8531
+      },
+      {
+        "path": "paper/aae/14-implications-and-conclusion.tex",
+        "sha256": "d8b406c03713afa913697a881ba5ac5187fe96f6cc652db979121e32829a948e",
+        "bytes": 5505
+      }
+    ]
+  },
+  "verification_status": {
+    "latex_errors": 0,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "confirmatory_controlled_studies_executed": false
+  }
+}

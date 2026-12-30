@@ -1,0 +1,53 @@
+\section{Historical Externalization of Cognition}
+\label{sec:externalization}
+
+The thesis that durable undertakings cannot depend on the uninterrupted cognition of individual participants is not novel to artificial intelligence; it is the recurring architectural discovery of every high-consequence human discipline that survived beyond the memory of its founders. Before formalizing autonomous systems, it is instructive to examine how mature engineering and institutional domains achieved continuity of the undertaking despite participant mortality, bounded rationality, cognitive bias, and concurrent action.
+
+\subsection{External Cognitive Substrates Across Disciplines}
+
+Human institutions scaled past Dunbar-limited oral coordination by moving critical cognitive invariants out of private mental states and into structured, inspectable, rule-governed external media~\citep{hutchins1995cognition,clark1998extended}:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+    \item \textbf{Double-entry accounting.} Codified by \citet{pacioli1494summa}, double-entry bookkeeping did not make clerks smarter or more honest; it externalized conservation laws into paired debit--credit entries governed by an explicit balance invariant. Errors, omissions, and unauthorized alterations ceased to depend on an individual merchant's memory and became detectable through structural reconciliation across independent ledgers.
+    \item \textbf{Architectural blueprints and change control.} Monumental construction and aerospace engineering outlive individual draftsmen by separating design intent (drawings, tolerance envelopes, structural load equations) from site labor. Revisions are versioned, stamped with engineering authority, and reconciled against physical inspection rather than relying on verbal recall of prior conversations.
+    \item \textbf{Common-law precedent and statutory supersession.} Legal systems preserve institutional reasoning across centuries of judicial turnover through written opinions that explicitly record facts, holdings, dissenting views, and formal overrulings. Crucially, supersession does not erase historical precedent; it appends a dated, authority-bearing judgment that narrows or replaces prior scope while retaining the audit trail of why earlier decisions were reached.
+    \item \textbf{Version control and modular interfaces.} In software engineering, \citet{parnas1972criteria} demonstrated that modular boundaries exist to hide volatile design decisions behind stable interfaces, while \citet{brooks1987nosilverbullet} distinguished accidental tooling friction from the essential complexity of conceptual integrity. Content-addressed version control (Merkle commit DAGs) later externalized source history so any engineer can reconstruct the exact byte-state of a codebase at any prior commit without consulting the original author's terminal session.
+    \item \textbf{Formal specifications and replicated state machines.} Axiomatic semantics~\citep{hoare1969axiomatic}, disciplined programming~\citep{dijkstra1972humble}, and state-machine replication~\citep{lamport1978time,schneider1990statemachine} formalized what it means for state transitions to obey invariants independently of execution speed or local process failure. Reliability shifted from trusting the continuous uptime of one processor to enforcing deterministic transition rules over replicated logs.
+\end{itemize}
+
+\subsection{The Incomplete Externalization of Contemporary Software Engineering}
+
+Software engineering has externalized \emph{source code} (via Git), \emph{dependency graphs} (via lockfiles), and \emph{selected build artifacts} (via continuous integration). Yet until the arrival of autonomous agents, a vast fraction of the undertaking's governing state remained implicitly stored in human heads and informal social channels: why a particular invariant exists, which alternatives were tried and falsified, which subsystems are currently under exclusive modification, which assumptions remain unverified, and what evidence suffices to admit a change into the accepted baseline.
+
+Human engineering teams tolerated this partial externalization because human engineers possess long employment tenures, social memory, shared organizational context, and relatively slow mutation rates. Autonomous agents invert every one of those compensating properties:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Tenures shrink from years to minutes.} A coding agent may live for 30 seconds to 30 minutes before its context is discarded.
+    \item \textbf{Mutation velocity rises by orders of magnitude.} Dozens of heterogeneous agent instances can simultaneously modify overlapping modules across branches.
+    \item \textbf{Social and tacit context is absent at boot.} A freshly spawned agent starts with zero institutional memory unless governing state is explicitly resolved from the external substrate.
+    \item \textbf{Fluency masks epistemic uncertainty.} Whereas a human junior engineer hesitates visibly when ignorant of an unwritten constraint, a probabilistic generator readily synthesizes locally plausible changes that silently violate unstated invariants.
+\end{enumerate}
+
+\begin{remark}[From Memory Capacity to Transition Discipline]
+\label{rem:transition-discipline}
+Historical externalization reveals a structural invariant: durable reliability never arose from enlarging an individual actor's private working memory. Double-entry ledgers, engineering drawings, legal reporters, and Merkle DAGs succeeded because they constrained \emph{how external state may transition} and \emph{what evidence must accompany each transition}. Extending an LLM's context window from $10^5$ to $10^7$ tokens enlarges private scratchpad memory; it does not create an external governing substrate.
+\end{remark}
+
+Table~\ref{tab:historical-substrates} maps these historical externalization mechanisms onto the formal primitives required for autonomous engineering systems.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Historical cognitive externalization substrates and their structural counterparts in Accountable Agentic Engineering.}
+\label{tab:historical-substrates}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+\textbf{Domain} & \textbf{External Substrate} & \textbf{Continuity Mechanism} & \textbf{Agentic Engineering Counterpart} \\
+\midrule
+Accounting & Double-entry ledger & Conservation balance across independent accounts & Governing state $G_t$ with transition invariants \\
+Structural engineering & Stamped blueprints \& tolerances & Envelope constraints separated from site labor & Spatial Intent $(\Omega_t, \mathcal{M}_t, \mathcal{T}^{\mathrm{adm}}_t)$ \\
+Jurisprudence & Case reporters \& overrulings & Non-destructive supersession with cited authority & Epistemic Custody lattice and supersession DAG \\
+Software systems & Content-addressed Merkle DAG & Immutable byte provenance across commits & Candidate-bound evidence over exact SHAs/digests \\
+Safety engineering & Reference monitor \& hazard control~\citep{leveson2011engineering} & Independent admission gate over unsafe actions & Authority--Intelligence separation and admission $\Admit$ \\
+\bottomrule
+\end{tabularx}
+\end{table}

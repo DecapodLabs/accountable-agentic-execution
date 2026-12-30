@@ -1,0 +1,109 @@
+\section{Epistemic Custody}
+\label{sec:epistemic-custody}
+
+A durable engineering undertaking must preserve not merely what state the system currently occupies, but \emph{what is known, how it was learned, how strongly it is warranted, when it was valid, and what contradicts it}. Standard agent memory systems---flat Markdown notes, rolling chat summaries, or vector-embedding caches---collapse heterogeneous cognitive artifacts into a single undifferentiated soup of text. An unverified model guess, a stale observation from a deprecated release, a formally decided architectural invariant, and an independently verified test property all compete on equal footing under cosine similarity. When an agent retrieves an unverified guess and acts on it as settled fact, the architecture suffers \emph{epistemic rank laundering}. We eliminate this failure class structurally through \emph{Epistemic Custody}.
+
+\subsection{The Typed Epistemic Lattice and Provenance Records}
+
+\begin{definition}[Typed Epistemic Lattice]
+\label{def:epistemic-lattice}
+Define the five-level partially ordered set of warranted epistemic ranks $(\mathcal{L}, \preceq)$:
+\[
+    \texttt{Observation} \;\prec\; \texttt{Inference} \;\prec\; \texttt{Hypothesis} \;\prec\; \texttt{Authorized Decision} \;\prec\; \texttt{Verified Property},
+\]
+extended with a least element $\bot_{\mathrm{abs}}$ (\texttt{Abstained / Unknown}) and an orthogonal conflict tag $\mathrm{conflicted} \in \{0,1\}$ (indicating an unresolved active contradiction rather than erasure). Each rank carries a distinct semantic warrant:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \texttt{Observation} ($\Rank = 1$): raw empirical measurement, tool output, or repository snapshot bound to an exact capture timestamp and actor.
+    \item \texttt{Inference} ($\Rank = 2$): analytical derivation or summary computed from one or more cited lower-rank records.
+    \item \texttt{Hypothesis} ($\Rank = 3$): falsifiable causal or architectural conjecture awaiting independent empirical or formal test.
+    \item \texttt{Authorized Decision} ($\Rank = 4$): normative commitment ratified by an authorized principal $h \in H_t$ (e.g., an ADR, policy amendment, or escalation resolution).
+    \item \texttt{Verified Property} ($\Rank = 5$): machine-checkable invariant certified by an independent verifier over pinned state digests.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Epistemic Custody Record and Supersession DAG]
+\label{def:epistemic-record}
+The knowledge store $K_t = (V_t, \mathcal{E}^{\mathrm{sup}}_t, \mathcal{E}^{\mathrm{con}}_t)$ is a directed acyclic graph whose vertices $u \in V_t$ are immutable records
+\[
+    u \;=\; \bigl(\mathrm{id}_u,\, \mathrm{claim}_u,\, \ell_u \in \mathcal{L},\, \mathrm{prov}_u,\, [t^{\mathrm{start}}_u, t^{\mathrm{end}}_u],\, \mathrm{scope}_u\bigr),
+\]
+where $\mathrm{prov}_u = (\mathrm{actor}_u, \mathrm{harness}_u, \mathrm{commit}_u, \mathrm{refs}_u, \Digest(u))$ encodes cryptographic content provenance and citation lineage, $[t^{\mathrm{start}}_u, t^{\mathrm{end}}_u]$ is the explicit temporal validity window ($t^{\mathrm{end}}_u = \infty$ if open-ended), and:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Non-destructive supersession} $(u_{\mathrm{new}} \to_{\mathrm{sup}} u_{\mathrm{old}}) \in \mathcal{E}^{\mathrm{sup}}_t$ marks $u_{\mathrm{old}}$ as superseded from epoch $t^{\mathrm{start}}_{u_{\mathrm{new}}}$ onward while retaining $u_{\mathrm{old}}$ verbatim for audit and causal reconstruction.
+    \item \textbf{Contradiction preservation} $\{u_1, u_2\} \in \mathcal{E}^{\mathrm{con}}_t$ records an explicit unresolved contradiction whenever two active, overlapping-scope claims are mutually inconsistent and neither holds superior authority to supersede the other.
+    \item \textbf{Fail-closed abstention:} For any query $q$ over $K_t$, if no active non-superseded record covers $q$ within its temporal validity window, the retrieval interface returns $\bot_{\mathrm{abs}}$ rather than synthesizing an ungrounded answer; if active records covering $q$ participate in $\mathcal{E}^{\mathrm{con}}_t$, the interface returns \emph{both} conflicting records with their provenance rather than silently picking one.
+\end{enumerate}
+\end{definition}
+
+Figure~\ref{fig:epistemic-lattice} depicts the rank lattice alongside non-destructive supersession and contradiction preservation.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    font=\small\sffamily,
+    node distance=0.65cm and 1.1cm,
+    rbox/.style={draw=ink-accent, fill=box-bg, rounded corners=2pt, minimum width=3.6cm, minimum height=0.62cm, align=center, line width=0.75pt},
+    dag/.style={draw=ink-primary, fill=white, rounded corners=2pt, minimum width=3.1cm, minimum height=0.65cm, align=center, line width=0.75pt},
+    arr/.style={-{Latex[length=2.2mm]}, line width=0.75pt, color=ink-primary},
+    sarr/.style={-{Latex[length=2.2mm]}, dashed, line width=0.8pt, color=cite-indigo},
+    carr/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, dotted, line width=0.9pt, color=red!70!black}
+]
+    % Left: Rank Lattice
+    \node[rbox, fill=ink-primary!12] (L5) {\textbf{5. Verified Property} (independent $\mathcal{V}$)};
+    \node[rbox, below=0.45cm of L5] (L4) {\textbf{4. Authorized Decision} (principal $H_t$)};
+    \node[rbox, below=0.45cm of L4] (L3) {\textbf{3. Hypothesis} (falsifiable conjecture)};
+    \node[rbox, below=0.45cm of L3] (L2) {\textbf{2. Inference} (derived from cited refs)};
+    \node[rbox, below=0.45cm of L2] (L1) {\textbf{1. Observation} (raw capture + digest)};
+    \node[rbox, dashed, below=0.45cm of L1] (L0) {$\bot_{\mathrm{abs}}$ \textbf{Abstained / Unknown} (fail-closed)};
+
+    \draw[arr] (L0) -- (L1);
+    \draw[arr] (L1) -- (L2);
+    \draw[arr] (L2) -- (L3);
+    \draw[arr] (L3) -- (L4);
+    \draw[arr] (L4) -- (L5);
+
+    % Right: Supersession & Contradiction DAG
+    \node[dag, right=2.3cm of L4] (N4) {\textbf{Node 4} (\texttt{Observation})\\ \scriptsize port 48192 $\cdot$ $t_1$ (superseded)};
+    \node[dag, fill=ink-primary!8, above=0.65cm of N4] (N5) {\textbf{Node 5} (\texttt{Auth. Decision})\\ \scriptsize port 48204 $\cdot$ $t_2$ (active)};
+    \node[dag, below=1.0cm of N4] (NA) {\textbf{Claim A} (\texttt{Inference})\\ \scriptsize actor $m_1$ $\cdot$ scope $X$};
+    \node[dag, below=0.75cm of NA] (NB) {\textbf{Claim B} (\texttt{Inference})\\ \scriptsize actor $m_2$ $\cdot$ scope $X$};
+
+    \draw[sarr] (N5) -- node[right, font=\scriptsize] {\texttt{supersedes} (history kept)} (N4);
+    \draw[carr] (NA) -- node[right, font=\scriptsize] {\texttt{contradicts} (both returned)} (NB);
+
+    % Titles
+    \node[above=0.25cm of L5, font=\sffamily\bfseries\small, color=ink-primary] {(a) Epistemic Rank Lattice $(\mathcal{L}, \preceq)$};
+    \node[above=0.25cm of N5, font=\sffamily\bfseries\small, color=ink-primary] {(b) Non-Destructive Lineage DAG $K_t$};
+\end{tikzpicture}
+\caption{Epistemic Custody architecture. (a)~Typed rank hierarchy preventing unverified assertions from masquerading as authorized decisions or verified properties, with fail-closed abstention $\bot_{\mathrm{abs}}$. (b)~Append-only DAG preserving superseded records (as in the Memoria cross-harness revision \texttt{node 5 -> 4} in Section~\ref{sec:empirical}) and surfacing unresolved contradictions instead of silent overwrites.}
+\label{fig:epistemic-lattice}
+\end{figure}
+
+\subsection{Non-Amplification and Contradiction Non-Erasure}
+
+\begin{theorem}[Non-Amplification of Epistemic Rank and Contradiction Non-Erasure]
+\label{thm:epistemic-custody}
+Consider a knowledge store $K_t$ governed by admission rules enforcing:
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+    \item \textbf{Rank-promotion gating:} No operation by an agent $m \in M_t$ may insert a record at rank \texttt{Authorized Decision} without a valid principal signature from $H_t$, nor at rank \texttt{Verified Property} without an independent verifier witness $w \in E_t$;
+    \item \textbf{Citation monotonicity:} Any derived \texttt{Inference} or \texttt{Hypothesis} must explicitly list its supporting reference set $\mathrm{refs}_u \subseteq V_t$;
+    \item \textbf{Append-only revision:} Destructive delete and in-place overwrite operations are rejected fail-closed by $\Admit$.
+\end{enumerate}
+Then for every finite sequence of admitted operations:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{No rank laundering:} An autonomous agent cannot unilaterally promote an \texttt{Observation}, \texttt{Inference}, or \texttt{Hypothesis} into an \texttt{Authorized Decision} or \texttt{Verified Property}.
+    \item \textbf{Historical reconstructibility:} For every epoch $t' \le t$ and every record $u \in V_{t'}$, the exact byte payload, provenance tuple $\mathrm{prov}_u$, and supersession lineage of $u$ remain deterministically recoverable from $K_t$.
+    \item \textbf{Contradiction visibility:} Whenever two incomparable active claims $(u_1, u_2) \in \mathcal{E}^{\mathrm{con}}_t$ exist, no subsequent agent mutation can erase the conflict silently; resolving the contradiction requires an explicit superseding record citing both $u_1$ and $u_2$ at an admissible authority or verification rank.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Claim~(1) follows directly from gating rule~(i) and Definition~\ref{def:transition}: any operation $o = (m, \texttt{knowledge.record}, u, w)$ with $m \in M_t$ and $\ell_u \in \{\texttt{Authorized Decision}, \texttt{Verified Property}\}$ lacking the corresponding principal authorization or independent verifier witness yields $\Admit(G_t, o) = 0$ and is rejected to $\botval$.
+For Claim~(2), rule~(iii) ensures $V_{t'} \subseteq V_t$ and $\mathcal{E}^{\mathrm{sup}}_{t'} \subseteq \mathcal{E}^{\mathrm{sup}}_t$ with immutable vertex payloads $\Digest(u)$; hence the subgraph induced by records with $t^{\mathrm{start}}_u \le t'$ reconstructs the exact epistemic state at epoch $t'$.
+For Claim~(3), rule~(iii) prohibits deletion of $u_1, u_2$, or the conflict edge $\{u_1, u_2\} \in \mathcal{E}^{\mathrm{con}}_t$; the active query filter excludes a record only if an admitted supersession edge $(u_{\mathrm{res}} \to_{\mathrm{sup}} u_i)$ exists, which leaves both original claims and the resolving authority permanently auditable.
+\end{proof}
+
+\begin{counterexample}[The Garbage-In Provenance Trap]
+\label{ce:garbage-in}
+Theorem~\ref{thm:epistemic-custody} establishes \emph{custodial integrity}, NOT \emph{empirical truth}. Suppose a buggy sensor, a misread log file, or a hallucinating human operator records an \texttt{Observation} $u_0$: ``Firewall port 48192 is open on production host $X$,'' complete with valid actor identity, timestamp, cryptographic digest, and append-only commit history. Suppose further that port 48192 is actually closed, and a principal mistakenly ratifies an \texttt{Authorized Decision} $u_1$ citing $u_0$. Every invariant of Theorem~\ref{thm:epistemic-custody} holds perfectly: no rank was laundered, no history was erased, and cryptographic provenance verifies byte-for-byte. Yet $K_t$ now faithfully propagates a false operational premise across every cold-resuming agent until an independent empirical probe creates a superseding \texttt{Observation} or \texttt{Verified Property} falsifying $u_0$. Epistemic Custody makes errors \emph{traceable and corrigible}; it can never convert an unverified observation into truth.
+\end{counterexample}

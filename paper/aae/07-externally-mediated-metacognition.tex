@@ -1,0 +1,52 @@
+\section{Externally Mediated Metacognition}
+\label{sec:metacognition}
+
+Human engineers rarely produce correct complex systems in a single open-loop pass. Instead, they rely on externalized feedback loops---compilers, type checkers, design reviews, static analyzers, and checklists---that expose blind spots in their current mental model and redirect bounded reasoning before defects harden into production state. Autonomous language-model agents lack reliable internal calibration: their token probabilities reflect distributional plausibility over training corpora, not verified consistency with a repository's current governing state. Rather than appealing to ill-defined notions of internal ``self-awareness'' or model introspection, we formalize an architectural control loop: \emph{Externally Mediated Metacognition}.
+
+\subsection{Formalizing the External Metacognitive Loop}
+
+\begin{definition}[Externally Mediated Metacognition]
+\label{def:ext-metacognition}
+Let $\Gamma$ be an independent governance and verification interface exposing three typed read/evaluate operations over governing state $G_t$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item $\Gamma_{\mathrm{orient}}(G_t, \tau) \to \Sigma_{\mathrm{obs}}$ (pre-inference resolution of active intent, custody, unresolved obligations, and proof expectations);
+    \item $\Gamma_{\mathrm{reflect}}(G_t, \tau, q) \to (\mathrm{disp}, \Delta_{\mathrm{conflict}})$ (bounded ambiguity and policy-conflict check returning a typed disposition $\mathrm{disp} \in \{\mathrm{proceed}, \mathrm{investigate}, \mathrm{escalate}, \mathrm{blocked}\}$); and
+    \item $\Gamma_{\mathrm{check}}(G_t, c) \to (v, \Delta_{\mathrm{viol}}, r_{\mathrm{rec}})$ (independent candidate evaluation returning verdict $v \in \{\mathrm{pass}, \mathrm{fail}, \mathrm{blocked}\}$, structured violation set $\Delta_{\mathrm{viol}}$, and deterministic recovery guidance $r_{\mathrm{rec}}$).
+\end{enumerate}
+An agent $m \in M_t$ performs \emph{Externally Mediated Metacognition} over finite step budget $B \in \mathbb{N}$ when its bounded reasoning loop alternates between internal proposal generation $c^{(j)} \sim \mathcal{G}(\Sigma^{(j)})$ and external consultation $(v^{(j)}, \Delta^{(j)}_{\mathrm{viol}}, r^{(j)}_{\mathrm{rec}}) = \Gamma_{\mathrm{check}}(G_t, c^{(j)})$, updating its working context via $\Sigma^{(j+1)} = \mathrm{Update}(\Sigma^{(j)}, \Delta^{(j)}_{\mathrm{viol}}, r^{(j)}_{\mathrm{rec}})$ until either $v^{(j)} = \mathrm{pass}$, $\mathrm{disp} \in \{\mathrm{escalate}, \mathrm{blocked}\}$, or $j = B$.
+\end{definition}
+
+\begin{remark}[Strict Separation from Consciousness and Introspection]
+\label{rem:no-consciousness}
+Externally Mediated Metacognition makes \emph{zero} claim regarding phenomenal consciousness, subjective self-awareness, or faithful inspection of neural weights. It is strictly an architectural feedback controller in the sense of systems theory~\citep{leveson2011engineering}: an external deterministic oracle $\Gamma$ observes candidate artifacts and governing-state deltas from outside the model's latent space and feeds typed, machine-checkable error signals back into the model's finite input context. Metacognitive reliability therefore derives from the \emph{informativeness and independence of $\Gamma$}, not from asking the model to ``think harder'' or grade its own output.
+\end{remark}
+
+\subsection{Bounded Recovery Convergence}
+
+\begin{proposition}[Bounded Recovery Convergence Under Identifiable Diagnostic Feedback]
+\label{prop:bounded-recovery}
+Suppose a candidate $c^{(0)}$ violates a finite set of independent checkable predicates $\Delta^{(0)}_{\mathrm{viol}} \subseteq C_t$ of cardinality $k = |\Delta^{(0)}_{\mathrm{viol}}| \ge 1$. Assume that at each repair iteration $j < B$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+    \item \textbf{Diagnostic identifiability:} $\Gamma_{\mathrm{check}}(G_t, c^{(j)})$ accurately identifies all currently violated predicates $\Delta^{(j)}_{\mathrm{viol}}$ without false negatives;
+    \item \textbf{Non-regressive repair progress:} Given structured feedback $(\Delta^{(j)}_{\mathrm{viol}}, r^{(j)}_{\mathrm{rec}})$, the generator produces $c^{(j+1)}$ reducing violation cardinality strictly ($|\Delta^{(j+1)}_{\mathrm{viol}}| \le |\Delta^{(j)}_{\mathrm{viol}}| - 1$) with probability at least $q > 0$, and never increases $|\Delta_{\mathrm{viol}}|$ on admitted repair steps (monotonic rollback on regression).
+\end{enumerate}
+Then for any target failure probability $\alpha \in (0,1)$, the external metacognitive loop terminates with $v = \mathrm{pass}$ ($\Delta_{\mathrm{viol}} = \varnothing$) within budget $B$ with probability at least $1 - \alpha$ whenever $B$ satisfies the Chernoff upper bound on $k$ geometric successes, specifically $B \ge \frac{k}{q} + \frac{\sqrt{2k \ln(1/\alpha)} + \ln(1/\alpha)}{q}$, and in expectation requires at most $k/q$ external evaluation rounds. By contrast, an open-loop generator without $\Gamma_{\mathrm{check}}$ receives zero error gradient across iterations and cannot distinguish $v = \mathrm{pass}$ from $v = \mathrm{fail}$.
+\end{proposition}
+
+\begin{proof}
+Under monotonic rollback, the residual defect count $D_j = |\Delta^{(j)}_{\mathrm{viol}}|$ forms a non-increasing stochastic process starting at $D_0 = k$ with absorbing state $0$. At each iteration with $D_j > 0$, an independent trial decreases $D_j$ by at least $1$ with probability $\ge q$. Let $X_1, \dots, X_B$ be i.i.d.\ $\mathrm{Bernoulli}(q)$ variables stochastically dominated by the per-step progress indicators. The event $\{D_B > 0\}$ implies $\sum_{j=1}^B X_j \le k - 1$. The expected number of steps to accumulate $k$ successes is bounded above by $k/q$. By the multiplicative Chernoff bound for $\mu = Bq > k$,
+\[
+    \Pr\biggl[\sum_{j=1}^B X_j \le k\biggr] \;\le\; \exp\!\left(-\frac{(\mu - k)^2}{2\mu}\right).
+\]
+Solving $(\mu - k)^2 / (2\mu) \ge \ln(1/\alpha)$ yields $\mu \ge k + \ln(1/\alpha) + \sqrt{2k\ln(1/\alpha) + \ln^2(1/\alpha)}$, which is satisfied by $B \ge \frac{k}{q} + \frac{\sqrt{2k\ln(1/\alpha)} + \ln(1/\alpha)}{q}$, establishing $\Pr[D_B = 0] \ge 1 - \alpha$.
+\end{proof}
+
+\begin{counterexample}[Non-Identifiable Diagnostics, Coupled Regressions, and Double-Governance Amplification]
+\label{ce:metacognition-limits}
+Proposition~\ref{prop:bounded-recovery} fails in three concrete ways when its hypotheses are violated in real agent harnesses:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Opaque or misleading diagnostics:} If $\Gamma_{\mathrm{check}}$ returns only an unstructured exit code or a mislabeled error message, repair progress probability $q$ collapses toward zero. (Section~\ref{sec:empirical} documents an actual upstream instance: \texttt{omnigent 0.27.0} rejected OpenCode \texttt{2.2.5} and \texttt{2.5.1} against an upper bound \texttt{< 2.1.0} while reporting the misleading diagnostic \texttt{"version-too-low"}.)
+    \item \textbf{Coupled non-monotonic fixes:} When fixing predicate $c_1$ breaks predicate $c_2$ ($|\Delta^{(j+1)}_{\mathrm{viol}}| = |\Delta^{(j)}_{\mathrm{viol}}|$), the loop can oscillate indefinitely until budget exhaustion $B$ unless escalation predicate $\Pi_t$ detects cyclic repairs and halts with $\mathrm{blocked}$.
+    \item \textbf{Double-governance ritual amplification:} Even when $\Gamma$ is embedded natively into a host runtime, if static prompt files (\texttt{AGENTS.md}) simultaneously instruct the model to invoke CLI governance commands manually, the agent executes \emph{both} native and CLI metacognitive loops redundantly. In the Study~F pre-freeze pilot (Section~\ref{sec:empirical}), native embedded governance achieved $226\times$ lower isolated kernel latency ($63.1$\,ms vs.\ $14{,}265.0$\,ms) yet consumed \emph{more than double} the mean governance-only model tokens ($154{,}106.0$ vs.\ $76{,}727.5$) specifically because of redundant prompt-driven CLI rituals.
+\end{enumerate}
+\end{counterexample}

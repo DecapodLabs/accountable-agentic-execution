@@ -1,0 +1,158 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.82in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{fancyhdr}
+\usepackage{sectsty}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+\fi
+
+% Allow clean line breaks in long monospace identifiers and prevent margin overflows
+\emergencystretch=2.5em
+\newcommand{\id}[1]{\texttt{\small\detokenize{#1}}}
+\let\oldtexttt\texttt
+\renewcommand{\texttt}[1]{{\small\oldtexttt{#1}}}
+
+% Compact list defaults
+\setlist{nosep,topsep=3pt,partopsep=0pt}
+
+% Palette: restrained academic indigo and slate
+\definecolor{ink-primary}{HTML}{141E30}
+\definecolor{ink-accent}{HTML}{1E3A5F}
+\definecolor{ink-muted}{HTML}{4A5568}
+\definecolor{link-blue}{HTML}{1D4ED8}
+\definecolor{cite-indigo}{HTML}{3730A3}
+\definecolor{box-border}{HTML}{CBD5E1}
+\definecolor{box-bg}{HTML}{F8FAFC}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=link-blue,
+    citecolor=cite-indigo,
+    urlcolor=link-blue,
+    pdftitle={Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems},
+    pdfauthor={Alex H. Raber (Decapod Labs)},
+    pdfsubject={Cognitive Coherence, Epistemic Custody, Formal Governance State Machines, Autonomous Engineering Systems}
+}
+
+\allsectionsfont{\sffamily\bfseries\color{ink-primary}}
+
+% Running headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink-muted}Accountable Agentic Engineering}
+\fancyhead[R]{\footnotesize\sffamily\color{ink-muted}Cognitive Coherence in Autonomous Systems}
+\fancyfoot[C]{\footnotesize\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{13pt}
+
+% Explicit epistemic theorem environments
+\newtheoremstyle{aae-formal}
+  {6pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{ink-primary}}{.}{0.5em}{}
+\newtheoremstyle{aae-claim}
+  {6pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink-accent}}{.}{0.5em}{}
+\newtheoremstyle{aae-boundary}
+  {6pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{ink-muted}}{.}{0.5em}{}
+
+\theoremstyle{aae-formal}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{observation}{Empirical Observation}[section]
+
+\theoremstyle{aae-claim}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+\theoremstyle{aae-boundary}
+\newtheorem{counterexample}{Boundary of Validity and Counterexample}[section]
+\newtheorem{falsification}{Falsification Target}[section]
+\newtheorem{remark}{Remark}[section]
+
+% Mathematical shorthands
+\newcommand{\Gstate}{\mathcal{G}}
+\newcommand{\Op}{\mathcal{O}}
+\newcommand{\StateSpace}{\mathcal{S}}
+\newcommand{\Admit}{\operatorname{Admit}}
+\newcommand{\Coh}{\operatorname{Coh}}
+\newcommand{\Valid}{\operatorname{Valid}}
+\newcommand{\Digest}{\operatorname{Digest}}
+\newcommand{\Rank}{\operatorname{rank}}
+\newcommand{\Supp}{\operatorname{supp}}
+\newcommand{\botval}{\bot}
+
+\setcounter{tocdepth}{1}
+
+\title{\LARGE\sffamily\bfseries Accountable Agentic Engineering:\\[0.25em]
+\large Architectural Foundations of Cognitive Coherence in Autonomous Systems}
+
+\author{\textbf{Alex H. Raber}\\[0.25em]
+\sffamily Decapod Labs\\
+\texttt{alexhraber@gmail.com}}
+
+\date{\sffamily December 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Contemporary architectures for autonomous artificial intelligence treat reasoning continuity as a property of individual sessions, expanding context windows, or long-lived conversational processes. Under realistic engineering conditions---long horizons, model turnover, harness heterogeneity, and concurrent modification of shared state---session-centered continuity collapses structurally. This paper advances a contrary architectural thesis: \emph{the architecture of autonomous intelligence must be designed for continuity of the undertaking, not continuity of intelligence}.
+
+We develop a formal foundation for \emph{Accountable Agentic Engineering} grounded in a versioned governing state $G_t = (I_t, K_t, A_t, T_t, E_t)$ spanning Intent, Knowledge, Authority/Custody, Trajectory, and Evidence over a heterogeneous participant population $P_t = H_t \cup M_t$ of human principals and transient autonomous agents. We establish a strict architectural separation between generative capability and normative authority, proving why self-certification fails structurally whenever proposal and admission share a trust boundary. We formalize \emph{Cognitive Coherence} and prove its orthogonality to distributed consensus, data consistency, preference alignment, and pointwise correctness. We give operational definitions of \emph{Spatial Intent}, \emph{Externally Mediated Metacognition}, and \emph{Epistemic Custody} over a typed provenance lattice that preserves contradiction without erasing history. We prove that individually invariant-preserving candidate transformations are not closed under syntactic composition even when three-way merges succeed without textual conflict, and formalize \emph{Candidate-Bound Evidence} and continuous reconciliation, establishing why publication is an admission gate rather than initial verification.
+
+Every formal proposition is paired with an explicit \emph{Boundary of Validity and Counterexample} exhibiting the exact failure mode that appears when its hypotheses are relaxed. We instantiate and scrutinize these principles through two experimental apparatuses---\texttt{Decapod} and \texttt{Memoria}---reporting strictly scoped, version-pinned cryptographic conformance, isolated mutation assurance, cross-host interoperability, rootless container confinement, and pre-freeze diagnostic pilot observations alongside negative results, blocked boundaries, and a concrete falsification protocol. No confirmatory controlled treatment effect is claimed; the contribution is an architectural theory, its formal failure boundaries, and an auditable empirical substrate inviting independent refutation.
+\end{abstract}
+
+\vspace{0.5em}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{0.25em}
+
+\noindent\textbf{\sffamily Epistemic Classification of Claims.}
+Throughout this manuscript, claims are explicitly partitioned into four non-interchangeable categories:
+(i)~\emph{Conceptual Definitions} fixing formal vocabulary;
+(ii)~\emph{Architectural Assumptions} declaring explicit trust and environment boundaries;
+(iii)~\emph{Proved Propositions and Theorems}, each paired with a formal proof and a \emph{Boundary of Validity / Counterexample}; and
+(iv)~\emph{Empirical Observations}, scoped strictly to pinned apparatus revisions, sample sizes, and disclosed confounders.
+The July 2026 precursor technical report is preserved verbatim at \texttt{archive/v1-accountable-agentic-execution/}.
+
+\vspace{0.25em}
+\noindent\rule{\textwidth}{0.4pt}
+
+\newpage
+{\small\tableofcontents}
+\vspace{0.8em}
+
+\input{aae/01-introduction}
+\input{aae/02-externalization}
+\input{aae/03-intelligence-vs-authority}
+\input{aae/04-formal-model}
+\input{aae/05-cognitive-coherence}
+\input{aae/06-spatial-intent}
+\input{aae/07-externally-mediated-metacognition}
+\input{aae/08-epistemic-custody}
+\input{aae/09-compositional-correctness}
+\input{aae/10-candidate-bound-evidence}
+\input{aae/11-empirical-instantiation}
+\input{aae/12-related-work}
+\input{aae/13-negative-results-and-falsification}
+\input{aae/14-implications-and-conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{aae_references}
+
+\end{document}

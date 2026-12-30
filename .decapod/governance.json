@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "fbfe20b2106f8ceceb863eedd30e340774cffb7a",
+    "accepted_commit": "d0ea9e060245ff4752ec494f46e1a06a7c1e90df",
     "unresolved": {
       "claim:frozen-matching": {
         "falsifier": "An omitted or repeated cell, wrong run provenance, missing required negative or unmatched population qualifies or raises a comparison score.",
@@ -17,19 +17,19 @@
     }
   },
   "change": {
-    "id": "change_01MAWW9VKZMR0799DHRDTA2RP1",
-    "base_commit": "fbfe20b2106f8ceceb863eedd30e340774cffb7a",
+    "id": "change_01MB23KTDV429W10YXA5QQ5HRX",
+    "base_commit": "d0ea9e060245ff4752ec494f46e1a06a7c1e90df",
     "target_base": "origin/main"
   },
   "checkpoints": [
     {
-      "id": "chk-anonymize-private-refs",
-      "summary": "Anonymize private repository identifiers in public adoption inventory, landing page, paper section, and living specs while preserving exact repository counts and all 15 public links",
-      "input_digest": "sha256:41ba9fa584ac9d5361b1da472fb54225857cf4dcb337df588a32b6f22362dd01"
+      "id": "cp-aae-32-reconstruction",
+      "summary": "Reconstruct Accountable Agentic Engineering v2 manuscript, archive v1 verbatim with SHA-256 manifest, update site/CI/specs, and add deterministic verification suite (#32)",
+      "input_digest": "sha256:6c48ef0a3ff03276d07e9f9d421fee625476291889fd792129cfa05e708275f9"
     }
   ],
   "intents": {
-    "intent:change_01MAWW9VKZMR0799DHRDTA2RP1": {
+    "intent:change_01MB23KTDV429W10YXA5QQ5HRX": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -39,14 +39,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
+      "id": "intent:change_01MB23KTDV429W10YXA5QQ5HRX",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Anonymize private repository identifiers in public adoption inventory and research pages",
-      "refined_intent": "Anonymize private repository identifiers in public adoption inventory and research pages",
+      "raw_intent": "Reconstruct Accountable Agentic Engineering manuscript and archive v1 (#32)",
+      "refined_intent": "Reconstruct Accountable Agentic Engineering manuscript and archive v1 (#32)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -59,7 +59,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Anonymize private repository identifiers in public adoption inventory and research pages",
+      "intent": "Reconstruct Accountable Agentic Engineering manuscript and archive v1 (#32)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -67,60 +67,56 @@
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "System architecture, schemas, and verification scripts are unchanged by anonymizing private repository slugs in prose",
-          "reviewed_code_fingerprint": "e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915",
-          "reviewed_diff_fingerprint": "e96925e2fff23119cabb8a1f7647deb96222d1c6c7157cb3d9f551d0ea153205",
-          "spec_material_hash": "910c98f3708d43a25fd11dc2ebd77a82ae5cf040e04b06cb822a0483b68e72e9"
+          "reason": "Documented canonical v2 manuscript layer under paper/Accountable_Agentic_Engineering.tex and paper/aae/, verbatim v1 archive under archive/v1-accountable-agentic-execution/, test_aae_reconstruction.py, and updated Pages/validate CI topology.",
+          "reviewed_code_fingerprint": "4ec58193de0daa666648fbdcbb77cde3807aeccd371347de2148e4e0fd9ba613",
+          "reviewed_diff_fingerprint": "a376492f883c37a018c73cd905a65fcc323e7d1b570cd44f440a082a24727091",
+          "spec_material_hash": "a35c083e028bee887924e8ccfa755f679f9f93b3b87d9581550fe3c4b5b70628"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "CLI, schema, and script interfaces are unchanged by anonymizing private repository slugs in public documentation",
-          "reviewed_code_fingerprint": "e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915",
-          "reviewed_diff_fingerprint": "e96925e2fff23119cabb8a1f7647deb96222d1c6c7157cb3d9f551d0ea153205",
-          "spec_material_hash": "f5157bb45f75ef18f2ae039c95f4aa2ea16b8e9e86e2465604c94583ae51c74c"
+          "reason": "Added test_aae_reconstruction.py and updated validate_site.py contracts, Tectonic 0.17.0 / latex-action compilation contract for Accountable_Agentic_Engineering.tex, and Decapod 0.206.0 CI parity.",
+          "reviewed_code_fingerprint": "4ec58193de0daa666648fbdcbb77cde3807aeccd371347de2148e4e0fd9ba613",
+          "reviewed_diff_fingerprint": "a376492f883c37a018c73cd905a65fcc323e7d1b570cd44f440a082a24727091",
+          "spec_material_hash": "a077ed2fcc313a9e4d1ff52fbf756438d112beb8702628679e062b2fa2269050"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Documented public-disclosure hygiene boundary for adoption inventory across README, docs, static page, and LaTeX source",
-          "reviewed_code_fingerprint": "e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915",
-          "reviewed_diff_fingerprint": "e96925e2fff23119cabb8a1f7647deb96222d1c6c7157cb3d9f551d0ea153205",
-          "spec_material_hash": "53e14920f4d62ac657e13747aae8f2bad2410878eaa0fe971667c43dc1b99fb6"
+          "reason": "Updated deploy-pages.yml and decapod-validate.yml (v0.206.0) operational workflows to build canonical Accountable_Agentic_Engineering.pdf while preserving original v1 Accountable_Agentic_Execution.pdf verbatim.",
+          "reviewed_code_fingerprint": "4ec58193de0daa666648fbdcbb77cde3807aeccd371347de2148e4e0fd9ba613",
+          "reviewed_diff_fingerprint": "a376492f883c37a018c73cd905a65fcc323e7d1b570cd44f440a082a24727091",
+          "spec_material_hash": "15809902201bb9dd389e53b2e6dcd43be8dc4a9a0191ef257a6d096ea96d81eb"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Security boundaries and fail-closed verification guards remain unchanged; anonymizing private repository identifiers strictly reduces public metadata exposure",
-          "reviewed_code_fingerprint": "e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915",
-          "reviewed_diff_fingerprint": "e96925e2fff23119cabb8a1f7647deb96222d1c6c7157cb3d9f551d0ea153205",
-          "spec_material_hash": "44efcfff6520a53a1fc6e492a38e5451c273bf7b5e455e22b73b78261a9d43ea"
+          "reason": "Updated threat matrix for Decapod v0.206.0 CI binary SHA-256 verification and test_aae_reconstruction.py archival parity, canonical corpus URL, private-leak, and zero-U+2014 checks.",
+          "reviewed_code_fingerprint": "4ec58193de0daa666648fbdcbb77cde3807aeccd371347de2148e4e0fd9ba613",
+          "reviewed_diff_fingerprint": "a376492f883c37a018c73cd905a65fcc323e7d1b570cd44f440a082a24727091",
+          "spec_material_hash": "50eecbe2bd7a4b2f3c9120243b5d6b3ebe3be3b9743ab44c72cf1e4bbd0cd964"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Anonymize private repository identifiers in public adoption inventory and research pages",
+      "title": "Reconstruct Accountable Agentic Engineering manuscript and archive v1 (#32)",
       "todo_ids": [
-        "arch_01maww90vjjbdbma"
+        "arch_01mb23dry2ra3pwy"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798413231Z"
+      "updated_at": "1798589306Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:5f893812f36d10d4db17a31d448f7dd31ffdf573ad9971b79de81a6519527031",
+      "artifact_hash": "sha256:eb1ff571cc1a88d13ca0303426b9cb456bae4053cb60599632405dd5edd53629",
       "checks": [
         {
-          "name": "artifact-validate",
-          "status": "passed"
-        },
-        {
-          "name": "site-validate",
+          "name": "make-check",
           "status": "passed"
         },
         {
@@ -128,29 +124,29 @@
           "status": "passed"
         },
         {
-          "name": "unit-tests",
+          "name": "tectonic-compile",
           "status": "passed"
         }
       ],
-      "current_phase": "verify",
+      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
+            "intent_id": "intent:change_01MB23KTDV429W10YXA5QQ5HRX",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
+            "intent_id": "intent:change_01MB23KTDV429W10YXA5QQ5HRX",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAWW9VQ6BZ9V60H6JVSBRGYN",
+            "detail": "trajectory:branch_01MB23KTR9DMP8GA0BKCKE25RF",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
+            "intent_id": "intent:change_01MB23KTDV429W10YXA5QQ5HRX",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -159,33 +155,30 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAWW9VQ6BZ9V60H6JVSBRGYN": {
+          "branch_01MB23KTR9DMP8GA0BKCKE25RF": {
             "evidence_only": true,
-            "id": "branch_01MAWW9VQ6BZ9V60H6JVSBRGYN",
-            "intent_id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
+            "id": "branch_01MB23KTR9DMP8GA0BKCKE25RF",
+            "intent_id": "intent:change_01MB23KTDV429W10YXA5QQ5HRX",
             "steps": [
               {
-                "action": "verify",
+                "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "README.md",
+                  "docs/implementation-claim-matrix.md",
                   "docs/adoption-inventory.md",
+                  "artifact/pilot/native-integration/README.md",
+                  "context-pilot/README.md",
+                  "paper/Accountable_Agentic_Engineering.tex",
+                  "paper/Accountable_Agentic_Engineering.pdf",
+                  "paper/aae_references.bib",
+                  "archive/v1-accountable-agentic-execution/ARCHIVE_MANIFEST.json",
                   "pages/index.html",
-                  "paper/sections/05-system.tex",
-                  "artifact/scripts/validate_site.py",
-                  "README.md",
-                  "docs/adoption-inventory.md",
-                  "pages/index.html",
-                  "paper/sections/05-system.tex",
-                  ".decapod/managed/specs/INTENT.md",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  "Anonymized 3 private repository identifiers across README.md, docs/adoption-inventory.md, pages/index.html, and paper/sections/05-system.tex while preserving 15 public links, 18 total repository count, and passing all Python proof checks."
+                  "artifact/tests/test_aae_reconstruction.py"
                 ],
                 "proof_refs": [
-                  "artifact-validate",
-                  "site-validate",
-                  "study-f-dry-run",
-                  "unit-tests"
+                  "make-check",
+                  "tectonic-compile",
+                  "study-f-dry-run"
                 ],
                 "scope": [
                   "root"
@@ -199,24 +192,21 @@
       },
       "declared_commands": [],
       "destination": "pull request",
-      "evidence": [
-        "Anonymized 3 private repository identifiers across README.md, docs/adoption-inventory.md, pages/index.html, and paper/sections/05-system.tex while preserving 15 public links, 18 total repository count, and passing all Python proof checks."
-      ],
+      "evidence": [],
       "inspected_files": [
-        "README.md",
-        "artifact/scripts/validate_site.py",
+        "artifact/pilot/native-integration/README.md",
+        "context-pilot/README.md",
         "docs/adoption-inventory.md",
-        "pages/index.html",
-        "paper/sections/05-system.tex"
+        "docs/implementation-claim-matrix.md"
       ],
-      "intent_id": "intent:change_01MAWW9VKZMR0799DHRDTA2RP1",
+      "intent_id": "intent:change_01MB23KTDV429W10YXA5QQ5HRX",
       "modified_files": [
-        ".decapod/managed/specs/INTENT.md",
-        ".decapod/managed/specs/OPERATIONS.md",
-        "README.md",
-        "docs/adoption-inventory.md",
+        "archive/v1-accountable-agentic-execution/ARCHIVE_MANIFEST.json",
+        "artifact/tests/test_aae_reconstruction.py",
         "pages/index.html",
-        "paper/sections/05-system.tex"
+        "paper/Accountable_Agentic_Engineering.pdf",
+        "paper/Accountable_Agentic_Engineering.tex",
+        "paper/aae_references.bib"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -224,10 +214,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAWW9VQ6BZ9V60H6JVSBRGYN",
+      "run_id": "branch_01MB23KTR9DMP8GA0BKCKE25RF",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "arch_01maww90vjjbdbma",
+      "task_id": "arch_01mb23dry2ra3pwy",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

@@ -1,0 +1,146 @@
+{
+  "schema_version": "aae-archive-manifest.v1",
+  "archive_id": "v1-accountable-agentic-execution",
+  "original_title": "Intent, Custody, Trajectory, and Proof: Toward Accountable Execution in Agentic Software Engineering",
+  "original_author": "Alex H. Raber",
+  "original_affiliation": "Decapod Labs",
+  "original_date": "2026-07-13",
+  "original_repo": "https://github.com/DecapodLabs/accountable-agentic-execution",
+  "canonical_corpus_repo": "https://github.com/DecapodLabs/research",
+  "canonical_corpus_study_path": "studies/DL-RES-001-accountable-agentic-engineering/",
+  "source_commit_sha": "d0ea9e060245ff4752ec494f46e1a06a7c1e90df",
+  "recommended_git_tag": "archive/v1-accountable-agentic-execution",
+  "superseded_by": {
+    "title": "Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems",
+    "tex_path": "paper/Accountable_Agentic_Engineering.tex",
+    "pdf_path": "paper/Accountable_Agentic_Engineering.pdf"
+  },
+  "preserved_urls": [
+    "https://decapodlabs.github.io/accountable-agentic-execution/Accountable_Agentic_Execution.pdf",
+    "https://github.com/DecapodLabs/accountable-agentic-execution/blob/main/paper/Accountable_Agentic_Execution.pdf",
+    "https://github.com/DecapodLabs/accountable-agentic-execution/tree/main/archive/v1-accountable-agentic-execution"
+  ],
+  "file_count": 20,
+  "files": [
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/Accountable_Agentic_Execution.tex",
+      "original_path": "paper/Accountable_Agentic_Execution.tex",
+      "sha256": "a374e21eb2024e809959a08320466fbb10c3042ad94409a60cbdc3a16f5542e6",
+      "bytes": 4233
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/Accountable_Agentic_Execution.pdf",
+      "original_path": "paper/Accountable_Agentic_Execution.pdf",
+      "sha256": "d7ef845109e2093b113f0a6ba77b544ff7f12c1cc32e452d8091a40ce354c68d",
+      "bytes": 222301
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/references.bib",
+      "original_path": "paper/references.bib",
+      "sha256": "7dd5da2bfa7650cb67b27d520e65fa6e5ad6cc5d2f2bf1259ba1a953f2ed85c6",
+      "bytes": 9756
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/docs/research-claim.md",
+      "original_path": "docs/research-claim.md",
+      "sha256": "41f14ba54410c5dc48d4e1410faf85dad3abb7942dbf6d7e22bf215c3057fbba",
+      "bytes": 9105
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/docs/protocol-manifest.json",
+      "original_path": "docs/protocol-manifest.json",
+      "sha256": "a01fcde67b428a087333be18f8450ae696e5142490a4b32bc26379ed312711a4",
+      "bytes": 5308
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/docs/implementation-claim-matrix.md",
+      "original_path": "docs/implementation-claim-matrix.md",
+      "sha256": "c3a315cf27ab1e740480f31e37a8e6a89616fe566e895980f21cbd773ab044da",
+      "bytes": 16039
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/sections/01-introduction.tex",
+      "original_path": "paper/sections/01-introduction.tex",
+      "sha256": "bd2c703135aa45f39d6e16ca43767e4123b5dbe3990cfbf83a8669cdeb189505",
+      "bytes": 5591
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/sections/02-background.tex",
+      "original_path": "paper/sections/02-background.tex",
+      "sha256": "5d3051f5bc3966e70759a08d37db45c23e00d001da70e202375cb2fa7773cf38",
+      "bytes": 5018
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/sections/03-problem.tex",
+      "original_path": "paper/sections/03-problem.tex",
+      "sha256": "2d3ba55d53a721321b84c5e916e48a55e8cba73bcb3fdf66c5f629efa6c3e274",
+      "bytes": 5610
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/sections/04-model.tex",
+      "original_path": "paper/sections/04-model.tex",
+      "sha256": "f2def604889ecfc42191a4f1b0b9a0dff545b8c4451d3f7e4a044b55a69bd008",
+      "bytes": 8128
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/sections/05-system.tex",
+      "original_path": "paper/sections/05-system.tex",
+      "sha256": "dc3b43d43a120a13183aa05580b334beaa1ee299b8fe260455750444b37b373b",
+      "bytes": 10700
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/sections/05b-fleet-coherence.tex",
+      "original_path": "paper/sections/05b-fleet-coherence.tex",
+      "sha256": "c948f87317828bb80f1d1fd623974d4630304cdb94f56d283297d2d1f9d1d2aa",
+      "bytes": 5634
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/sections/06-evaluation.tex",
+      "original_path": "paper/sections/06-evaluation.tex",
+      "sha256": "f81a8bc147af639f1074d89656a097da77087e634021b57f84c1ab0674a45a82",
+      "bytes": 11962
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/sections/07-discussion.tex",
+      "original_path": "paper/sections/07-discussion.tex",
+      "sha256": "8414a98c6ec54da3e9583a706b9234428057e57be73fdb8e143dc00f3e4196cf",
+      "bytes": 7531
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/sections/08-related-work.tex",
+      "original_path": "paper/sections/08-related-work.tex",
+      "sha256": "d02984b44add29f2bb13a1b8b79f31812f94717087b7e5856313869cd3cd77ad",
+      "bytes": 8332
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/sections/08b-threats-future.tex",
+      "original_path": "paper/sections/08b-threats-future.tex",
+      "sha256": "3c5f91347dd54fcba2d7799d5ec6ea6f2de0f651cdc7e8d5112c7d2fff2b4e6f",
+      "bytes": 4919
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/sections/09-conclusion.tex",
+      "original_path": "paper/sections/09-conclusion.tex",
+      "sha256": "d8220e651a977ff9c5fea79e1bb2a802f098c29cea3372188e0ac18ccd772c0f",
+      "bytes": 3306
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/figures/.gitkeep",
+      "original_path": "paper/figures/.gitkeep",
+      "sha256": "721b02b25f06e0cb457d8e6fa9b46bfd8ddfd4b5ad369c25c0d27ec43562be32",
+      "bytes": 34
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/figures/fleet-coherence.tex",
+      "original_path": "paper/figures/fleet-coherence.tex",
+      "sha256": "ba2e3cb54f2de49ce2311f83ef323a060bfe14a4e6a1b3ac362f5601008e917d",
+      "bytes": 882
+    },
+    {
+      "archived_path": "archive/v1-accountable-agentic-execution/paper/tables/.gitkeep",
+      "original_path": "paper/tables/.gitkeep",
+      "sha256": "721b02b25f06e0cb457d8e6fa9b46bfd8ddfd4b5ad369c25c0d27ec43562be32",
+      "bytes": 34
+    }
+  ]
+}

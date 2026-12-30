@@ -1,0 +1,70 @@
+\section{Candidate-Bound Evidence, Continuous Reconciliation, and Publication as Admission}
+\label{sec:candidate-evidence}
+
+Theorem~\ref{thm:compositional-failure} exposes a decisive operational consequence: verification evidence does not attach to an agent's intent, nor to a branch name, nor even to a patch diff in isolation. Verification evidence is mathematically meaningful \emph{only} when bound cryptographically to the exact four-tuple of states under which the verifier actually executed.
+
+\subsection{Candidate-Bound Evidence and Stale-Evidence Invalidation}
+
+\begin{definition}[Candidate-Bound Verification Evidence]
+\label{def:candidate-evidence}
+An evidence receipt $e \in E_t$ produced by independent verifier $\mathcal{V}$ is a six-tuple
+\[
+    e \;=\; \bigl(h_{\mathrm{cand}},\, h_{\mathrm{base}},\, h_{\mathrm{pol}},\, h_{\mathrm{tool}},\, \mathrm{verdict},\, \sigma_{\mathcal{V}}\bigr),
+\]
+where:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item $h_{\mathrm{cand}} = \Digest(c)$ is the content-addressed digest (e.g., exact Git commit and tree SHA) of the candidate state;
+    \item $h_{\mathrm{base}} = \Digest(b)$ is the exact digest of the accepted target baseline against which $c$ is evaluated for integration;
+    \item $h_{\mathrm{pol}} = \Digest(\mathrm{Pol}_t)$ is the exact digest of the accepted governance policy and required proof profile;
+    \item $h_{\mathrm{tool}} = \Digest(\mathrm{Tool}_t)$ is the exact digest of the verifier binary, test harness, and pinned toolchain;
+    \item $\mathrm{verdict} \in \{\mathrm{passed}, \mathrm{failed}, \mathrm{partial}, \mathrm{unavailable}, \mathrm{no\_checks\_run}\}$ preserves failure distinctions without collapsing unavailable or skipped checks into pass; and
+    \item $\sigma_{\mathcal{V}}$ is the verifier's execution attestation (or cryptographic signature where an independent signing authority exists).
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Stale-Evidence Invalidation Under State, Base, Policy, or Toolchain Drift]
+\label{thm:stale-evidence}
+Assume collision resistance of $\Digest$ and let admission gate $\Admit_{\mathrm{pub}}(G_t, c, b)$ require an evidence receipt $e \in E_t$ with $\mathrm{verdict} = \mathrm{passed}$ matching the exact tuple $(h^*_{\mathrm{cand}}, h^*_{\mathrm{base}}, h^*_{\mathrm{pol}}, h^*_{\mathrm{tool}}) = (\Digest(c), \Digest(b), \Digest(\mathrm{Pol}_t), \Digest(\mathrm{Tool}_t))$. Suppose a candidate $c_1$ achieves a valid passing receipt $e_1$ against $(b_1, \mathrm{Pol}_1, \mathrm{Tool}_1)$. If \emph{any} of the following four events occurs prior to publication:
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=1pt]
+    \item a single commit or byte is amended on the candidate ($c_2 \neq c_1$),
+    \item a sibling change advances the accepted target baseline ($b_2 \neq b_1$),
+    \item a principal tightens or modifies the accepted policy ($\mathrm{Pol}_2 \neq \mathrm{Pol}_1$), or
+    \item the verifier toolchain version changes ($\mathrm{Tool}_2 \neq \mathrm{Tool}_1$),
+\end{enumerate}
+then $e_1$ is deterministically rejected by $\Admit_{\mathrm{pub}}$ (except with negligible hash-collision probability), and admission cannot succeed until a fresh verification execution produces $e_2$ bound to the exact post-drift tuple.
+\end{theorem}
+
+\begin{proof}
+Under collision resistance of $\Digest$, inequality on any component $x_2 \neq x_1$ implies $\Digest(x_2) \neq \Digest(x_1)$ except with negligible probability. Hence the four-tuple embedded in $e_1$ differs from the exact tuple queried by $\Admit_{\mathrm{pub}}$ at admission time in at least one coordinate. Because $\Admit_{\mathrm{pub}}$ checks exact coordinate-wise tuple equality alongside $\mathrm{verdict} = \mathrm{passed}$, $e_1$ fails the predicate and $\Admit_{\mathrm{pub}}$ returns $\mathrm{Deny}$ (fail-closed) until a newly executed verification witness $e_2$ attests the updated tuple.
+\end{proof}
+
+\subsection{Continuous Reconciliation and Publication as Admission}
+
+In a concurrent multi-agent environment, the accepted target baseline $b$ moves continuously as sibling workstreams land. Theorem~\ref{thm:compositional-failure} and Theorem~\ref{thm:stale-evidence} together dictate a fundamental shift in how publication is conceived.
+
+\begin{definition}[Continuous Reconciliation Loop]
+\label{def:continuous-reconcile}
+Given an active candidate $c$ verified against prior base $b_{\mathrm{old}}$ when the accepted target advances to $b_{\mathrm{new}} \neq b_{\mathrm{old}}$, \emph{Continuous Reconciliation} executes the deterministic cycle:
+\[
+    (c, b_{\mathrm{old}}) \;\xrightarrow{\;\mathrm{Rebase/Merge}(c, b_{\mathrm{new}})\;}\; c' \;\xrightarrow{\;\Gamma_{\mathrm{check}}(G_t, c', b_{\mathrm{new}})\;}\; e' \;\xrightarrow{\;\Admit_{\mathrm{pub}}(G_t, c', b_{\mathrm{new}}, e')\;}\;
+    \begin{cases}
+        \text{Fast-Forward } b_{\mathrm{new}} \leftarrow c' & \text{if } \mathrm{Admit},\\
+        \text{Repair or Escalate} & \text{otherwise.}
+    \end{cases}
+\]
+Crucially, publication is strictly \emph{fast-forward-only} (or merge-queue serialized): force-push history rewrites over shared state are prohibited because they destroy trajectory lineage (INV-4) and invalidate sibling base bindings.
+\end{definition}
+
+\begin{corollary}[Publication Is an Admission Gate, Not Initial Verification]
+\label{cor:publication-admission}
+In an autonomous engineering system with concurrent participants, opening a pull request or promoting a branch cannot serve as the point at which verification first begins, nor can a stale earlier green check authorize promotion. Publication is a \emph{strict admission gate} over the exact fast-forwardable candidate--base--policy--toolchain tuple: verification and reconciliation occur \emph{before} publication authority is granted, and any post-verification drift re-arms the gate automatically.
+\end{corollary}
+
+\begin{counterexample}[Base-Drift Livelock and Verifier-Quality Decay]
+\label{ce:livelock-and-decay}
+Theorem~\ref{thm:stale-evidence} and Definition~\ref{def:continuous-reconcile} guarantee \emph{safety} (no stale-verified or semantically broken composition lands), but introduce two well-defined operational failure modes when applied naively:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Base-drift livelock (liveness failure):} Let $T_{\mathrm{ver}}$ denote the wall-clock duration of full candidate verification and $\lambda_{\mathrm{land}}$ denote the mean rate at which concurrent candidates land onto the target baseline. Whenever $\lambda_{\mathrm{land}} \cdot T_{\mathrm{ver}} \ge 1$, the target baseline advances faster than any single candidate can complete verification: every candidate's freshly computed receipt $e_i$ is already stale by the time it reaches $\Admit_{\mathrm{pub}}$, causing infinite reconciliation livelock! Restoring liveness without sacrificing Theorem~\ref{thm:stale-evidence} requires either speculative batched merge queues, incremental support-disjoint verification (Counterexample~\ref{ce:safe-parallelism}), or bounded admission serialization.
+    \item \textbf{Verifier-quality decay (valid binding to a vacuous check):} Exact SHA binding proves that the configured checks ran on the exact right commit; it does \emph{not} prove that the checks themselves are strong enough to detect real bugs. As shown in Section~\ref{sec:empirical}, the mutation-campaign meta-control \texttt{QUAL-VERIFIER-WEAK-001} weakened a SHA3-256 test assertion to a length-only check while injecting a domain-separator bug (\texttt{0x06 -> 0x01}): the test bound cleanly to the exact candidate SHA and passed, yet the defect survived. Binding guarantees freshness and integrity; mutation testing and independent oracle design are required to bound verifier strength.
+\end{enumerate}
+\end{counterexample}
