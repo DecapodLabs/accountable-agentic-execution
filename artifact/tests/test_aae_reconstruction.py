@@ -213,6 +213,28 @@ class AAEReconstructionTests(unittest.TestCase):
         self.assertIn("Tool Connectivity", html_text)
         self.assertIn("Authorization Infrastructure", html_text)
 
+    def test_pass2_house_notation_and_empirical_separation(self) -> None:
+        tex = V2_TEX.read_text(encoding="utf-8")
+        for macro in (r"\newcommand{\Gspace}{\mathbb{G}}", r"\newcommand{\Int}{\mathsf{Int}}", r"\newcommand{\Lep}{\mathbb{L}_{\mathrm{ep}}}", r"\newcommand{\AdmitPhi}{\operatorname{Admit}_{\Phi}}"):
+            self.assertIn(macro, tex, f"missing unified house notation macro: {macro}")
+        self.assertNotIn(r"\mathcal{G}", tex)
+
+        sec9 = (ROOT / "paper" / "aae" / "09-compositional-correctness.tex").read_text(encoding="utf-8")
+        self.assertIn("difunctional", sec9.lower())
+        self.assertIn("bernstein1966analysis", sec9)
+        self.assertIn("riguet1948relations", sec9)
+
+        sec11 = (ROOT / "paper" / "aae" / "11-empirical-instantiation.tex").read_text(encoding="utf-8")
+        self.assertIn("raber2026authority", sec11)
+        self.assertNotIn("tab:omnigent-profiles", sec11)
+        self.assertNotIn("omitted required override", sec11)
+        self.assertIn("default blue-badge staff policy", sec11)
+
+        bib = (ROOT / "paper" / "aae_references.bib").read_text(encoding="utf-8")
+        self.assertIn("Wang, Jinlin and Zhang, Ceyao", bib)
+        self.assertNotIn("Zhang, Jinlin and Wang, Ceyao", bib)
+        self.assertIn("raber2026authority", bib)
+
 
 if __name__ == "__main__":
     unittest.main()

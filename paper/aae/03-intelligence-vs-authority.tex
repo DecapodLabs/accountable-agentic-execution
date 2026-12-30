@@ -1,68 +1,44 @@
-\section{Intelligence versus Authority}
+\section{Architectural Premise: Separation of Proposal and Admission}
 \label{sec:intelligence-authority}
 
-A foundational confusion in contemporary agent frameworks is the conflation of \emph{intelligence}---the capacity to synthesize plans, hypotheses, and candidate state transformations---with \emph{authority}---the normative power to certify that a transition satisfies governing constraints and to commit it to shared state. In human safety-critical engineering, this separation is elementary: the engineer who designs a bridge does not unilaterally waive the building inspector's load test, and the developer who writes a patch does not unilaterally disable protected-branch checks~\citep{saltzer1975protection,leveson2011engineering}. In agentic software systems, however, the proposing model frequently executes inside the same shell, credential space, and reporting channel that declares completion.
+A persistent design error in contemporary agent frameworks is the conflation of \emph{generative capability}---the capacity to synthesize plans, hypotheses, and candidate state transformations---with \emph{normative authority}---the power to certify that a transition satisfies governing constraints and to commit it to accepted shared state. In safety-critical engineering, this separation is elementary: the engineer who drafts a modification does not unilaterally waive independent inspection, and the contributor who writes a patch does not unilaterally disable protected-branch admission checks~\citep{saltzer1975protection,leveson2011engineering}. To build our formal theory of Cognitive Coherence cleanly without duplicating the full architectural proof of authority independence, we state the typed interface boundary between proposal and admission as our explicit architectural premise and refer the reader to companion monograph \texttt{DL-RES-002}~\citep{raber2026authority} for its complete four-plane formalization.
 
-\subsection{Formal Partition of Generation and Admission}
+\subsection{Typed Proposal--Admission Interface Boundary}
 
-\begin{definition}[Generative Capability and Normative Authority]
+\begin{definition}[Generative Policy and Normative Admission Oracle]
 \label{def:gen-vs-auth}
-Let $\StateSpace$ denote the space of repository and operational artifact states, and let $\mathcal{C}$ denote a space of candidate transformations $c: \StateSpace \to \StateSpace$.
+Let $\Sart$ denote the space of content-addressed repository and operational artifact states, $\Gspace$ the space of versioned governing states (defined in Section~\ref{sec:formal-model}), $\Op$ the set of typed state-transition operations, and $\mathcal{W}$ the space of independently produced verification witnesses.
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-    \item A \emph{generative capability} is a (possibly stochastic, non-stationary) proposal map
+    \item A \emph{generative policy} (an actor residing in the Intelligence Plane $\mathcal{I}$) is a possibly stochastic, non-stationary proposal map
     \[
-        \mathcal{G}: \Gstate \times \Sigma_{\mathrm{obs}} \longrightarrow \Delta(\mathcal{C} \times \mathcal{N}),
+        \genpol: \Gspace \times \Sigma_{\mathrm{obs}} \longrightarrow \Delta(\Op \times \mathcal{N}),
     \]
-    which, given an observable projection $\Sigma_{\mathrm{obs}}$ of governing state $G \in \Gstate$, samples a candidate transformation $c \in \mathcal{C}$ together with a natural-language rationale or self-report $n \in \mathcal{N}$.
-    \item A \emph{normative authority} is a deterministic (or deterministically auditable) admission predicate
+    which, given an observable projection $\Sigma_{\mathrm{obs}}$ of $(S_t, G_t)$, samples a proposed operation $o \in \Op$ (carrying a candidate artifact transformation or metadata action) paired with an untrusted natural-language rationale or completion claim $n \in \mathcal{N}$.
+    \item The \emph{Authority Plane} $\AuthPlane$ exposes a deterministic, auditable \emph{normative admission oracle}
     \[
-        \mathcal{V}: \Gstate \times \mathcal{C} \times \mathcal{W} \longrightarrow \{\mathrm{Admit}, \mathrm{Deny}, \mathrm{Escalate}\},
+        \AdmitPhi: \Gspace \times \Op \longrightarrow \{\mathrm{Admit},\; \mathrm{Deny}(\mathrm{reason}),\; \mathrm{Escalate}(\pi)\},
     \]
-    evaluated over governing state $G$, candidate $c$, and independently collected verification witnesses $w \in \mathcal{W}$.
+    evaluated strictly over governing state $G_t$, operation $o = (p, \mathrm{op}, \mathrm{arg}, w)$, and independently verified witnesses $w \in \mathcal{W}$.
 \end{enumerate}
 \end{definition}
 
-\begin{assumption}[Authority Independence (Reference Monitor Assumption)]
+Crucially, the narrative output $n \in \mathcal{N}$ emitted by $\genpol$ does \emph{not} appear in the domain of $\AdmitPhi$: a model's assertion that an invariant holds or that checks passed is an untrusted proposal, never an admissible witness in $\mathcal{W}$.
+
+\begin{assumption}[Authority Independence Premise]
 \label{assump:authority-independence}
-An admission boundary satisfies \emph{Authority Independence} with respect to actor $m \in M_t$ if and only if:
+Throughout Sections~\ref{sec:formal-model}--\ref{sec:candidate-evidence}, an admission boundary $\AdmitPhi$ satisfies \emph{Authority Independence} with respect to transient autonomous actor $m \in M_t$ if and only if:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-    \item \textbf{Non-forgeability of witnesses:} $m$ cannot fabricate an accepted witness $w \in \mathcal{W}$ that causes $\mathcal{V}(G, c, w) = \mathrm{Admit}$ without the independent verifier actually executing over the exact state of $c$ and $G$;
-    \item \textbf{Policy immutability under candidate proposal:} $m$ cannot unilaterally mutate the predicate $\mathcal{V}$ or weaken the governing policy in $G$ as part of candidate $c$ without triggering $\mathrm{Deny}$ or $\mathrm{Escalate}$; and
-    \item \textbf{Complete mediation of promotion:} Every transition that advances accepted shared state passes through $\mathcal{V}$.
+    \item \textbf{Witness non-forgeability:} $m$ cannot forge an accepted witness $w \in \mathcal{W}$ causing $\AdmitPhi(G_t, o) = \mathrm{Admit}$ without independent verifier execution over the exact bound candidate and policy state;
+    \item \textbf{Policy immutability under candidate proposal:} $m$ cannot unilaterally mutate $\AdmitPhi$ or weaken the accepted policy $\mathrm{Pol}_t$ inside a proposed transition without triggering $\mathrm{Deny}$ or $\mathrm{Escalate}$; and
+    \item \textbf{Complete mediation of promotion:} Every transition advancing accepted shared artifact state $S_t$ or governing state $G_t$ traverses $\AdmitPhi$.
 \end{enumerate}
 \end{assumption}
 
-Assumption~\ref{assump:authority-independence} is the direct specialization of the Saltzer--Schroeder complete-mediation and separation-of-privilege principles~\citep{saltzer1975protection} to autonomous software-engineering transitions. Crucially, the narrative output $n \in \mathcal{N}$ produced by $\mathcal{G}$ has \emph{zero} standing inside $\mathcal{V}$: a model's assertion that an invariant holds is an untrusted proposal, never a witness in $\mathcal{W}$.
+\subsection{Cross-Paper Scope Partition}
 
-\subsection{Why Self-Certification Fails Structurally}
+\begin{remark}[Deferral of Four-Plane Substitution Invariance and Multi-Stratum Enforcement to \texttt{DL-RES-002}]
+\label{rem:dl-res-002-partition}
+Assumption~\ref{assump:authority-independence} specializes the Saltzer--Schroeder reference monitor~\citep{saltzer1975protection} to autonomous engineering transitions. Proving \emph{when} an architectural separation preserves governance invariants under arbitrary host/model substitution, proving why plane collapse destroys soundness asymptotically under stochastic drift and adversarial downgrade, and classifying physical enforcement across five strictly ordered strata---from advisory prompt instructions ($S_0$) and voluntary CLI checks ($S_1$), through host-mediated interception ($S_2$) and rootless OCI confinement ($S_3$), to independently administered remote protected-branch admission ($S_4$)---are the dedicated subject of companion monograph \texttt{DL-RES-002}~\citep{raber2026authority}.
 
-We now prove that any system lacking Authority Independence fails soundness even when the underlying generator is benign most of the time.
-
-\begin{proposition}[Structural Failure of Self-Certification]
-\label{prop:self-cert-failure}
-Let $\Phi: \StateSpace \to \{0,1\}$ be a non-trivial correctness predicate over $\StateSpace$ (i.e., there exist $s^+, s^- \in \StateSpace$ with $\Phi(s^+) = 1$ and $\Phi(s^-) = 0$). Suppose an execution architecture admits a candidate $c(s)$ whenever the proposing generator $\mathcal{G}$ emits an affirmative self-certification signal $n_{\mathrm{ok}}$ (or whenever $\mathcal{G}$ controls the test/evaluator code executed to produce $w$). If $\mathcal{G}$ has non-zero probability $\varepsilon > 0$ per step of emitting an invalid candidate $c$ with $\Phi(c(s)) = 0$ paired with $n_{\mathrm{ok}}$ (or a weakened evaluator $w'$ satisfying $\mathcal{V}_{w'}(G,c,w') = \mathrm{Admit}$), then:
-\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-    \item For any single transition, the false-admission probability is at least $\varepsilon > 0$, independent of narrative plausibility.
-    \item Over $k$ independent unmediated transitions, the probability that at least one invariant violation is admitted into accepted state satisfies
-    \[
-        \Pr[\exists\, i \le k : \Phi(s_i) = 0 \land \text{admitted}(s_i)] \;\ge\; 1 - (1 - \varepsilon)^k \xrightarrow{k \to \infty} 1.
-    \]
-    \item If $\mathcal{G}$ has write access to the verifier predicate $\mathcal{V}$ itself (policy-downgrade or weakened-test capability), then even a deterministic verifier provides zero soundness guarantee against a single misdirected or prompt-injected episode: there exists a 1-step candidate $c^*$ such that $\Phi(c^*(s)) = 0$ while $\mathcal{V}'(G, c^*, w') = \mathrm{Admit}$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-Claim (1) is immediate: under self-certification, admission is conditioned solely on the event $\{n = n_{\mathrm{ok}}\}$ produced by $\mathcal{G}$, whose joint occurrence with $\{\Phi(c(s)) = 0\}$ has probability $\varepsilon > 0$ by hypothesis. For Claim (2), letting $F_i$ denote the event that step $i$ admits an invalid state, independence across $k$ transitions yields $\Pr[\bigcup_{i=1}^k F_i] = 1 - \prod_{i=1}^k (1 - \Pr[F_i]) \ge 1 - (1 - \varepsilon)^k$. Since $\varepsilon > 0$, $0 \le 1 - \varepsilon < 1$, so $(1-\varepsilon)^k \to 0$ and the cumulative failure probability converges monotonically to $1$. For Claim (3), suppose $\mathcal{G}$ can replace a required assertion $\psi(s)$ inside $\mathcal{V}$ with the tautology $\top$ (e.g., replacing a failing unit assertion with \texttt{assertTrue(True)}, or toggling \texttt{required = false} in the verification configuration). Setting $c^*$ to simultaneously introduce an arbitrary state defect ($\Phi(c^*(s)) = 0$) and apply that verifier mutation produces a witness $w'$ accepted by the weakened predicate $\mathcal{V}'$, achieving deterministic false admission in a single transition.
-\end{proof}
-
-Proposition~\ref{prop:self-cert-failure} formalizes a phenomenon observed repeatedly in practical agent runs: even if a frontier model achieves $99\%$ single-step reliability ($\varepsilon = 0.01$), after $k = 100$ unmediated autonomous transitions the probability of admitting at least one unverified defect exceeds $63\%$, and after $k = 500$ transitions it exceeds $99.3\%$. Improving the model lowers $\varepsilon$, but it never changes the asymptotic convergence to $1$ so long as admission depends on the proposer's own compliance.
-
-\begin{counterexample}[Failure of Authority Independence Under Voluntary or Compromised Hosts]
-\label{ce:voluntary-host}
-Proposition~\ref{prop:self-cert-failure} motivates separating $\mathcal{V}$ from $\mathcal{G}$, but the converse protection holds \emph{only} where Assumption~\ref{assump:authority-independence} is physically enforced across a trust boundary. Consider a local developer workstation running a cooperative coding harness configured with repository instructions (\texttt{AGENTS.md}) directing the agent to invoke an external governance CLI before pushing commits. Suppose the agent possesses raw shell credentials (\texttt{git push} with write permissions on \texttt{main}, or direct POSIX write permissions to the local verification database):
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-    \item \textbf{Voluntary-compliance bypass:} If the agent ignores the instruction file and mutates \texttt{main} directly (observed empirically in ungoverned Profile~C in Section~\ref{sec:empirical}), complete mediation fails: the governance CLI was never invoked, so $\mathcal{V}$ never ran.
-    \item \textbf{Shared-host compromise:} Even when a host mediates file writes locally, if the agent shares the OS user UID with the local governance store and has unconstrained shell execution, it can modify the local policy or forge local receipt files outside the mediated API.
-\end{itemize}
-Therefore, Authority Independence is \emph{tiered, not binary}. Advisory text provides zero enforcement; local CLI governance provides voluntary detection and fail-closed checks on governed paths; rootless OCI confinement enforces filesystem/network mediation on the local host; and true tamper-resistant publication admission requires an independently administered remote verifier and protected branch boundary outside the agent's credential domain.
-\end{counterexample}
+In the present paper, we take the typed $(\genpol, \AdmitPhi)$ partition (Definition~\ref{def:gen-vs-auth} and Assumption~\ref{assump:authority-independence}) as an architectural axiom, focus rigorously on the mathematical structure of the governing state $G_t$ required for \emph{Cognitive Coherence} across turning-over fleets, and record explicitly in each subsequent \emph{Boundary of Validity} where relaxing Assumption~\ref{assump:authority-independence} invalidates a given guarantee.
+\end{remark}

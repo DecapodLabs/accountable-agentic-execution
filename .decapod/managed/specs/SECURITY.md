@@ -37,7 +37,7 @@ flowchart LR
 | Microbenchmark efficacy overclaim | `isolated_kernel_ipc_overhead_ms` | Quarantined outside `burden_improved` falsifier calculation with mandatory non-efficacy disclaimer | `test_negative_falsifier_triggers_when_native_burden_equal_despite_faster_kernel_latency` |
 | Credential or secret leakage | Future live pilot/empirical runs & sidecar state | `.env*`, `.decapod/data/*` (`witnesses.db`, `decapod.db.pre-v1-backup`), and raw `.jsonl` logs are gitignored; private Memoria sidecar (`DecapodLabs/accountable-agentic-execution.decapod`) enforces `private_only = true` | `.gitignore` review + `decapod state status` + `decapod validate` |
 | CI validator supply-chain tampering or stale cached binary | `.github/workflows/decapod-validate.yml` | Downloads only the exact Decapod `v0.206.0` Linux release tarball verified against hardcoded `x86_64`/`aarch64` SHA-256 digests (`sha256sum -c`), keys the binary cache on runner OS/arch + `v0.206.0` + `AGENTS.md` hash, and checks `decapod system version` before running `decapod validate` | `.github/workflows/decapod-validate.yml` + `reviewed_sources_digest` in `.decapod/config.toml` |
-| Archival tampering, private identifier leakage, or disclosure drift | `archive/v1-accountable-agentic-execution/`, `paper/`, `pages/index.html`, `CITATION.cff` | Immutable SHA-256 and byte-count manifest verification for all 20 archived v1 files, byte-identical original v1 PDF preservation check, canonical corpus URL check (`DecapodLabs/research`), automated private-token leak scan, and zero-`U+2014` metadata/HTML guard | `artifact/tests/test_aae_reconstruction.py` + `artifact/scripts/validate_site.py` |
+| Archival tampering, private identifier leakage, or disclosure/citation drift | `archive/v1-accountable-agentic-execution/`, `paper/`, `pages/index.html`, `CITATION.cff` | Immutable SHA-256 and byte-count manifest verification for all 20 archived v1 files, byte-identical original v1 PDF preservation check, canonical corpus URL check (`DecapodLabs/research`), automated private-token leak scan, zero-`U+2014` metadata/HTML guard, and automated `DL-RES-002` empirical-separation and verified-bibliography integrity assertions | `artifact/tests/test_aae_reconstruction.py` + `artifact/scripts/validate_site.py` |
 
 ## Trust Boundaries
 
@@ -78,7 +78,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `fbe4264fd9b80cabeaab73a795be86e17eaa0a586b8b069b29f6fcdefd9c22eb`
+- Repository signal fingerprint: `1fa8123bedd6e9ee7d4d37f414fb4196ce6cc919d2205d99ffa4cefe0e5e07da`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `archive/` (1 files), `artifact/` (22 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

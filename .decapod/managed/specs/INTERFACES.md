@@ -16,7 +16,7 @@ The Study F CLI accepts a separately frozen `--design` and, for non-synthetic ma
 | Study separation guard | `python3 -B artifact/scripts/validate_study_separation.py --input <dir> --study-id <id> --kind <kind> --evidence-class <controlled\|observational>` | Directory of JSON records/bundles | Validated count confirmation | Non-zero exit with `fail-closed:` message if empty or any record disagrees on `(study_id, kind, evidence_class)` |
 | Study F evaluator | `python3 -B artifact/scripts/evaluate_native_integration.py --input <path> --data-kind <synthetic_fixture\|pilot\|empirical> [--output <file>] [--allow-partial-scenarios]` | Study F JSON run record(s) or `native-integration-bundle.v1` | `native-integration-report.v1` JSON on stdout (and optional `--output`) | Non-zero exit (`ValidationError`) on mixed `data_kind`, invalid arm/mechanism pairing, anti-inflation breach, hidden false success, narrated refusal substitution, undisclosed control mismatch, or missing scenario classes |
 | Static site check | `python3 -B artifact/scripts/validate_site.py` | `pages/index.html`, `pages/og-accountable-agentic-engineering.png`, and local link targets (`./Accountable_Agentic_Engineering.pdf`, `./Accountable_Agentic_Execution.pdf`, `./assets/*`) | Validated HTML ids and links count | Non-zero exit if synthetic/pre-results disclosures are removed, legacy synthetic metrics reappear, disallowed `U+2014` characters appear, required Open Graph / Twitter Card tags or preview PNG are missing, or local links break |
-| Reconstruction & archive verifier | `python3 -B -m unittest artifact/tests/test_aae_reconstruction.py` | `archive/v1-accountable-agentic-execution/`, `paper/*`, `CITATION.cff`, `pages/index.html`, `pages/og-accountable-agentic-engineering.png` | 8 deterministic test assertions | Non-zero exit on SHA-256/byte drift in v1 archive, modified v1 PDF, invalid v2 PDF/manifests, canonical corpus URL mismatch, private leak token, `U+2014` in metadata/HTML, invalid `1200x630` OG PNG or missing OG/Twitter tags, or missing discipline demarcation |
+| Reconstruction & archive verifier | `python3 -B -m unittest artifact/tests/test_aae_reconstruction.py` | `archive/v1-accountable-agentic-execution/`, `paper/*`, `CITATION.cff`, `pages/index.html`, `pages/og-accountable-agentic-engineering.png` | 9 deterministic test assertions | Non-zero exit on SHA-256/byte drift in v1 archive, modified v1 PDF, invalid v2 PDF/manifests, canonical corpus URL mismatch, private leak token, `U+2014` in metadata/HTML, invalid `1200x630` OG PNG or missing OG/Twitter tags, missing discipline demarcation, or house-notation / `DL-RES-002` separation regressions |
 
 ## Study F Data Contracts
 
@@ -94,7 +94,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `fbe4264fd9b80cabeaab73a795be86e17eaa0a586b8b069b29f6fcdefd9c22eb`
+- Repository signal fingerprint: `1fa8123bedd6e9ee7d4d37f414fb4196ce6cc919d2205d99ffa4cefe0e5e07da`
 - Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `archive/` (1 files), `artifact/` (22 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

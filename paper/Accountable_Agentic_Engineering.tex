@@ -22,7 +22,7 @@
 \emergencystretch=2.5em
 \newcommand{\id}[1]{\texttt{\small\detokenize{#1}}}
 \let\oldtexttt\texttt
-\renewcommand{\texttt}[1]{{\small\oldtexttt{#1}}}
+\renewcommand{\texttt}[1]{\ifmmode\text{\small\oldtexttt{#1}}\else{\small\oldtexttt{#1}}\fi}
 
 % Compact list defaults
 \setlist{nosep,topsep=3pt,partopsep=0pt}
@@ -75,6 +75,7 @@
 \theoremstyle{aae-claim}
 \newtheorem{proposition}{Proposition}[section]
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
 \newtheorem{corollary}{Corollary}[section]
 
 \theoremstyle{aae-boundary}
@@ -82,17 +83,27 @@
 \newtheorem{falsification}{Falsification Target}[section]
 \newtheorem{remark}{Remark}[section]
 
-% Mathematical shorthands
-\newcommand{\Gstate}{\mathcal{G}}
+% Unified Decapod Labs house notation (collision-free across DL-RES-001 and DL-RES-002)
+\newcommand{\Gspace}{\mathbb{G}}
+\newcommand{\Int}{\mathsf{Int}}
+\newcommand{\Sart}{\Sigma_{\mathrm{art}}}
+\newcommand{\Lep}{\mathbb{L}_{\mathrm{ep}}}
+\newcommand{\Eesc}{\mathcal{E}_{\mathrm{esc}}}
+\newcommand{\Eesct}{\mathcal{E}_{\mathrm{esc}, t}}
 \newcommand{\Op}{\mathcal{O}}
-\newcommand{\StateSpace}{\mathcal{S}}
-\newcommand{\Admit}{\operatorname{Admit}}
+\newcommand{\genpol}{\pi_{\mathcal{I}}}
+\newcommand{\AuthPlane}{\Phi}
+\newcommand{\AdmitPhi}{\operatorname{Admit}_{\Phi}}
 \newcommand{\Coh}{\operatorname{Coh}}
 \newcommand{\Valid}{\operatorname{Valid}}
 \newcommand{\Digest}{\operatorname{Digest}}
-\newcommand{\Rank}{\operatorname{rank}}
 \newcommand{\Supp}{\operatorname{supp}}
-\newcommand{\botval}{\bot}
+\newcommand{\tid}{\mathrm{tid}}
+\newcommand{\texp}{t_{\mathrm{exp}}}
+\newcommand{\sigV}{\mathrm{sig}_{\mathcal{V}}}
+\newcommand{\rE}{r_E}
+\newcommand{\ep}{\mathrm{ep}}
+\newcommand{\ws}{\mathrm{ws}}
 
 \setcounter{tocdepth}{1}
 
@@ -113,9 +124,9 @@
 \begin{abstract}
 \noindent Contemporary architectures for autonomous artificial intelligence treat reasoning continuity as a property of individual sessions, expanding context windows, or long-lived conversational processes. Under realistic engineering conditions---long horizons, model turnover, harness heterogeneity, and concurrent modification of shared state---session-centered continuity collapses structurally. This paper establishes the architectural foundations of a distinct discipline---the \emph{computational organization of intelligence}---built on a contrary thesis: \emph{the architecture of autonomous intelligence must be designed for continuity of the undertaking, not continuity of intelligence}.
 
-We explicitly demarcate the computational organization of intelligence (externally mediated metacognition, epistemic custody, independent governance, candidate-bound verification, and cognitive coherence across distributed fleets of autonomous cognition) from three adjacent infrastructure layers routinely conflated with it: agent orchestration, tool connectivity, and authorization infrastructure. Grounding the discipline formally, we define a versioned governing state $G_t = (I_t, K_t, A_t, T_t, E_t)$ spanning Intent, Knowledge, Authority/Custody, Trajectory, and Evidence over a heterogeneous turning-over participant population $P_t = H_t \cup M_t$. We separate generative capability from normative authority, proving why self-certification fails structurally whenever proposal and admission share a trust boundary; formalize \emph{Cognitive Coherence} and prove its orthogonality to distributed consensus, data consistency, preference alignment, and pointwise correctness; and operationalize \emph{Spatial Intent}, \emph{Externally Mediated Metacognition}, and \emph{Epistemic Custody} over a typed provenance lattice that preserves contradiction without erasing history. We prove that individually invariant-preserving candidate transformations fail compositional closure even under conflict-free three-way merges, and formalize \emph{Candidate-Bound Evidence} and continuous reconciliation, establishing why publication is an admission gate rather than initial verification.
+We explicitly demarcate the computational organization of intelligence (externally mediated metacognition, epistemic custody, independent governance, candidate-bound verification, and cognitive coherence across distributed fleets of autonomous cognition) from three adjacent infrastructure layers routinely conflated with it: agent orchestration, tool connectivity, and authorization infrastructure. Taking the typed separation between generative proposal ($\genpol$) and normative admission ($\AdmitPhi$) as our architectural premise (with four-plane substitution invariance and multi-stratum physical enforcement developed in companion monograph \texttt{DL-RES-002}), we formalize a coupled small-step operational semantics over artifact state $S_t \in \Sart$ and versioned governing state $G_t = (\Int_t, K_t, A_t, T_t, E_t) \in \Gspace$ across turning-over participant populations $P_t = H_t \cup M_t$. We prove five-component state minimality under total actor turnover; establish two-way logical independence between \emph{Cognitive Coherence} and distributed consensus, strong data consistency, value alignment, and pointwise correctness; prove NP-hardness, bounded-support tractability, and an inverted-U optimal context budget for \emph{Spatial Intent} projection; formalize \emph{Externally Mediated Metacognition} in the CEGIS/OGIS lineage, characterizing acyclic convergence versus 2-cycle oscillation and dual-controller token amplification; prove an AGM-consistency versus audit-custody impossibility and least-fixed-point derivation warrant bound over a two-dimensional \emph{Epistemic Custody} bilattice $\Lep$; establish an exact necessary-and-sufficient characterization of syntactic three-way merge closure via Riguet difunctionality; and prove an optimistic reconciliation throughput ceiling, slow-job starvation, and optimal speculative batch size for \emph{Candidate-Bound Evidence}.
 
-Every formal proposition is paired with an explicit \emph{Boundary of Validity and Counterexample} exhibiting the exact failure mode that appears when its hypotheses are relaxed. We ground these architectural principles in accumulated, version-pinned empirical evidence from two open-source experimental apparatuses---\texttt{Decapod} and \texttt{Memoria}---reporting cryptographic conformance, isolated mutation assurance, cross-host interoperability, rootless container confinement, and pre-freeze diagnostic pilots alongside negative results, blocked boundaries, and a concrete falsification protocol. No confirmatory controlled treatment effect is claimed; our aim is to establish the rigorous architectural foundations of the discipline and expose them to independent refutation.
+Every formal theorem is paired with an explicit \emph{Boundary of Validity and Counterexample}. We ground these principles in version-pinned apparatus evidence from \texttt{Decapod}, \texttt{Memoria}, and pre-freeze diagnostic pilots---preserving every negative result, confounder, and falsification target without claiming confirmatory controlled treatment effects.
 \end{abstract}
 
 \vspace{0.5em}
@@ -126,7 +137,7 @@ Every formal proposition is paired with an explicit \emph{Boundary of Validity a
 Throughout this manuscript, claims are explicitly partitioned into four non-interchangeable categories:
 (i)~\emph{Conceptual Definitions} fixing formal vocabulary;
 (ii)~\emph{Architectural Assumptions} declaring explicit trust and environment boundaries;
-(iii)~\emph{Proved Propositions and Theorems}, each paired with a formal proof and a \emph{Boundary of Validity / Counterexample}; and
+(iii)~\emph{Proved Lemmas, Propositions, and Theorems}, each paired with a formal proof and a \emph{Boundary of Validity / Counterexample}; and
 (iv)~\emph{Empirical Observations}, scoped strictly to pinned apparatus revisions, sample sizes, and disclosed confounders.
 The July 2026 precursor technical report is preserved verbatim at \texttt{archive/v1-accountable-agentic-execution/}.
 
