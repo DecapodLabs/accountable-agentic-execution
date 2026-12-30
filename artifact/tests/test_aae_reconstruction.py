@@ -96,6 +96,9 @@ class AAEReconstructionTests(unittest.TestCase):
 
         section_files = sorted((ROOT / "paper" / "aae").glob("*.tex"))
         self.assertEqual(len(section_files), 14, "expected 14 modular section files under paper/aae/")
+        pages_v2_pdf = ROOT / "pages" / "Accountable_Agentic_Engineering.pdf"
+        self.assertTrue(pages_v2_pdf.exists(), "missing pages/Accountable_Agentic_Engineering.pdf")
+        self.assertEqual(pages_v2_pdf.read_bytes(), pdf_bytes, "pages/ and paper/ canonical PDFs must match byte-for-byte")
 
     def test_publication_metadata_and_manifests(self) -> None:
         # Ensure AI disclosure boilerplate has been completely removed

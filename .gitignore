@@ -8,6 +8,7 @@
 *.pdf
 !paper/Accountable_Agentic_Engineering.pdf
 !paper/Accountable_Agentic_Execution.pdf
+!pages/Accountable_Agentic_Engineering.pdf
 !archive/v1-accountable-agentic-execution/paper/Accountable_Agentic_Execution.pdf
 *.bbl
 *.blg
