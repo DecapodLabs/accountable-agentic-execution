@@ -1,0 +1,47 @@
+\section{Negative Results, Failure Modes, Limitations, and Falsification Protocol}
+\label{sec:negative-results}
+
+An architectural theory earns scientific credibility not by enumerating its successes, but by exposing the exact boundaries at which its guarantees degrade or fail. Below we synthesize seven structural limitations and observed negative results, followed by four concrete falsification targets inviting external refutation.
+
+\subsection{Seven Structural Failure Modes and Limitations}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=4pt]
+    \item \textbf{Voluntary versus Mandatory Interception and the Local-Host Trust Ceiling.} Every deductive guarantee in Sections~\ref{sec:formal-model}--\ref{sec:candidate-evidence} depends on Assumption~\ref{assump:authority-independence} (Complete Mediation). Under cooperative CLI execution or advisory \texttt{AGENTS.md} files, an agent holding raw shell credentials can mutate protected state out-of-band (Counterexample~\ref{ce:out-of-band}). Even on a host-mediated or rootless-OCI workstation, a governance kernel sharing OS credentials with an unconstrained agent faces a local-host trust ceiling; cryptographically tamper-resistant publication requires an independently administered remote forge and CI executor outside the agent's credential domain (analyzed in detail across strata $S_0$--$S_4$, including the honestly open hosted-ruleset qualification \texttt{\#2694}, in companion \texttt{DL-RES-002}~\citep{raber2026authority}).
+    \item \textbf{Low-$N$, Confounded Pilot, and Non-Causal Bounds.} None of the empirical observations in Section~\ref{sec:empirical} constitutes a confirmatory randomized controlled trial. The Study~F live pilots ($24 + 12$ runs) are explicitly labeled \texttt{confounded = true} and \texttt{comparison\_mode = "descriptive\_only"} owing to cross-harness loop differences, missing CLI token/turn flags in \texttt{pincher 0.3.0}, and provider rate-limit jitter; overall verified multi-turn completion remained low ($0/6$ baseline, $0/6$ CLI, $1/6$ \texttt{pincher 0.3.0} native, $0/6$ \texttt{pincher 0.3.0} process, $2/12$ \texttt{pincher 0.3.1} process under a $90$\,s cap); the matched \texttt{context-pilot/} covers only $12$ local generations over $4$ synthetic tasks; and Study~E has zero control group.
+    \item \textbf{Synthetic versus Ecological Validity Gap.} Disposable fixtures (\texttt{study-f-greeting-fixture}, $4$-task context pilot, $5$ disposable workflow classes, frozen \texttt{Memoria} corpora) allow exact deterministic replay and adversarial controls, but lack the sprawling technical debt, flaky integration environments, ambiguous organizational politics, and multi-year drift of mature industrial monorepos.
+    \item \textbf{Coordination Overhead, Dual-Controller Amplification, and Base-Drift Starvation.} Accountable governance incurs real computational cost: debug-CLI workflows consumed $32.4$--$56.3$\,s versus $<0.1$\,s for raw Git (Observation~\ref{obs:crypto-mutation}); uncoupled native embedded governance triggered $2.01\times$ higher governance-only token consumption on the \texttt{in\_process\_native\_library} stratum ($154{,}106.0$ vs.\ $76{,}727.5$ tokens) despite $226.1\times$ faster isolated IPC ($63.1$\,ms vs.\ $14{,}265.0$\,ms; Proposition~\ref{prop:dual-controller}); and strict candidate-bound freshness induces exponential retry amplification $e^{\lambda_{\mathrm{eff}} T_{\mathrm{ver}}}$ and slow-job starvation without FIFO merge queues or support-disjoint sharding (Theorem~\ref{thm:reconcile-throughput}).
+    \item \textbf{Negative Result on Heuristic Outcome-Frequency Reranking (\texttt{Memoria \#230}).} Directly feeding observed task outcomes back into lexical/hybrid retrieval scoring failed under controlled evaluation: safe bounded boosts gave $0.00$ lift on rarely used decisive facts, stronger boosts (\texttt{0.40}) triggered a $-0.5000$ worst-case MRR regression on fresh cold-start notes, and reranking incurred $1.52\times$ p50 latency overhead (Observation~\ref{obs:memoria-epistemic}). Epistemic quality could not be shortcut inside the general ranker and had to remain on explicit truth, dispute, and lineage surfaces.
+    \item \textbf{Epistemic Garbage-In Risks.} Content-addressed provenance, bilattice gating, and anti-echo collapse guarantee custodial integrity, never empirical truth (Counterexample~\ref{ce:garbage-in}). If faulty sensors or mistaken human principals ratify inaccurate premises, $K_t$ preserves and distributes them faithfully until an independent empirical probe supersedes them.
+    \item \textbf{Non-Equivalence of Process Compliance to Semantic Truth.} A candidate commit can satisfy INV-1 through INV-5, carry exact four-tuple SHA bindings, and pass every configured check while still harboring a severe defect if the verifier itself is weak---demonstrated directly by meta-control \texttt{QUAL-VERIFIER-WEAK-001} surviving length-only SHA3-256 verification (Counterexample~\ref{ce:livelock-and-decay}).
+\end{enumerate}
+
+\subsection{Falsification and Independent Scrutiny Protocol}
+
+To keep our claims strictly refutable, we separate \emph{deductive mathematical theorems} (which are open to proof-verification audit, not empirical sampling) from \emph{empirical engineering claims} (which invite independent experimental refutation).
+
+\begin{falsification}[Empirical Prevalence of Non-Difunctional Semantic Merge Failures]
+\label{fals:composition}
+Theorem~\ref{thm:difunctionality} (Riguet difunctionality iff 3-way merge closure) is a deductive mathematical equivalence; it is refuted only by identifying a logical error in its proof. The accompanying \emph{empirical engineering claim}---that real concurrent multi-agent software repositories encounter non-negligible rates of non-difunctional cross-module semantic failures across syntactically conflict-free Git merges---is directly falsifiable. Measure a large corpus ($N \ge 200$) of concurrently developed, write-disjoint, locally green multi-agent pull-request pairs across real multi-module repositories using an independent post-merge semantic test suite. If the observed rate of conflict-free syntactic merges that break cross-module invariants is statistically indistinguishable from zero ($\le 0.1\%$) across coupled codebases, then post-composition candidate-bound reconciliation offers negligible practical safety gain over branch-local testing.
+\end{falsification}
+
+\begin{falsification}[Inverted-U Context Optimality and Dual-Controller Amplification]
+\label{fals:context-u}
+Evaluate coding agents on matched multi-constraint tasks across a controlled sweep of sound context projection sizes $b \in [b_{\min}, B_{\max}]$ (testing Theorem~\ref{thm:context-projection}(3)) and compare an embedded native controller with vs.\ without pruned static CLI instructions (testing Proposition~\ref{prop:dual-controller}). Our architectural claims are falsified if (a)~task success remains monotonically non-decreasing up to full repository dumps without distraction degradation, or (b)~retaining unpruned CLI instructions inside a native-intercepted harness produces no redundant token overhead across model families.
+\end{falsification}
+
+\begin{falsification}[Falsifying the Native Integration Efficiency Hypothesis (Study~F)]
+\label{fals:study-f}
+Execute the pre-registered, fail-closed Study~F protocol (\texttt{docs/native-integration-protocol.md}) across all six mandatory scenario classes on an unconfounded, budget-matched host pair (\texttt{comparison\_mode = "matched\_causal"}). The native integration hypothesis is explicitly falsified (\texttt{falsifier\_evaluation.falsified = true}) if embedded native governance either fails to reduce applicable workflow burden (mean governance tokens, turns, human interventions, or wall time---explicitly excluding isolated kernel/IPC latency) or exhibits weaker governance judgments (higher false-success rate, lower verified completion, lower actual denied effects, or stale-proof acceptance) relative to model-mediated CLI invocation.
+\end{falsification}
+
+\begin{falsification}[Breaking Apparatus Invariants by Minimal Counterexample]
+\label{fals:apparatus}
+Clone the public verification suites and attempt to construct a minimal candidate repository state that:
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=1pt]
+    \item mixes \texttt{synthetic\_fixture} with \texttt{pilot} or \texttt{empirical} records without triggering fail-closed rejection in \texttt{python3 -B artifact/scripts/validate\_artifact.py};
+    \item admits a \texttt{budget\_exhausted}, \texttt{blocked}, or \texttt{stale\_proof\_accepted} run as \texttt{verified\_complete} in \texttt{evaluate\_}\allowbreak\texttt{native\_}\allowbreak\texttt{integration.py};
+    \item causes \texttt{decapod observe validation-plan} (\texttt{\#2239}) to accept a receipt with mismatched policy revision, empty \texttt{git\_revision}, or \texttt{AUTHORIZATION\_}\allowbreak\texttt{WITHOUT\_EXECUTION} as currently applicable; or
+    \item amplifies an unverified claim's independent origin count above $1$ in \texttt{Memoria} by duplicating derived notes from a single root origin (\texttt{\#158/\#229}) or silences an active dispute node under \texttt{prism-graph} (\texttt{\#138}).
+\end{enumerate}
+Every verified minimal counterexample constitutes a genuine defect in the apparatus or a refinement to the boundary conditions of the theory and will be incorporated without retrospective reclassification of prior runs.
+\end{falsification}

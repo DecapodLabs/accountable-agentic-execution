@@ -1,114 +1,84 @@
-# Accountable Agentic Execution
+# Accountable Agentic Engineering
 
-> **Research paper and executable evaluation program investigating individual-agent alignment and heterogeneous fleet coherence through Intent, Custody, Trajectory, and Proof.**
+> **Architectural Foundations of Cognitive Coherence in Autonomous Systems** — canonical manuscript, formal proofs and counterexamples, version-pinned apparatus evidence (`Decapod` and `Memoria`), preserved archival v1 technical report, and reproducible Study A-F verification harness.
 >
-> **Status**: Pre-results technical report. The model, terminology, paper, and reproducibility harness are public. The empirical benchmark has not yet been executed. Checked-in run records and aggregate values are synthetic harness fixtures, not observations; no treatment effect or performance claim should be inferred from them.
+> **Epistemic Status:** Foundational position paper backed by revision-pinned deterministic conformance, mutation assurance, single-run cross-host qualifications, and descriptive-only pre-freeze diagnostic pilots. Confirmatory controlled execution for Studies A-F remains unauthorized (`confirmatory_execution_authorized = false`); all 546 checked-in fixture records under `artifact/` remain strictly segregated `synthetic_fixture` non-observations.
 
 ---
 
 [![LaTeX Compilation](https://github.com/DecapodLabs/accountable-agentic-execution/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/DecapodLabs/accountable-agentic-execution/actions/workflows/deploy-pages.yml)
-[![🦀 Decapod](https://img.shields.io/badge/🦀%20Decapod-v0.204.0-dc2626)](https://github.com/DecapodLabs/decapod)
+[![Decapod](https://img.shields.io/badge/Decapod-v0.206.0-dc2626)](https://github.com/DecapodLabs/decapod)
+[![Canonical Corpus](https://img.shields.io/badge/Canonical%20Corpus-DecapodLabs%2Fresearch-1e3a5f)](https://github.com/DecapodLabs/research)
 [![Artifact Project Page](https://img.shields.io/badge/Project-Dashboard-blueviolet)](https://decapodlabs.github.io/accountable-agentic-execution/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 ---
 
-## 1. Executive Summary
+## 1. Central Thesis and Canonical Manuscript
 
-As Large Language Model (LLM) coding agents transition from passive completion assistants to autonomous, tool-using executors, their operations resemble concurrent processes running over a mutable repository space. Many workflows still rely heavily on conversational transcripts and code diffs as durable records; that baseline does not by itself preserve authority, ownership, cross-session continuity, or machine-checkable completion evidence.
+> *The architecture of autonomous intelligence must be designed for continuity of the undertaking, not continuity of intelligence.*
 
-This repository hosts the LaTeX source and reproducible evaluation harness for our paper: **"Intent, Custody, Trajectory, and Proof: Toward Accountable Execution in Agentic Software Engineering."**
+- **Canonical Manuscript (v2, December 2026):** *Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems* — Alex H. Raber (Decapod Labs)
+  - LaTeX source: [`paper/Accountable_Agentic_Engineering.tex`](paper/Accountable_Agentic_Engineering.tex) (modular sections in [`paper/aae/`](paper/aae/), verified bibliography in [`paper/aae_references.bib`](paper/aae_references.bib))
+  - Compiled PDF: [`paper/Accountable_Agentic_Engineering.pdf`](paper/Accountable_Agentic_Engineering.pdf)
+  - Companion metadata: [`paper/ABSTRACT.md`](paper/ABSTRACT.md), [`paper/REPRODUCIBILITY_MANIFEST.json`](paper/REPRODUCIBILITY_MANIFEST.json), [`paper/AUTHOR_REVIEW_PACKAGE.md`](paper/AUTHOR_REVIEW_PACKAGE.md), [`CITATION.cff`](CITATION.cff), [`paper/citation.bib`](paper/citation.bib)
+- **Canonical Public Research Corpus:** [`https://github.com/DecapodLabs/research`](https://github.com/DecapodLabs/research) (`studies/DL-RES-001-accountable-agentic-engineering/`)
+- **Archival Precursor (v1, July 13, 2026):** *Intent, Custody, Trajectory, and Proof: Toward Accountable Execution in Agentic Software Engineering*
+  - Verbatim snapshot + SHA-256 manifest: [`archive/v1-accountable-agentic-execution/`](archive/v1-accountable-agentic-execution/) ([`ARCHIVE_MANIFEST.json`](archive/v1-accountable-agentic-execution/ARCHIVE_MANIFEST.json))
+  - Original PDF bytes preserved intact at [`paper/Accountable_Agentic_Execution.pdf`](paper/Accountable_Agentic_Execution.pdf) so historical URLs never 404.
 
-We formalize four core primitives to achieve accountable agentic execution:
+## 2. Core Formal Contributions
 
-* **Intent**: The human or team’s desired outcome, motivation, constraints, priorities, unresolved questions, and standard of completion, progressively represented across governed artifacts.
-* **Custody**: Governed task ownership and isolated git-worktree or configured container boundaries within which the agent operates.
-* **Trajectory**: Event-backed records of selected task, broker, proof, memory, and governance activity that can be rendered as a flight-recorder timeline.
-* **Proof**: Programmatically checkable validation, proof-run, workunit, and provenance evidence for a governed workspace state.
+1. **Intelligence versus Authority (Section 3):** Formal separation between generative capability and normative authority, proving asymptotic failure of self-certification (Proposition 3.1) alongside tiered voluntary/compromised host bypass counterexamples.
+2. **Versioned Governing State Machine (Section 4):** Formalizes $G_t = (I_t, K_t, A_t, T_t, E_t)$ over heterogeneous turning-over participants $P_t = H_t \cup M_t$ and admission-guarded transition relation $\delta$, proving inductive invariant preservation (Theorem 4.1) and out-of-band bypass boundaries.
+3. **Cognitive Coherence Taxonomy (Sections 5-8):** Formalizes *Cognitive Coherence* and proves its strict orthogonality to distributed consensus, data consistency, preference alignment, and pointwise correctness (Proposition 5.1); operationalizes *Spatial Intent* (Proposition 6.1), *Externally Mediated Metacognition* (Proposition 7.1), and *Epistemic Custody* over a five-rank provenance lattice with non-destructive supersession and contradiction preservation (Theorem 8.1) paired with the garbage-in provenance trap.
+4. **Compositional Non-Closure and Candidate-Bound Admission (Sections 9-10):** Proves that individually invariant-preserving changes fail compositional closure even under conflict-free three-way Git merges (Theorem 9.1), defines support-disjoint safe parallelism, proves stale-evidence invalidation under candidate/base/policy/toolchain drift (Theorem 10.1), and establishes why publication is an admission gate rather than initial verification.
+5. **Apparatus Evidence and Falsification Protocol (Sections 11 and 13):** Synthesizes version-pinned evidence from `Decapod`, `Memoria`, `Pincher`, `Amnion`, and `Omnigent` alongside negative results, blocked boundaries, and concrete minimal-counterexample falsification targets.
 
-This artifact is designed to evaluate these primitives using **Decapod**, a daemonless, local-first governance kernel that coordinates intent, task custody, validation, proof events, and publication around existing coding agents. The primary empirical question remains whether one complex natural outcome-oriented request can support “type the outcome and walk away”: Decapod resolves authoritative project context before implementation inference, while the underlying model remains unchanged.
-
-The expanded research program also tests **fleet coherence**: whether independently launched agents can use durable project authority, task ownership, selected trajectory, and shared proof to hand work across sessions/workbenches and execute concurrently with less reconstruction, duplication, and integration waste. Fleet coherence is an emergent property of the four primitives, not a fifth primitive or a claim of global consensus. The human speaks naturally to the available agent; the agent handles Decapod's stable governance protocol.
-
-The central fleet-coherence question is: **Can multiple independently launched agents concurrently solve similar but distinct problems in the same codebase while preserving shared authority, distinct task custody, isolated mutation, dependency awareness, and integrated proof?** Worktrees alone answer only the direct-mutation part of that question; the prospective fleet study also measures duplicate inference, semantic overlap, dependency violations, merge and integration repair, and proof after combination.
-
-Decapod is offered as a candidate **agent-governance interoperability profile**: a standard agent-callable component that coding-agent harnesses could pre-bundle or discover. The goal is a narrow machine contract for authority, task custody, selected trajectory, and proof so users and agents can move fluidly among Claude, Codex, Antigravity, Grok, and other conforming harnesses without making one vendor conversation the project's durable state. This is a standards direction inspired by MCP and A2A and by the layered, independently implementable interfaces of HTTP and IP—not a claim that Decapod is already an adopted standard, native MCP/A2A implementation, HTTP service, or vendor-bundled component. The current implementation is a daemonless local CLI plus a Decapod-specific structured process RPC. See the [interoperability profile and implementation roadmap](docs/agent-governance-interoperability.md).
-
-The constitution is the authority root for that contract. Decapod currently embeds a structured baseline constitution in the binary and supports a binding project-local override; task-scoped context resolution selects provenance-bearing projections before inference. An organization-level overlay is planned but not implemented at the inspected revision. This design is the author's response to repository-instruction poisoning: authority, scope, selection, and proof expectations should be explicit rather than treating any large instruction file as automatically trustworthy. The author coined **Intent-Driven Design** as the name of this software-engineering approach in public LinkedIn posts beginning in August 2025 and, by September 2025, was using a constitution to scaffold project boilerplate and derived agent guidance. This lineage predates and arose independently of the February 2026 ETH Zurich preprint; it does not establish empirical efficacy.
-
-The implementation mapping is pinned to Decapod [`207e9a3`](https://github.com/DecapodLabs/decapod/commit/207e9a37e57ee970e881942de2994abea2cd737c) (`v0.66.3`). It verifies real task claims, trust-gated handoff, workspaces, context capsules, repository memory, governance events, proofs, and publication gates. It also records narrower boundaries: shared ownership exists, handoff does not transfer hidden conversation state, worktrees do not guarantee clean integration, and the public cloud backend is unavailable. The intervening changes from the prior `v0.66.1` audit are release, CI, and research-link documentation changes; mapped implementation paths are unchanged.
-
-Study A is the primary walk-away CN-versus-DN comparison. Prospective Studies B–D cover handoff continuity, concurrent fleets, and tool switching. Study E is a separately labeled longitudinal case study: an older checked-in snapshot at `e7df80d` records 2,127 commits and 326 tags between February and July 2026, but those facts do not establish a causal effect or low review burden. No controlled fleet results exist. The project does not claim complete OS-level sandboxing, credential isolation, universal action interception, conflict-free merging, or signed completion certificates.
-
-The protocol is not frozen. As Decapod develops, the prospective experiments, hypotheses, conditions, instrumentation, and sample plan may change to track the mechanisms actually implemented. Pre-freeze changes are versioned and explained; after freeze, material changes require a new protocol version or a disclosed deviation rather than silent revision.
-
-Public adoption is ecological context, not performance evidence. A July 13, 2026 API snapshot reported 222 GitHub stars, 21 forks, and 6,983 crates.io downloads—approximately 7,000 downloads, but not more than 7,000 in that query. These counts do not establish correct use, interoperability, or a treatment effect.
-
-Decapod is used across **18 repositories in three owner namespaces**—15 public and three private:
-
-- `alexhraber`: [`alexhraber`](https://github.com/alexhraber/alexhraber), [`pi-cluster`](https://github.com/alexhraber/pi-cluster), [`builddeck`](https://github.com/alexhraber/builddeck), [`agentic-sdlc-intake-attack`](https://github.com/alexhraber/agentic-sdlc-intake-attack), [`metaplay-fake-interview-supply-chain-incident`](https://github.com/alexhraber/metaplay-fake-interview-supply-chain-incident), [`flowhawk`](https://github.com/alexhraber/flowhawk), [`tensors-to-consciousness`](https://github.com/alexhraber/tensors-to-consciousness), [`go-scaling`](https://github.com/alexhraber/go-scaling), [`nixos`](https://github.com/alexhraber/nixos), and two private maintainer repositories.
-- `worldofgeese`: [`den`](https://github.com/worldofgeese/den), [`tarot-api`](https://github.com/worldofgeese/tarot-api), and [`mythras-chargen`](https://github.com/worldofgeese/mythras-chargen).
-- `DecapodLabs`: [`decapod`](https://github.com/DecapodLabs/decapod), [`accountable-agentic-execution`](https://github.com/DecapodLabs/accountable-agentic-execution), [`pincher`](https://github.com/DecapodLabs/pincher), and one private organization repository.
-
-The [`alexhraber/alexhraber`](https://github.com/alexhraber/alexhraber) repository is the author's public researcher and engineer profile. The `worldofgeese` maintainer discovered and adopted Decapod independently; the remaining namespaces are author- or organization-affiliated. Because repositories within each namespace share maintainers, this footprint is not evidence of 18 independent adopters or of improved outcomes. See the [repository-use inventory](docs/adoption-inventory.md).
-
-The author reports running `decapod init` once when establishing each repository, before the first agent interaction or other engineering operation. After that one-time bootstrap, the human interacts naturally with agents and the generated `AGENTS.md` contract requires the agents to use Decapod continuously at governance boundaries. The inventory is consistent with that practice; it does not independently prove compliance or effectiveness.
-
-Decapod has aided this paper and executable research artifact since their inception. That reflexive dogfooding is visible through the repository's governed specifications, tasks, workspaces, validation, and proof surfaces; it is implementation experience, not independent validation.
-
----
-
-## 2. Directory Layout
-
-The workspace is organized to keep paper drafts, empirical records, and system documentation strictly partitioned:
+## 3. Repository Layout
 
 ```text
-├── paper/                 # LaTeX paper sources and bibtex citations
-│   ├── sections/          # Draft files for sections 01-09
-│   ├── figures/           # Plot files and diagram vectors
-│   └── tables/            # Evaluator-generated LaTeX table inputs
-├── artifact/              # Reproducible experiment package
-│   ├── tasks/             # Task-package contract + one non-empirical fixture; target suite is 35
-│   ├── baselines/         # Execution traces for prompt & checklist baselines
-│   ├── decapod-runs/      # Execution traces under Decapod governance
-│   ├── scripts/           # Execution and metrics collation scripts
-│   ├── fixtures/          # Synthetic schema fixtures, never empirical evidence
-│   ├── observational/     # Separately bounded longitudinal repository facts
-│   └── results/           # Processed synthetic summary data and future generators
-├── docs/                  # Design registers, publications logs, and taxonomy
-│   ├── research-claim.md  # Main claims and falsifiable predictions
-│   ├── experiment-plan.md # Metric definitions and experimental layout
-│   ├── fleet-coherence-protocol.md # Prospective handoff/concurrency/tool-switch studies
-│   ├── agent-governance-interoperability.md # Candidate thin-waist profile and implementation roadmap
-│   ├── adoption-inventory.md # Verified repository markers and ecological-evidence boundary
-│   ├── implementation-claim-matrix.md # Decapod code/test support and boundaries
-│   └── terminology.md     # Project taxonomy and definitions
-└── pages/                 # Web landing page and metrics dashboard
+├── paper/
+│   ├── Accountable_Agentic_Engineering.tex   # Canonical v2 manuscript root
+│   ├── Accountable_Agentic_Engineering.pdf   # Compiled canonical v2 PDF
+│   ├── aae/                                  # Modular sections 01..14
+│   ├── aae_references.bib                    # Verified scholarly bibliography
+│   ├── ABSTRACT.md                           # Standalone abstract
+│   ├── REPRODUCIBILITY_MANIFEST.json         # Checksums, apparatus pins, build commands
+│   ├── AUTHOR_REVIEW_PACKAGE.md              # Pre-submission author sign-off checklist
+│   ├── citation.bib                          # BibTeX entry
+│   └── Accountable_Agentic_Execution.pdf     # Preserved original archival v1 PDF bytes
+├── archive/
+│   └── v1-accountable-agentic-execution/     # Complete verbatim archival v1 snapshot + SHA-256 manifest
+├── artifact/                                 # Reproducible Study A-F verification harness, schemas, fixtures, pilots, tests
+├── context-pilot/                            # Matched local packet-selection diagnostic pilot (#26)
+├── docs/                                     # Pre-registered Study A-F protocols, claim matrix, anonymized adoption inventory
+├── pages/                                    # Static GitHub Pages landing page and dashboard
+└── CITATION.cff                              # Citation File Format metadata
 ```
 
----
+## 4. Verification and Reproducibility
 
-## 3. Getting Started
+Compile the canonical manuscript (via Tectonic, `latexmk`, or `pdflatex`):
 
-> [!IMPORTANT]
-> To compile the LaTeX draft or execute the verification scripts, you must install the required system dependencies:
-> ```bash
-> sudo apt-get update && sudo apt-get install -y build-essential latexmk texlive-latex-extra git python3
-> ```
-
-### Building the Paper
-To build the LaTeX source document to a compiled PDF locally:
 ```bash
 make paper
 ```
-To check directory layout integrity and list system dependencies:
+
+Run the full deterministic verification suite (Studies A-F schema/boundary validation, frozen design proofs, archival/reconstruction integrity tests, JSON syntax checks, and static site validation):
+
 ```bash
 make check
 ```
-To clean build files:
+
+Run the Study F synthetic matched 3-arm dry-run:
+
 ```bash
-make clean
+python3 -B artifact/scripts/evaluate_native_integration.py \
+  --input artifact/fixtures/native-integration \
+  --data-kind synthetic_fixture
 ```
 
-### Running the Artifact
-Please refer to the [reproducibility guide](artifact/README.md) inside the `artifact/` directory for instructions on executing baseline agents, running the Decapod governance kernel, and regenerating the statistical plots shown in the paper.
+## 5. Ecological Deployment Context (July 13, 2026, Non-Causal)
+
+As recorded in [`docs/adoption-inventory.md`](docs/adoption-inventory.md), a dated July 13, 2026 snapshot documented Decapod across 18 repositories in three owner namespaces (15 public and 3 private with private identifiers anonymized): `alexhraber` (9 public + 2 private anonymized), `worldofgeese` (3 public, independent discovery), and `DecapodLabs` (3 public + 1 private anonymized), alongside 222 GitHub stars, 21 forks, and 6,983 crates.io downloads. Because maintainer ownership is correlated, this footprint is ecological context only and never evidence of efficacy.

@@ -1,0 +1,105 @@
+\section{Externally Mediated Metacognition}
+\label{sec:metacognition}
+
+Human engineers rarely produce correct complex systems in a single open-loop pass. Instead, they rely on externalized feedback loops---compilers, type checkers, design reviews, static analyzers, and checklists---that expose blind spots in their current mental model and redirect bounded reasoning before defects harden into production state. Autonomous language-model agents lack reliable internal calibration: their token probabilities reflect distributional plausibility over training corpora, not verified consistency with a repository's current governing state.
+
+In cognitive psychology, \citet{flavell1979metacognition} separated \emph{metacognitive monitoring} from \emph{metacognitive control}. In formal verification and learning theory, the exact computational analogue of external monitoring coupled to bounded synthesis is \emph{active query/counterexample learning}~\citep{angluin1987learning}, \emph{Counterexample-Guided Inductive Synthesis (CEGIS)}~\citep{solarlezama2006cegis}, and its unification in \emph{Oracle-Guided Inductive Synthesis (OGIS)}~\citep{jha2017ogis}. We formalize \emph{Externally Mediated Metacognition} explicitly as an instance of OGIS/CEGIS over versioned governing states $G_t$, where the oracle is an independent, non-forgeable Authority Plane emitting structured diagnostics rather than a boolean pass/fail bit.
+
+\subsection{Asymmetric Governance Feedback Loop}
+
+\begin{definition}[Externally Mediated Metacognition]
+\label{def:ext-metacognition}
+Following the asymmetric bidirectional governance interface shared with \texttt{DL-RES-002}~\citep{raber2026authority}, let an independent governance kernel expose:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Downward governance feedback} $\Gamma_\downarrow = (\Gamma_{\mathrm{orient}}, \Gamma_{\mathrm{reflect}})$:
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+        \item $\Gamma_{\mathrm{orient}}(G_t, \tid) \to \Sigma_{\mathrm{obs}}$ (pre-inference projection of active Spatial Intent $\Int_t$, custody $A_t$, epistemic lineage $K_t$, and proof expectations);
+        \item $\Gamma_{\mathrm{reflect}}(G_t, \tid, q) \to (\mathrm{disp}, \Delta_{\mathrm{conflict}})$ (bounded ambiguity and policy-conflict check returning typed disposition $\mathrm{disp} \in \{\mathrm{proceed}, \mathrm{investigate}, \mathrm{escalate}, \mathrm{blocked}\}$);
+    \end{itemize}
+    \item \textbf{Upward adjudication oracle} $\Gamma_\uparrow = \AdmitPhi$:
+    \[
+        \Gamma_\uparrow(G_t, o) \;\longrightarrow\; \bigl(v,\, \Delta_{\mathrm{viol}},\, r_{\mathrm{rec}}\bigr),
+    \]
+    returning admission verdict $v \in \{\mathrm{Admit}, \mathrm{Deny}, \mathrm{Escalate}\}$, the structured set of violated checkable predicates $\Delta_{\mathrm{viol}} \subseteq C_t$, and deterministic recovery diagnostics $r_{\mathrm{rec}}$.
+\end{enumerate}
+An agent $m \in M_t$ executing generative policy $\genpol$ performs \emph{Externally Mediated Metacognition} over finite round budget $B \in \mathbb{N}_+$ when its bounded synthesis loop alternates between internal proposal $o^{(r)} \sim \genpol(G_t, \Sigma^{(r)})$ and upward adjudication $(v^{(r)}, \Delta^{(r)}_{\mathrm{viol}}, r^{(r)}_{\mathrm{rec}}) = \Gamma_\uparrow(G_t, o^{(r)})$, updating working context via $\Sigma^{(r+1)} = \mathrm{Update}(\Sigma^{(r)}, \Delta^{(r)}_{\mathrm{viol}}, r^{(r)}_{\mathrm{rec}})$ until $v^{(r)} = \mathrm{Admit}$, $v^{(r)} = \mathrm{Escalate}$, or $r = B$.
+\end{definition}
+
+\begin{remark}[Strict Separation from Consciousness and Model Introspection]
+\label{rem:no-consciousness}
+Externally Mediated Metacognition makes \emph{zero} claim regarding phenomenal consciousness, subjective self-awareness, or faithful inspection of neural activations. It is strictly an OGIS/CEGIS architectural feedback controller~\citep{solarlezama2006cegis,jha2017ogis,leveson2011engineering}: an external deterministic oracle $\Gamma_\uparrow$ observes candidate artifacts and governing-state deltas from outside the model's latent space and returns typed counterexamples into finite input context. Metacognitive reliability therefore derives from the \emph{diagnostic identifiability and authority independence of $\Gamma_\uparrow$}, not from prompting the model to grade itself.
+\end{remark}
+
+\subsection{Independent-Defect Recovery, Coupled Oscillation, and Dual-Controller Amplification}
+
+We analyze convergence in two regimes: first under independent predicates (tightening the exact Chernoff tail bound under history-conditioned progress), and second under coupled predicate interference.
+
+\begin{proposition}[Bounded Recovery Convergence Under Conditional-on-History Progress]
+\label{prop:bounded-recovery}
+Suppose an initial candidate violates $k = |\Delta^{(0)}_{\mathrm{viol}}| \ge 1$ independent checkable predicates in $C_t$. Let $D_r = |\Delta^{(r)}_{\mathrm{viol}}|$ denote residual violation cardinality at round $r$, and let $\mathcal{F}_r$ denote the execution history filtration up to round $r$. Assume that at every round $r < B$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+    \item \textbf{Diagnostic identifiability:} $\Gamma_\uparrow(G_t, o^{(r)})$ reports $\Delta^{(r)}_{\mathrm{viol}}$ with zero false negatives;
+    \item \textbf{Monotonic rollback:} Any repair step increasing $D_r$ is rejected so $D_{r+1} \le D_r$ holds almost surely; and
+    \item \textbf{Conditional-on-history progress dominance:} Whenever $D_r > 0$,
+    \[
+        \Pr\bigl[D_{r+1} \le D_r - 1 \;\big|\; \mathcal{F}_r,\, D_r > 0\bigr] \;\ge\; q \;>\; 0.
+    \]
+\end{enumerate}
+Then the expected number of upward adjudication rounds until convergence ($D_r = 0$) is at most $k/q$. Moreover, for any target failure probability $\alpha \in (0,1)$ with $L := \ln(1/\alpha)$, the loop achieves $\Pr[D_B = 0] \ge 1 - \alpha$ whenever the round budget satisfies the exact multiplicative Chernoff bound
+\[
+    B \;\ge\; \frac{k + L + \sqrt{2kL + L^2}}{q}
+\]
+(for which $B \ge \frac{k + \sqrt{2kL} + 2L}{q}$ is an elementary sufficient condition).
+\end{proposition}
+
+\begin{proof}
+Define progress indicators $Y_r = \mathbf{1}\{D_r = 0 \lor D_{r+1} \le D_r - 1\}$. By hypothesis~(3), $\Pr[Y_r = 1 \mid \mathcal{F}_r] \ge q$ for every $r \ge 0$. By standard stochastic coupling, $(Y_1, \dots, Y_B)$ stochastically dominates an i.i.d.\ sequence $X_1, \dots, X_B \sim \mathrm{Bernoulli}(q)$: if $D_B > 0$, then at most $k-1$ strict reductions occurred in $B$ rounds, so $\sum_{r=1}^B Y_r \le k - 1$ and hence
+\[
+    \Pr[D_B > 0] \;\le\; \Pr\biggl[\sum_{r=1}^B X_r \le k - 1\biggr] \;\le\; \Pr\biggl[\sum_{r=1}^B X_r \le k\biggr].
+\]
+Expected time to $k$ i.i.d.\ $\mathrm{Bernoulli}(q)$ successes is $k/q$, bounding $\mathbb{E}[T_{\mathrm{conv}}] \le k/q$. For $\mu = Bq > k$, setting $\delta = 1 - k/\mu \in (0,1)$ in the lower-tail multiplicative Chernoff inequality yields
+\[
+    \Pr\biggl[\sum_{r=1}^B X_r \le (1-\delta)\mu\biggr] \;\le\; \exp\!\left(-\frac{\delta^2 \mu}{2}\right) \;=\; \exp\!\left(-\frac{(\mu - k)^2}{2\mu}\right).
+\]
+Requiring $\frac{(\mu - k)^2}{2\mu} \ge L$ is equivalent to the quadratic inequality $\mu^2 - 2(k+L)\mu + k^2 \ge 0$, whose larger root is $\mu^* = k + L + \sqrt{(k+L)^2 - k^2} = k + L + \sqrt{2kL + L^2}$. Dividing by $q$ yields the exact sufficient budget $B \ge (k + L + \sqrt{2kL + L^2})/q$; since $\sqrt{2kL + L^2} \le \sqrt{2kL} + L$, $B \ge (k + \sqrt{2kL} + 2L)/q$ is immediately sufficient.
+\end{proof}
+
+Real engineering constraints are rarely mutually independent: fixing a type signature can break a serialization invariant, or formatting a file can invalidate a checksum. We formalize this coupling via a directed \emph{defect-interference graph}.
+
+\begin{theorem}[Coupled Defect-Interference Convergence vs.\ 2-Cycle Oscillation]
+\label{thm:defect-interference}
+Let $H_{\mathrm{def}} = (C_t, E_{\mathrm{int}})$ be the directed defect-interference graph over checkable predicates $C_t$, where an edge $(\psi_i \to \psi_j) \in E_{\mathrm{int}}$ indicates that a single-predicate repair restoring $\psi_i$ may regress $\psi_j$ from satisfied ($1$) to violated ($0$).
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Acyclic interference (polynomial topological convergence):} If $H_{\mathrm{def}}$ is a DAG over $k$ initially violated predicates, and $\Gamma_\uparrow$ orders reported diagnostics in reverse topological order $(\psi_{\sigma(1)}, \dots, \psi_{\sigma(k)})$ so that repairing $\psi_{\sigma(j)}$ has no outgoing edges into already-satisfied prefix $\{\psi_{\sigma(1)}, \dots, \psi_{\sigma(j-1)}\}$, then under conditional per-stage repair probability $\ge q > 0$ (preserving the satisfied prefix), convergence still holds in expected $\mathbb{E}[T_{\mathrm{conv}}] \le k/q$ rounds with the identical Chernoff tail bound of Proposition~\ref{prop:bounded-recovery}.
+    \item \textbf{Cyclic interference (2-cycle oscillation without joint synthesis or escalation):} Conversely, if $H_{\mathrm{def}}$ contains a directed 2-cycle $\psi_1 \leftrightarrow \psi_2$, then for any single-predicate greedy repair policy $\genpol$ that repairs only one violated predicate per round without synthesizing a joint simultaneous repair, there exists a two-state artifact subsystem $\{S_{10}, S_{01}\}$ with $(\psi_1, \psi_2)(S_{10}) = (1,0)$ and $(\psi_1, \psi_2)(S_{01}) = (0,1)$ such that the loop enters an infinite deterministic 2-cycle $S_{10} \to S_{01} \to S_{10} \to \dots$ with constant residual defect count $D_r = 1$ for all $r \le B$---failing to terminate until budget exhaustion $B$ unless either (a)~$\genpol$ synthesizes a joint multi-predicate transition directly to $\{S : \psi_1(S)=\psi_2(S)=1\}$, or (b)~an escalation predicate $\pi_{\mathrm{cyc}} \in \Eesct$ inspecting trajectory $T_t$ detects repeated defect signatures and halts with \textup{\textsc{SOS-Escalate}}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (1):} Because $H_{\mathrm{def}}$ is a DAG, it admits a topological ordering $\psi_{\sigma(k)}, \dots, \psi_{\sigma(1)}$ such that every interference edge $(\psi_{\sigma(a)} \to \psi_{\sigma(b)}) \in E_{\mathrm{int}}$ satisfies $a > b$ (equivalently, repairing $\psi_{\sigma(j)}$ can regress only predicates with index $> j$, never any predicate in the prefix $\{\psi_{\sigma(1)}, \dots, \psi_{\sigma(j-1)}\}$). Let $M_r \in \{0, \dots, k\}$ denote the length of the longest satisfied prefix $\psi_{\sigma(1)} = \dots = \psi_{\sigma(M_r)} = 1$ at round $r$. By reverse topological ordering of $\Gamma_\uparrow$, when the actor targets the first unsatisfied predicate $\psi_{\sigma(M_r + 1)}$, repairing it cannot regress $\psi_{\sigma(1)}, \dots, \psi_{\sigma(M_r)}$; thus $M_{r+1} \ge M_r + 1$ with conditional probability $\ge q$, and $M_{r+1} \ge M_r$ under prefix rollback. Applying the exact coupling of Proposition~\ref{prop:bounded-recovery} to $k - M_r$ establishes $\mathbb{E}[T_{\mathrm{conv}}] \le k/q$ and the exact Chernoff tail bound.
+
+\emph{Part (2):} Suppose $\psi_1 \leftrightarrow \psi_2 \in E_{\mathrm{int}}$ with artifact states $S_{10}$ (satisfying $\psi_1$, violating $\psi_2$) and $S_{01}$ (satisfying $\psi_2$, violating $\psi_1$), where single-predicate repair $g_2$ targeting $\Delta_{\mathrm{viol}} = \{\psi_2\}$ maps $S_{10} \mapsto S_{01}$ and single-predicate repair $g_1$ targeting $\Delta_{\mathrm{viol}} = \{\psi_1\}$ maps $S_{01} \mapsto S_{10}$. Notice that monotonic rollback on cardinality $D_r = |\Delta_{\mathrm{viol}}|$ does \emph{not} block either step because $D_r = 1$ at both states! Hence for every $r \ge 0$, $D_r = 1 > 0$ and the loop alternates deterministically until budget $B$ expires. Because the trajectory $T_t$ appends every denied defect signature $\Delta^{(r)}_{\mathrm{viol}}$, a stateful cycle predicate $\pi_{\mathrm{cyc}} \in \Eesct$ checking for duplicate $(\Digest(S^{(r)}), \Delta^{(r)}_{\mathrm{viol}})$ in $T_t$ detects the cycle at $r = 2$ and triggers \textsc{SOS-Escalate}---demonstrating why trajectory $T_t$ (Theorem~\ref{thm:minimality}(2d)) is structurally indispensable for metacognitive liveness.
+\end{proof}
+
+Finally, we model a surprising failure mode observed directly in our empirical apparatus: embedding $\Gamma_\uparrow$ natively into a host runtime can \emph{increase} model token consumption if static prompt instructions simultaneously invoke a second CLI governance loop.
+
+\begin{proposition}[Dual-Controller Token-Amplification Bound]
+\label{prop:dual-controller}
+Compare two architectures executing the same task under identical governing state $G_t$: (i)~a pure model-mediated CLI controller incurring isolated IPC latency $\tau_{\mathrm{cli}}$ and mean governance-only model token cost $C^{\mathrm{cli}}_{\mathrm{gov}} > 0$, and (ii)~an uncoupled dual-controller architecture combining an embedded native governance kernel ($\tau_{\mathrm{ipc}} \ll \tau_{\mathrm{cli}}$, native governance token overhead $C^{\mathrm{nat}}_{\mathrm{gov}} \ge 0$) with unpruned static repository instructions (\texttt{AGENTS.md}) that cause the model to invoke manual CLI governance rituals alongside native interception with overlap/retry factor $\theta_{\mathrm{rit}} \ge 0$. Then total governance-only model token expenditure satisfies
+\[
+    C^{\mathrm{dual}}_{\mathrm{gov}} \;=\; C^{\mathrm{nat}}_{\mathrm{gov}} + (1 + \theta_{\mathrm{rit}})\,C^{\mathrm{cli}}_{\mathrm{gov}} \;>\; C^{\mathrm{cli}}_{\mathrm{gov}}
+    \qquad \text{whenever } C^{\mathrm{nat}}_{\mathrm{gov}} > 0 \text{ or } \theta_{\mathrm{rit}} > 0,
+\]
+independently of how small the isolated IPC ratio $\tau_{\mathrm{ipc}} / \tau_{\mathrm{cli}} \to 0$ becomes.
+\end{proposition}
+
+\begin{proof}
+Because native interception runs in-process at the tool boundary without suppressing prompt-triggered shell calls, each native interception cycle contributes $C^{\mathrm{nat}}_{\mathrm{gov}}$ (native schema/denial payload tokens) while the unpruned static prompt still triggers the baseline CLI orientation/claim/validation turns $C^{\mathrm{cli}}_{\mathrm{gov}}$ plus $\theta_{\mathrm{rit}}\,C^{\mathrm{cli}}_{\mathrm{gov}}$ additional recovery turns whenever manual CLI invocations collide with already-acquired native leases or confined paths. Summing disjoint model token costs yields $C^{\mathrm{dual}}_{\mathrm{gov}} = C^{\mathrm{nat}}_{\mathrm{gov}} + (1+\theta_{\mathrm{rit}})C^{\mathrm{cli}}_{\mathrm{gov}}$, which depends solely on token counts and is strictly invariant to isolated IPC speedup $\tau_{\mathrm{cli}}/\tau_{\mathrm{ipc}}$.
+\end{proof}
+
+Proposition~\ref{prop:dual-controller} quantitatively explains the Study~F pre-freeze pilot result in Section~\ref{sec:empirical}: on the \texttt{in\_process\_}\allowbreak\texttt{native\_library} stratum (\texttt{pincher 0.3.0 --transport native}, $n=6$), isolated kernel IPC dropped $226.1\times$ ($63.1$\,ms vs.\ $14{,}265.0$\,ms on CLI), yet governance-only model tokens rose $2.01\times$ ($154{,}106.0$ vs.\ $76{,}727.5$) because static \texttt{AGENTS.md} text induced redundant CLI rituals on top of native interception.
+
+\begin{counterexample}[Opaque Diagnostics and Unbounded Cost of Noisy Oracles]
+\label{ce:metacognition-limits}
+Proposition~\ref{prop:bounded-recovery} and Theorem~\ref{thm:defect-interference}(1) rely on diagnostic identifiability (zero false negatives and faithful attribution of $\Delta_{\mathrm{viol}}$). If $\Gamma_\uparrow$ emits opaque exit codes, misattributes the failing constraint (driving $q \to 0$), or suffers nondeterministic test flakiness (so identical artifacts flip between $0$ and $1$, violating monotonic rollback), then expected convergence time diverges to $\infty$ and external metacognition degenerates into stochastic retry churn.
+\end{counterexample}

@@ -15,7 +15,8 @@ The Study F CLI accepts a separately frozen `--design` and, for non-synthetic ma
 | Whole-artifact validator | `python3 -B artifact/scripts/validate_artifact.py [--artifact-root artifact]` | `artifact/tasks`, `artifact/fixtures`, `artifact/baselines`, `artifact/decapod-runs`, `artifact/observational`, `artifact/pilot` (when present) | Summary line of validated counts (synthetic runs, Study E observational records, and segregated pilot/kernel-qualification cohorts) | Non-zero exit on missing fields, mixed `kind`, invalid Study F synthetic or pilot records, missing non-efficacy notices, or invalid observational records |
 | Study separation guard | `python3 -B artifact/scripts/validate_study_separation.py --input <dir> --study-id <id> --kind <kind> --evidence-class <controlled\|observational>` | Directory of JSON records/bundles | Validated count confirmation | Non-zero exit with `fail-closed:` message if empty or any record disagrees on `(study_id, kind, evidence_class)` |
 | Study F evaluator | `python3 -B artifact/scripts/evaluate_native_integration.py --input <path> --data-kind <synthetic_fixture\|pilot\|empirical> [--output <file>] [--allow-partial-scenarios]` | Study F JSON run record(s) or `native-integration-bundle.v1` | `native-integration-report.v1` JSON on stdout (and optional `--output`) | Non-zero exit (`ValidationError`) on mixed `data_kind`, invalid arm/mechanism pairing, anti-inflation breach, hidden false success, narrated refusal substitution, undisclosed control mismatch, or missing scenario classes |
-| Static site check | `python3 -B artifact/scripts/validate_site.py` | `pages/index.html` and local link targets | Validated HTML ids and links count | Non-zero exit if synthetic/pre-results disclosures are removed, legacy synthetic metrics reappear, or local links break |
+| Static site check | `python3 -B artifact/scripts/validate_site.py` | `pages/index.html`, `pages/og-accountable-agentic-engineering.png`, and local link targets (`./Accountable_Agentic_Engineering.pdf`, `./Accountable_Agentic_Execution.pdf`, `./assets/*`) | Validated HTML ids and links count | Non-zero exit if synthetic/pre-results disclosures are removed, legacy synthetic metrics reappear, disallowed `U+2014` characters appear, required Open Graph / Twitter Card tags or preview PNG are missing, or local links break |
+| Reconstruction & archive verifier | `python3 -B -m unittest artifact/tests/test_aae_reconstruction.py` | `archive/v1-accountable-agentic-execution/`, `paper/*`, `CITATION.cff`, `pages/index.html`, `pages/og-accountable-agentic-engineering.png` | 9 deterministic test assertions | Non-zero exit on SHA-256/byte drift in v1 archive, modified v1 PDF, invalid v2 PDF/manifests, canonical corpus URL mismatch, private leak token, `U+2014` in metadata/HTML, invalid `1200x630` OG PNG or missing OG/Twitter tags, missing discipline demarcation, or house-notation / `DL-RES-002` separation regressions |
 
 ## Study F Data Contracts
 
@@ -37,8 +38,8 @@ Required top-level fields: `schema_version`, `study_id`, `evidence_class`, `data
 | Dependency | Purpose | Contract |
 | --- | --- | --- |
 | Python 3 standard library (`json`, `pathlib`, `argparse`, `unittest`, `html.parser`) | Offline deterministic validation and comparison | Zero third-party Python dependencies |
-| Git + Decapod CLI (`0.204.0` local validation, SHA-256-verified Linux CI release binary, private `accountable-agentic-execution.decapod` Memoria sidecar, and managed Dockerfile pin) | Worktree isolation, remote-CAS task leases, checkpoints, living-spec refresh, `decapod state migrate|verify|status`, `decapod validate` | Local-first repository governance with `[repo].backend = "local"` + `[state].backend = "sidecar"` (`private_only = true`) and static landing-page brand wordmark assets (`pages/assets/logo-b.png`, `pages/assets/logo-a.png`) validated alongside `pages/index.html` by `artifact/scripts/validate_site.py` and `.github/workflows/decapod-validate.yml` |
-| GitHub Actions `xu-cheng/latex-action@v3` | Hosted PDF compilation in `.github/workflows/deploy-pages.yml` | CI-only (`ci_only = true` in `.decapod/config.toml`) |
+| Git + Decapod CLI (`0.206.0` local validation, SHA-256-verified Linux CI release binary, private `accountable-agentic-execution.decapod` Memoria sidecar, and managed Dockerfile pin) | Worktree isolation, remote-CAS task leases, checkpoints, living-spec refresh, `decapod state migrate|verify|status`, `decapod validate` | Local-first repository governance with `[repo].backend = "local"` + `[state].backend = "sidecar"` (`private_only = true`) and static landing-page brand wordmark assets (`pages/assets/logo-b.png`, `pages/assets/logo-a.png`) validated alongside `pages/index.html` by `artifact/scripts/validate_site.py` and `.github/workflows/decapod-validate.yml` |
+| Tectonic `0.17.0` / GitHub Actions `xu-cheng/latex-action@v3` | Local (`make paper`) and hosted PDF compilation of `paper/Accountable_Agentic_Engineering.tex` in `.github/workflows/deploy-pages.yml` | CI-only for hosted Pages build (`ci_only = true` in `.decapod/config.toml`); original v1 `paper/Accountable_Agentic_Execution.pdf` is copied verbatim without recompilation |
 
 ## Data Ownership
 
@@ -93,7 +94,7 @@ Generated capability obligations: `public-api` is declared for this project. The
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `1fa8123bedd6e9ee7d4d37f414fb4196ce6cc919d2205d99ffa4cefe0e5e07da`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `archive/` (1 files), `artifact/` (22 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

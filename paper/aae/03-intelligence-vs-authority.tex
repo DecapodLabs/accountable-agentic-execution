@@ -1,0 +1,44 @@
+\section{Architectural Premise: Separation of Proposal and Admission}
+\label{sec:intelligence-authority}
+
+A persistent design error in contemporary agent frameworks is the conflation of \emph{generative capability}---the capacity to synthesize plans, hypotheses, and candidate state transformations---with \emph{normative authority}---the power to certify that a transition satisfies governing constraints and to commit it to accepted shared state. In safety-critical engineering, this separation is elementary: the engineer who drafts a modification does not unilaterally waive independent inspection, and the contributor who writes a patch does not unilaterally disable protected-branch admission checks~\citep{saltzer1975protection,leveson2011engineering}. To build our formal theory of Cognitive Coherence cleanly without duplicating the full architectural proof of authority independence, we state the typed interface boundary between proposal and admission as our explicit architectural premise and refer the reader to companion monograph \texttt{DL-RES-002}~\citep{raber2026authority} for its complete four-plane formalization.
+
+\subsection{Typed Proposal--Admission Interface Boundary}
+
+\begin{definition}[Generative Policy and Normative Admission Oracle]
+\label{def:gen-vs-auth}
+Let $\Sart$ denote the space of content-addressed repository and operational artifact states, $\Gspace$ the space of versioned governing states (defined in Section~\ref{sec:formal-model}), $\Op$ the set of typed state-transition operations, and $\mathcal{W}$ the space of independently produced verification witnesses.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item A \emph{generative policy} (an actor residing in the Intelligence Plane $\mathcal{I}$) is a possibly stochastic, non-stationary proposal map
+    \[
+        \genpol: \Gspace \times \Sigma_{\mathrm{obs}} \longrightarrow \Delta(\Op \times \mathcal{N}),
+    \]
+    which, given an observable projection $\Sigma_{\mathrm{obs}}$ of $(S_t, G_t)$, samples a proposed operation $o \in \Op$ (carrying a candidate artifact transformation or metadata action) paired with an untrusted natural-language rationale or completion claim $n \in \mathcal{N}$.
+    \item The \emph{Authority Plane} $\AuthPlane$ exposes a deterministic, auditable \emph{normative admission oracle}
+    \[
+        \AdmitPhi: \Gspace \times \Op \longrightarrow \{\mathrm{Admit},\; \mathrm{Deny}(\mathrm{reason}),\; \mathrm{Escalate}(\pi)\},
+    \]
+    evaluated strictly over governing state $G_t$, operation $o = (p, \mathrm{op}, \mathrm{arg}, w)$, and independently verified witnesses $w \in \mathcal{W}$.
+\end{enumerate}
+\end{definition}
+
+Crucially, the narrative output $n \in \mathcal{N}$ emitted by $\genpol$ does \emph{not} appear in the domain of $\AdmitPhi$: a model's assertion that an invariant holds or that checks passed is an untrusted proposal, never an admissible witness in $\mathcal{W}$.
+
+\begin{assumption}[Authority Independence Premise]
+\label{assump:authority-independence}
+Throughout Sections~\ref{sec:formal-model}--\ref{sec:candidate-evidence}, an admission boundary $\AdmitPhi$ satisfies \emph{Authority Independence} with respect to transient autonomous actor $m \in M_t$ if and only if:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Witness non-forgeability:} $m$ cannot forge an accepted witness $w \in \mathcal{W}$ causing $\AdmitPhi(G_t, o) = \mathrm{Admit}$ without independent verifier execution over the exact bound candidate and policy state;
+    \item \textbf{Policy immutability under candidate proposal:} $m$ cannot unilaterally mutate $\AdmitPhi$ or weaken the accepted policy $\mathrm{Pol}_t$ inside a proposed transition without triggering $\mathrm{Deny}$ or $\mathrm{Escalate}$; and
+    \item \textbf{Complete mediation of promotion:} Every transition advancing accepted shared artifact state $S_t$ or governing state $G_t$ traverses $\AdmitPhi$.
+\end{enumerate}
+\end{assumption}
+
+\subsection{Cross-Paper Scope Partition}
+
+\begin{remark}[Deferral of Four-Plane Substitution Invariance and Multi-Stratum Enforcement to \texttt{DL-RES-002}]
+\label{rem:dl-res-002-partition}
+Assumption~\ref{assump:authority-independence} specializes the Saltzer--Schroeder reference monitor~\citep{saltzer1975protection} to autonomous engineering transitions. Proving \emph{when} an architectural separation preserves governance invariants under arbitrary host/model substitution, proving why plane collapse destroys soundness asymptotically under stochastic drift and adversarial downgrade, and classifying physical enforcement across five strictly ordered strata---from advisory prompt instructions ($S_0$) and voluntary CLI checks ($S_1$), through host-mediated interception ($S_2$) and rootless OCI confinement ($S_3$), to independently administered remote protected-branch admission ($S_4$)---are the dedicated subject of companion monograph \texttt{DL-RES-002}~\citep{raber2026authority}.
+
+In the present paper, we take the typed $(\genpol, \AdmitPhi)$ partition (Definition~\ref{def:gen-vs-auth} and Assumption~\ref{assump:authority-independence}) as an architectural axiom, focus rigorously on the mathematical structure of the governing state $G_t$ required for \emph{Cognitive Coherence} across turning-over fleets, and record explicitly in each subsequent \emph{Boundary of Validity} where relaxing Assumption~\ref{assump:authority-independence} invalidates a given guarantee.
+\end{remark}

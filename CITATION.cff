@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use or build upon this work, please cite it using the metadata below."
+type: report
+title: "Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems"
+authors:
+  - family-names: "Raber"
+    given-names: "Alex H."
+    affiliation: "Decapod Labs"
+    email: "ahr@decapodlabs.ai"
+date-released: 2026-12-29
+version: "2.0.0"
+license: MIT
+repository-code: "https://github.com/DecapodLabs/accountable-agentic-execution"
+url: "https://github.com/DecapodLabs/research"
+keywords:
+  - accountable agentic engineering
+  - cognitive coherence
+  - epistemic custody
+  - spatial intent
+  - formal governance state machines
+  - autonomous software engineering
+  - candidate-bound evidence
+abstract: >-
+  Architectural foundation for Accountable Agentic Engineering advancing the
+  central thesis that autonomous intelligence must be designed for continuity
+  of the undertaking rather than continuity of intelligence. Formalizes a
+  versioned governing state over heterogeneous transient participants,
+  intelligence-authority separation, cognitive coherence, spatial intent,
+  externally mediated metacognition, epistemic custody, compositional
+  correctness, and candidate-bound admission with explicit counterexamples,
+  apparatus evidence (Decapod and Memoria), and falsification targets.
+references:
+  - type: report
+    title: "Intent, Custody, Trajectory, and Proof: Toward Accountable Execution in Agentic Software Engineering (Archival v1)"
+    authors:
+      - family-names: "Raber"
+        given-names: "Alex H."
+        affiliation: "Decapod Labs"
+    year: 2026
+    url: "https://decapodlabs.github.io/accountable-agentic-execution/Accountable_Agentic_Execution.pdf"

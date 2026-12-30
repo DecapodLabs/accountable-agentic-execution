@@ -55,6 +55,10 @@ flowchart LR
 4. **Deterministic Test Suite (`artifact/tests/`):**
    - `test_study_boundaries.py`: Verifies Study B–D fleet fixtures remain synthetic and mixed studies fail closed.
    - `test_native_integration.py`: 12 positive and negative-control tests exercising Study F matched 3-arm synthetic dry-run, 4-mechanism stratification, `not_run` descriptive separation, mixed `data_kind` rejection, anti-inflation guards, false-success and narrated-refusal guards, undisclosed-confounding rejection, both burden and governance falsifiers, checked-in `v0.3.0` pilot segregation, and versioned `v0.3.1` process-parity requalification with `v0.3.0` preservation.
+   - `test_aae_reconstruction.py`: 9 deterministic integrity tests verifying `archive/v1-accountable-agentic-execution/ARCHIVE_MANIFEST.json` SHA-256 and byte parity across all 20 archived files, byte-identical preservation of original `paper/Accountable_Agentic_Execution.pdf`, structural validity and reproducibility-manifest hash parity of `paper/Accountable_Agentic_Engineering.pdf`, required metadata schemas (`REPRODUCIBILITY_MANIFEST.json`, `CITATION.cff`, `ABSTRACT.md`, `AUTHOR_REVIEW_PACKAGE.md`, `citation.bib`) pointing to canonical corpus `https://github.com/DecapodLabs/research` (`studies/DL-RES-001-accountable-agentic-engineering/`), zero private identifier leaks, zero `U+2014` characters in metadata/HTML, `1200x630` Open Graph PNG `pages/og-accountable-agentic-engineering.png` + complete OG/Twitter meta tags, four-layer discipline demarcation coverage, unified house notation shared with companion `DL-RES-002`, Riguet/Bernstein compositional proof citations, corrected `context-pilot/` polarity, and empirical separation from `DL-RES-002`.
+5. **Manuscript & Archival Publication Layer (`paper/`, `archive/`):**
+   - Canonical v2 LaTeX manuscript `paper/Accountable_Agentic_Engineering.tex` (37 pages) with 14 modular section files under `paper/aae/01-*.tex` .. `14-*.tex` and 69 verified references in `paper/aae_references.bib` (strictly separated in scope from companion `DL-RES-002` *Authority Is Not Intelligence*), compiled via Tectonic `0.17.0` into `paper/Accountable_Agentic_Engineering.pdf` and mirrored byte-for-byte into `pages/Accountable_Agentic_Engineering.pdf`.
+   - Verbatim archival v1 snapshot under `archive/v1-accountable-agentic-execution/` with `ARCHIVE_MANIFEST.json` (`source_commit_sha = d0ea9e060245ff4752ec494f46e1a06a7c1e90df`, `recommended_git_tag = "archive/v1-accountable-agentic-execution"`) and preserved intact `paper/Accountable_Agentic_Execution.pdf`.
 
 ## Data Flows
 
@@ -86,8 +90,8 @@ sequenceDiagram
 
 ## Deployment Topology
 
-- **Static publication:** `.github/workflows/deploy-pages.yml` builds `paper/Accountable_Agentic_Execution.pdf` and publishes `pages/index.html` to GitHub Pages on pushes to `main`. Static brand assets live alongside the landing page under `pages/assets/` (`logo-b.png` for the dark terminal surface and `logo-a.png` for `@media print` light-surface rendering) with zero external image hotlinks or third-party asset fetches.
-- **Validation CI:** `.github/workflows/decapod-validate.yml` installs the SHA-256-verified Decapod `v0.204.0` Linux release binary (`x86_64` / `aarch64`), runs `make check` and Study F synthetic fixture evaluation, and executes `decapod validate --format json` on pull requests and pushes to `main`.
+- **Static publication:** `.github/workflows/deploy-pages.yml` builds canonical `paper/Accountable_Agentic_Engineering.pdf` via `xu-cheng/latex-action@v3` and publishes `pages/index.html`, `pages/og-accountable-agentic-engineering.png`, `pages/assets/` (`logo-b.png` for dark terminal surface and `logo-a.png` for `@media print`), canonical `Accountable_Agentic_Engineering.pdf`, and preserved archival v1 `Accountable_Agentic_Execution.pdf` to GitHub Pages on pushes to `main`.
+- **Validation CI:** `.github/workflows/decapod-validate.yml` installs the SHA-256-verified Decapod `v0.206.0` Linux release binary (`x86_64` / `aarch64`), runs `make check` and Study F synthetic fixture evaluation, and executes `decapod validate --format json` on pull requests and pushes to `main`.
 
 ## Data and Contracts
 
@@ -152,7 +156,7 @@ Generated capability obligations: `persistent-state` is declared for this projec
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `e1e18745f1524ef2f6bfb2dd08b8fec6b41cfb05616e018c0d69cb197a78b915`
-- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `artifact/` (21 files), `context-pilot/` (2 files), `lab-example/` (3 files)
+- Repository signal fingerprint: `1fa8123bedd6e9ee7d4d37f414fb4196ce6cc919d2205d99ffa4cefe0e5e07da`
+- Significant implementation surfaces: `.github/` (2 files), `Makefile/` (1 files), `README.md/` (1 files), `archive/` (1 files), `artifact/` (22 files), `context-pilot/` (2 files), `lab-example/` (3 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -1,28 +1,31 @@
-.PHONY: all paper clean check artifact-check site-check tree
+.PHONY: all paper paper-v1 clean check artifact-check site-check tree
 
 all: check paper
 
 paper:
 	@echo "Checking for LaTeX compilation tools..."
-	@if command -v latexmk >/dev/null 2>&1; then \
-		echo "Compiling paper using latexmk..."; \
-		cd paper && latexmk -pdf Accountable_Agentic_Execution.tex; \
+	@if command -v tectonic >/dev/null 2>&1; then \
+		echo "Compiling canonical manuscript using tectonic..."; \
+		cd paper && tectonic Accountable_Agentic_Engineering.tex; \
+	elif command -v latexmk >/dev/null 2>&1; then \
+		echo "Compiling canonical manuscript using latexmk..."; \
+		cd paper && latexmk -pdf Accountable_Agentic_Engineering.tex; \
 	elif command -v pdflatex >/dev/null 2>&1; then \
 		echo "latexmk not found. Attempting compile using pdflatex and bibtex..."; \
-		cd paper && pdflatex Accountable_Agentic_Execution.tex && bibtex Accountable_Agentic_Execution && pdflatex Accountable_Agentic_Execution.tex && pdflatex Accountable_Agentic_Execution.tex; \
+		cd paper && pdflatex Accountable_Agentic_Engineering.tex && bibtex Accountable_Agentic_Engineering && pdflatex Accountable_Agentic_Engineering.tex && pdflatex Accountable_Agentic_Engineering.tex; \
 	else \
-		echo "Error: Neither latexmk nor pdflatex was found in PATH."; \
-		echo "Please install a LaTeX distribution (e.g., TeX Live or MiKTeX)."; \
+		echo "Error: Neither tectonic, latexmk, nor pdflatex was found in PATH."; \
+		echo "Please install Tectonic or a TeX Live distribution."; \
 		exit 1; \
 	fi
 
 clean:
-	@echo "Cleaning LaTeX temporary build files..."
-	@cd paper && rm -f *.aux *.log *.out *.toc *.synctex.gz *.fdb_latexmk *.fls *.bbl *.blg *.run.xml *.pdf
+	@echo "Cleaning LaTeX temporary build files (preserving tracked PDFs)..."
+	@cd paper && rm -f *.aux *.log *.out *.toc *.synctex.gz *.fdb_latexmk *.fls *.bbl *.blg *.run.xml
 
 check:
 	@echo "=== Verifying Repository Layout ==="
-	@for dir in paper paper/sections paper/figures paper/tables artifact artifact/tasks artifact/baselines artifact/decapod-runs artifact/scripts artifact/results docs .github .github/ISSUE_TEMPLATE; do \
+	@for dir in paper paper/aae paper/sections paper/figures paper/tables archive/v1-accountable-agentic-execution artifact artifact/tasks artifact/baselines artifact/decapod-runs artifact/scripts artifact/results docs .github .github/ISSUE_TEMPLATE; do \
 		if [ -d "$$dir" ]; then \
 			echo "[OK]  $$dir/"; \
 		else \
@@ -30,7 +33,7 @@ check:
 		fi \
 	done
 	@echo "\n=== Checking Tool Dependencies ==="
-	@for cmd in latexmk pdflatex bibtex python3 git; do \
+	@for cmd in tectonic latexmk pdflatex bibtex python3 git; do \
 		if command -v $$cmd >/dev/null 2>&1; then \
 			echo "[OK]  $$cmd is available"; \
 		else \
@@ -45,7 +48,7 @@ artifact-check:
 	@python3 -B artifact/scripts/validate_artifact.py
 	@python3 -B -m unittest discover -s artifact/tests -p 'test_*.py'
 	@python3 -B artifact/proof/test_native_integration_design.py
-	@python3 -c 'import json, pathlib; [json.loads(p.read_text()) for p in pathlib.Path("artifact").rglob("*.json")]; json.loads(pathlib.Path("docs/protocol-manifest.json").read_text()); print("validated JSON syntax")'
+	@python3 -c 'import json, pathlib; [json.loads(p.read_text()) for p in pathlib.Path("artifact").rglob("*.json")]; json.loads(pathlib.Path("docs/protocol-manifest.json").read_text()); json.loads(pathlib.Path("archive/v1-accountable-agentic-execution/ARCHIVE_MANIFEST.json").read_text()); json.loads(pathlib.Path("paper/REPRODUCIBILITY_MANIFEST.json").read_text()); print("validated JSON syntax")'
 
 site-check:
 	@echo "\n=== Validating Static Site ==="

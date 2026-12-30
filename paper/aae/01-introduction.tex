@@ -1,0 +1,91 @@
+\section{Introduction and Central Thesis}
+\label{sec:introduction}
+
+Autonomous software-engineering agents have crossed an architectural threshold: models that once emitted stateless completions now inspect repositories, synthesize multi-file patches, execute build graphs, query external services, and propose state transitions over production artifacts~\citep{jimenez2024swebench,yang2024sweagent,wang2025openhands}. Yet the dominant operational abstraction surrounding these systems remains anchored to the conversational session. Engineers launch a harness, supply a prompt, accumulate reasoning traces inside an ephemeral context window, and treat the resulting patch or pull request as the primary durable artifact. When sessions lengthen, architectures respond by enlarging context windows, compacting chat transcripts, or adding episodic vector caches attached to a single vendor runtime.
+
+These mechanisms share a tacit architectural assumption: that reliable autonomous execution is achieved by preserving \emph{continuity of intelligence}---keeping a single reasoning process alive, attentive, and internally coherent across the full duration of a task. This paper argues that this assumption is structurally untenable at engineering scale and proposes its architectural inversion.
+
+\begin{quote}
+\textbf{Central Thesis.} \emph{The architecture of autonomous intelligence must be designed for continuity of the undertaking, not continuity of intelligence.}
+\end{quote}
+
+An engineering undertaking---a software system, a scientific investigation, a regulatory control pipeline, or an operational fleet---persists across months or decades, across hundreds of concurrent modifications, across human personnel turnover, and across successive generations of foundation models and execution harnesses. Any individual reasoning process, whether biological or artificial, is necessarily finite, fallible, bounded in attention, and transient. A model invocation terminates when its token budget expires, its host restarts, its provider rotates weights, or a human switches from one workbench to another. Designing accountability around the uninterrupted lifetime of an intelligent actor couples the durability of an institution's work to the fragility of its most volatile component.
+
+\subsection{Why Session-Bound Reasoning Collapses Under Scale}
+
+Consider three structural stressors that routinely arise in nontrivial engineering environments:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+    \item \textbf{Turnover and cold resumption.} A reasoning session terminates partway through a multi-step modification, or an independent reviewer inspects a proposed change hours later using a different model family and harness. If intent, rejected hypotheses, unresolved obligations, and proof prerequisites live inside a vanished conversation transcript, the successor must reconstruct them from raw code diffs alone---a lossy inverse problem in which non-goals, negative constraints, and invalidated assumptions have already been erased.
+    \item \textbf{Heterogeneous concurrency.} Multiple autonomous agents and human engineers operate concurrently against a moving target baseline. Each actor holds only a partial view of the repository and may run under different prompts, tool loops, permission levels, and model capabilities. Even when version control isolates working directories syntactically, two independently valid patches can violate a system-wide semantic invariant upon composition, or invalidate previously collected verification evidence as the target base advances.
+    \item \textbf{Self-certifying completion claims.} When an autonomous system both generates a candidate modification and narrates its own compliance---``tests pass; policy respected; task complete''---verification collapses into self-attestation. Under stochastic generation, prompt injection, or misconfigured local harnesses, narrative fluency is orthogonal to factual validity. A system that accepts a model's report of verification as equivalent to independent verification cannot distinguish genuine proof from plausible confabulation.
+\end{enumerate}
+
+Increasing model parameter counts, reasoning-token budgets, or context-window lengths mitigates local mistakes inside a single trajectory, but it cannot resolve structural failures of custody, concurrent composition, stale evidence, or self-certification. Those are properties of the \emph{state transition architecture} enclosing the actors, not of any single actor's internal representation.
+
+\subsection{Demarcating the Discipline: The Computational Organization of Intelligence}
+\label{sec:discipline-demarcation}
+
+Before constructing formal definitions, we must separate the subject matter of this discipline from three neighboring engineering layers that dominate contemporary AI systems work. Much confusion in autonomous systems research arises from treating the \emph{computational organization of intelligence}---how distributed, transient autonomous cognition preserves metacognitive discipline, epistemic custody, independent governance, verification, and cognitive coherence over an enduring undertaking---as a mere feature of orchestration, tool wiring, or access control:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Agent Orchestration} (workflow routers, DAG task schedulers, multi-agent loop frameworks, and role-based chat graphs) governs \emph{control flow among active processes}: which prompt executes next, how retries are scheduled, and how messages route inside an orchestrator lifecycle. Orchestration coordinates live execution steps, but it does not establish an independent normative authority over shared state, nor does it preserve epistemic lineage or compositional proof once the orchestrator terminates or external agents join independently.
+    \item \textbf{Tool Connectivity} (Model Context Protocol transports, function-calling schemas, plugin registries, and agent-to-agent messaging envelopes~\citep{mcp2025architecture,a2a2026spec}) governs \emph{invocation transport and syntactic interoperability}: how a model discovers endpoints and serializes calls. Connectivity standardizes the wire, not the governing state machine, custody invariants, bilattice epistemology, or freshness rules that must hold across calls.
+    \item \textbf{Authorization Infrastructure} (IAM, RBAC, OAuth/OIDC, secret vaults, credential brokers, and OS/container sandbox permissions) governs \emph{principal eligibility and resource access}: whether an identity holds a valid token to write a file or call an API. A fully authorized agent carrying valid credentials can still overwrite an undocumented architectural invariant, launder an unverified hypothesis into shared memory, or merge two syntactically disjoint patches that break a global invariant.
+    \item \textbf{The Computational Organization of Intelligence (Accountable Agentic Engineering)} occupies the missing architectural plane above all three: it specifies the versioned governing state $G_t \in \Gspace$, the separation of generative proposal ($\genpol$) from normative admission ($\AdmitPhi$), externally mediated metacognitive feedback, typed epistemic custody over $\Lep$, and candidate-bound compositional verification that make distributed fleets of autonomous cognition coherent across time and turnover.
+\end{enumerate}
+
+Table~\ref{tab:discipline-layers} formalizes this four-layer demarcation. Our goal in this paper is not to defend the implementation feasibility of any particular tool; it is to establish the architectural foundations, mathematical invariants, and exact failure boundaries of this discipline, grounded in accumulated empirical evidence from experimental apparatuses built specifically to test those boundaries.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Architectural demarcation between adjacent AI infrastructure layers and the computational organization of intelligence.}
+\label{tab:discipline-layers}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Architectural Plane} & \textbf{Primary Concern} & \textbf{Representative Mechanisms} & \textbf{What Remains Unsolved Alone} \\
+\midrule
+Agent Orchestration & Live control flow, scheduling, role routing & Workflow DAGs, loop frameworks, multi-agent chat graphs & External authority independence, cross-harness cold handoff, compositional semantic proof \\
+Tool Connectivity & Transport, framing, capability discovery & MCP, A2A, JSON-RPC, function-calling schemas & Governing state transitions, custody exclusivity, epistemic bilattice gating, proof freshness \\
+Authorization Infrastructure & Principal identity, resource access, isolation & IAM/RBAC, OAuth/DPoP, secret brokers, OCI sandboxes & Spatial Intent preservation, contradiction-preserving knowledge, cross-patch invariant closure \\
+\textbf{Computational Organization of Intelligence} & \textbf{Continuity of the undertaking across transient cognition} & \textbf{Governing state $G_t$, external metacognition, Epistemic Custody, candidate-bound admission} & \textbf{Depends on lower layers for execution transport and physical trust enforcement; bounded by verifier strength} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Scope, Companion Architecture, and Contributions}
+
+Software engineering serves as our primary empirical domain because it provides unusually sharp observables: content-addressed state trees, deterministic compilers and test suites, explicit branch-protection boundaries, and machine-checkable cryptographic digests. Nevertheless, the underlying architectural principles govern the computational organization of intelligence wherever heterogeneous, transient autonomous actors modify shared high-consequence state over extended horizons.
+
+To maintain strict mathematical and empirical modularity across the Decapod Labs research program, this paper (\texttt{DL-RES-001}) establishes the foundational theory of \emph{Cognitive Coherence} across turning-over populations $P_t$. Companion monograph \texttt{DL-RES-002}~\citep{raber2026authority} develops the complementary theory of \emph{Independent Authority}: four-plane labeled transition systems $(\mathcal{I}, \mathcal{X}, \mathcal{K}, \Phi)$, weak-simulation proofs of substitution invariance, plane-collapse impossibility, the five-stratum physical enforcement ladder ($S_0$--$S_4$), and cross-host qualification across unmodified execution harnesses. Both papers share a unified house notation without symbol collisions.
+
+Specifically, this paper makes six contributions:
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+    \item \textbf{Formal Governing State Machine and Minimality (Sections~\ref{sec:intelligence-authority}--\ref{sec:formal-model}).} Taking the typed separation between proposal $\genpol$ and admission $\AdmitPhi$ as our architectural premise, we define coupled small-step operational semantics over $(S_t, G_t) \in \Sart \times \Gspace$ with $G_t = (\Int_t, K_t, A_t, T_t, E_t)$ and prove turnover-invariant replayability together with exact five-component state minimality via ablation (Theorem~\ref{thm:minimality}).
+    \item \textbf{Two-Way Logical Independence of Cognitive Coherence (Section~\ref{sec:cognitive-coherence}).} We formalize \emph{Cognitive Coherence} and prove both directions of logical independence ($\mathcal{P}_i \not\Rightarrow \Coh$, $\bigwedge_i \mathcal{P}_i \not\Rightarrow \Coh$, and $\Coh \not\Rightarrow \mathcal{P}_i$) against distributed consensus, strong data consistency, value alignment, and pointwise correctness (Theorem~\ref{thm:two-way-independence}).
+    \item \textbf{Spatial Intent Complexity and Externally Mediated Metacognition (Sections~\ref{sec:spatial-intent}--\ref{sec:metacognition}).} We operationalize \emph{Spatial Intent} via discrete-event supervisory languages, proving NP-hardness of minimum-token constraint projection, bounded-support polynomial tractability, and an inverted-U optimal context budget (Theorem~\ref{thm:context-projection}). Anchoring \emph{Externally Mediated Metacognition} in CEGIS/OGIS, we prove an exact Chernoff convergence bound (Proposition~\ref{prop:bounded-recovery}), acyclic convergence versus 2-cycle oscillation (Theorem~\ref{thm:defect-interference}), and a dual-controller token-amplification bound (Proposition~\ref{prop:dual-controller}).
+    \item \textbf{Epistemic Custody Bilattice (Section~\ref{sec:epistemic-custody}).} We formalize knowledge custody over a two-dimensional empirical-warrant $\times$ normative-authority bilattice $\Lep$, proving an AGM-consistency versus non-destructive audit-custody impossibility resolved by indexed active-view projection (Theorem~\ref{thm:agm-impossibility}) and a least-fixed-point derivation warrant bound preventing echo-chamber laundering (Theorem~\ref{thm:warrant-bound}).
+    \item \textbf{Exact Compositional Characterization and Optimistic Reconciliation Bounds (Sections~\ref{sec:compositional}--\ref{sec:candidate-evidence}).} Distinguishing three-way syntactic merge from sequential composition via Bernstein's conditions, we prove that an invariant $\Psi$ is 3-way merge-closed across disjoint write footprints \emph{if and only if} $\Psi$ is Riguet-difunctional (Theorem~\ref{thm:difunctionality}). We pair collision-resistant evidence freshness (Lemma~\ref{lem:freshness}) with an exact throughput, starvation, sharding, and optimal speculative batch-size theorem for continuous reconciliation (Theorem~\ref{thm:reconcile-throughput}).
+    \item \textbf{Strictly Scoped Apparatus Evidence and Falsification Protocol (Sections~\ref{sec:empirical}--\ref{sec:negative-results}).} We ground these results in version-pinned evidence from \texttt{Decapod} (\texttt{\#2703/\#2704/\#2239}), the Study~F pre-freeze pilot, the matched \texttt{context-pilot/}, Study~E, and \texttt{Memoria} (\texttt{\#138/\#230}), explicitly preserving negative results, confounders, and refutable falsification targets.
+\end{enumerate}
+
+Table~\ref{tab:claim-taxonomy} summarizes the epistemic discipline governing every subsequent section.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Epistemic classification enforced throughout this manuscript. Every statement belongs to exactly one category; stronger categories may never be inferred silently from weaker ones.}
+\label{tab:claim-taxonomy}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+\textbf{Category} & \textbf{Form of Warrant} & \textbf{Prohibited Inference} \\
+\midrule
+Conceptual Definition & Formal specification of symbols, domains, and relations & Does not assert that any deployed system satisfies the definition \\
+Architectural Assumption & Explicit declaration of trust boundary, threat model, or runtime precondition & May not be treated as universally enforced in commodity hosts \\
+Proved Lemma / Proposition / Theorem & Deductive proof from declared definitions and assumptions, paired with a counterexample relaxing a hypothesis & Does not hold outside stated hypotheses or under unmediated bypass \\
+Empirical Observation & Revision-pinned, SHA-256-bound apparatus measurement with sample size $N$, scope, and confounders & Does not generalize to unmeasured hosts, unexecuted studies, or causal treatment effects \\
+\bottomrule
+\end{tabularx}
+\end{table}

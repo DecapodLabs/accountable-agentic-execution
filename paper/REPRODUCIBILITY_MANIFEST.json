@@ -1,0 +1,204 @@
+{
+  "schema_version": "aae-reproducibility-manifest.v1",
+  "manuscript_title": "Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems",
+  "author": "Alex H. Raber",
+  "affiliation": "Decapod Labs",
+  "email": "ahr@decapodlabs.ai",
+  "source_repository_url": "https://github.com/DecapodLabs/accountable-agentic-execution",
+  "canonical_corpus_url": "https://github.com/DecapodLabs/research",
+  "canonical_corpus_path": "studies/DL-RES-001-accountable-agentic-engineering/",
+  "companion_monograph_path": "studies/DL-RES-002-authority-is-not-intelligence/",
+  "base_commit_before_reconstruction": "d0ea9e060245ff4752ec494f46e1a06a7c1e90df",
+  "build_toolchain": {
+    "typesetter": "Tectonic 0.17.0",
+    "build_command": "cd paper && tectonic Accountable_Agentic_Engineering.tex",
+    "ci_latex_action": "xu-cheng/latex-action@v3 (-pdf -interaction=nonstopmode)",
+    "python_verification": "make check && python3 -B artifact/scripts/evaluate_native_integration.py --input artifact/fixtures/native-integration --data-kind synthetic_fixture"
+  },
+  "apparatus_versions_cited": {
+    "decapod_assurance_report": {
+      "repo": "https://github.com/DecapodLabs/decapod",
+      "version": "v0.201.0 + PR #2684",
+      "commit": "31895f41cd11ef535c79ed912efe30031001f656",
+      "report_path": "docs/conformance/empirical-assurance-report-2704.md",
+      "contracts_sha256": "bbe3e45908a47e188d8906f296499f83c8346015703e4bd133543b8e5bf2bd26"
+    },
+    "decapod_read_only_observation": {
+      "repo": "https://github.com/DecapodLabs/decapod",
+      "version": "v0.183.0 + PR #2345 (#2239)",
+      "commit": "0889e9e3e",
+      "binary_sha256": "a4f44db83771dcc46c51da0a1a977e23d27ccce06c7a1a1e05fdc73b0a6d0e01",
+      "report_path": "docs/conformance/observed-read-only-evidence-qualification-v0.183.md"
+    },
+    "memoria_epistemic_custody_benchmarks": {
+      "repo": "https://github.com/DecapodLabs/memoria",
+      "version": "v0.2.0",
+      "commit": "b674104731a8fa65969ac21020dba825d604143f",
+      "reports": [
+        "docs/benchmarks/issue-138-168-172-qualification.md",
+        "docs/benchmarks/issue-230-outcome-recall-experiment.md"
+      ],
+      "issue_230_corpus_sha256": "85fe8106f92c4e3fe83a7df0fdb29a639ab2349d9fc42d668da75b8ef616c676"
+    },
+    "study_f_pre_freeze_pilots": {
+      "decapod_versions": [
+        "0.180.4",
+        "0.182.1"
+      ],
+      "pincher_versions": [
+        "0.3.0",
+        "0.3.1"
+      ],
+      "amnion_version": "0.3.0",
+      "status": "descriptive_only (confounded = true; confirmatory_execution_authorized = false)"
+    },
+    "matched_context_pilot": {
+      "path": "context-pilot/",
+      "runtime": "Ollama 0.40.3 (qwen3-coder:30b, seed 26, temperature 0)",
+      "status": "exploratory_diagnostic"
+    },
+    "study_e_longitudinal_snapshot": {
+      "repo": "https://github.com/DecapodLabs/decapod",
+      "commit": "e7df80d8234a80c490f6fe2119a6cff32135a386",
+      "status": "observational_non_causal"
+    },
+    "companion_monograph_cross_reference": {
+      "study_id": "DL-RES-002",
+      "title": "Authority Is Not Intelligence: Architectural Independence in Autonomous Computational Systems",
+      "scope": "Four-plane substitution invariance, five-stratum enforcement (S0-S4), Omnigent #2693, rootless Podman OCI confinement, hosted GitHub Ruleset 30477505 (#2694, honestly open), and full Memoria v0.1.1-v0.3.0 CLI<->MCP qualification"
+    }
+  },
+  "artifacts": {
+    "canonical_tex": {
+      "path": "paper/Accountable_Agentic_Engineering.tex",
+      "sha256": "20d00b1f40c9fda16aaf4d3636ecdfa0d6ba42cf4915cafc09ef96d31900a165",
+      "bytes": 8666
+    },
+    "canonical_pdf": {
+      "path": "paper/Accountable_Agentic_Engineering.pdf",
+      "sha256": "674d7f45e65f40f8dc51fcb347fbd154e541fb9422369b681e03edaf50a0e1bc",
+      "bytes": 465571,
+      "pages": 37
+    },
+    "bibliography": {
+      "path": "paper/aae_references.bib",
+      "sha256": "46a9063ffd04163efcca3878b9c101e4efebf456b3cc84764c70dc993fd2d982",
+      "bytes": 21851
+    },
+    "abstract_md": {
+      "path": "paper/ABSTRACT.md",
+      "sha256": "8610bd9a63f3e03bfc1572649236b3fbc199df14988244e2e89abab39d2f0a16",
+      "bytes": 3573
+    },
+    "author_review_package": {
+      "path": "paper/AUTHOR_REVIEW_PACKAGE.md",
+      "sha256": "382d2be20d2c64e9aed0abc133da45b849e8487377027e0db423d5354b5bf338",
+      "bytes": 5068
+    },
+    "citation_cff": {
+      "path": "CITATION.cff",
+      "sha256": "ec16d204890bf3f4db45f2d96e7ce0e37627843e9b8346f8d5005a714a72e970",
+      "bytes": 1746
+    },
+    "citation_bib": {
+      "path": "paper/citation.bib",
+      "sha256": "dcb12490035ade63abeec9582d2f7236861cf41715ba000f749868f0e327d6b6",
+      "bytes": 638
+    },
+    "archival_v1_pdf": {
+      "path": "paper/Accountable_Agentic_Execution.pdf",
+      "sha256": "d7ef845109e2093b113f0a6ba77b544ff7f12c1cc32e452d8091a40ce354c68d",
+      "bytes": 222301
+    },
+    "archival_v1_manifest": {
+      "path": "archive/v1-accountable-agentic-execution/ARCHIVE_MANIFEST.json",
+      "sha256": "c2d370e6dcb317906110b2308316b88da6af7bfca6b114bc02394af51be05d2b",
+      "bytes": 6850
+    },
+    "sections": [
+      {
+        "path": "paper/aae/01-introduction.tex",
+        "sha256": "42551bf635072348c1a86bb7ba8d623f0028ee3275276d86efdb92259b4bc8b6",
+        "bytes": 15457
+      },
+      {
+        "path": "paper/aae/02-externalization.tex",
+        "sha256": "f337973b199c9dc519bb35e67cefbb143010f3ab452a6b5376e24e77bb8961cf",
+        "bytes": 7401
+      },
+      {
+        "path": "paper/aae/03-intelligence-vs-authority.tex",
+        "sha256": "e2a9fcb5cfe4640bb8742f6ba30da587189861974c9c746a00a6028bcc31411e",
+        "bytes": 5468
+      },
+      {
+        "path": "paper/aae/04-formal-model.tex",
+        "sha256": "ebeb75c2e3d04dc06c7e5491ae8665ff9cfc56032b8fc5b3208251d0f51e5944",
+        "bytes": 21169
+      },
+      {
+        "path": "paper/aae/05-cognitive-coherence.tex",
+        "sha256": "39876e70729030f4f1e19a632fb48b2a0f50fdfbbb9011eb11075aa9028daed5",
+        "bytes": 12740
+      },
+      {
+        "path": "paper/aae/06-spatial-intent.tex",
+        "sha256": "3b492d3ff08d37b7356cdbd5f7ba28c781db7aa4e2b3287ce6578fbc89207982",
+        "bytes": 12516
+      },
+      {
+        "path": "paper/aae/07-externally-mediated-metacognition.tex",
+        "sha256": "59c0fe712359459350198c8752fc1a6ff86b217ed4e233b207224aa75996225e",
+        "bytes": 15740
+      },
+      {
+        "path": "paper/aae/08-epistemic-custody.tex",
+        "sha256": "27aa3e0ee38709107e9ff94bb18d2e00e828446aca16f5c030a2d0ddf3715b49",
+        "bytes": 20687
+      },
+      {
+        "path": "paper/aae/09-compositional-correctness.tex",
+        "sha256": "f1f2709dfc01c927120072b40ea821e4bdb32c3da94f660865b9dbf6a71494e2",
+        "bytes": 12790
+      },
+      {
+        "path": "paper/aae/10-candidate-bound-evidence.tex",
+        "sha256": "17b3d5d22a6b1c6b010dc4899eca06a84fe5aea78d9d953f0979022f333f59a6",
+        "bytes": 12659
+      },
+      {
+        "path": "paper/aae/11-empirical-instantiation.tex",
+        "sha256": "a7bd974a4506938d2df83ff3160dd406620788cbf47d913deb24a158148a6828",
+        "bytes": 20215
+      },
+      {
+        "path": "paper/aae/12-related-work.tex",
+        "sha256": "1dee1fbedd7dba6425759b117e08a16a39a086b265e82b8ac92bf69a023323dd",
+        "bytes": 9232
+      },
+      {
+        "path": "paper/aae/13-negative-results-and-falsification.tex",
+        "sha256": "b299e1ac283f6915cdc2156925bb22f6e3a0c44b69c2e0acdc9474b9b8c03d49",
+        "bytes": 9518
+      },
+      {
+        "path": "paper/aae/14-implications-and-conclusion.tex",
+        "sha256": "1fb32b717ee66398cb901f4482507efb6afeab8d09c236df269fc0583f42e636",
+        "bytes": 7244
+      }
+    ],
+    "og_preview_png": {
+      "path": "pages/og-accountable-agentic-engineering.png",
+      "sha256": "1c43654d05f95380018676fa67099176a32a5da2aa0e20011f3649755f24c7b1",
+      "bytes": 57048
+    }
+  },
+  "verification_status": {
+    "latex_errors": 0,
+    "undefined_citations": 0,
+    "undefined_references": 0,
+    "font_warnings": 0,
+    "bibliography_entries": 69,
+    "confirmatory_controlled_studies_executed": false
+  }
+}

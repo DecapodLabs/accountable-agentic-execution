@@ -1,0 +1,78 @@
+\section{Cognitive Coherence}
+\label{sec:cognitive-coherence}
+
+A central obstacle to rigorous discourse on multi-agent engineering is terminological slippage. Practitioners frequently describe multi-agent failures using borrowed vocabulary---``consensus,'' ``consistency,'' ``alignment,'' or ``correctness''---each of which denotes a well-defined classical property that is neither necessary nor sufficient for durable engineering coherence across transient autonomous participants. Earlier work in design rationale systems---notably \texttt{gIBIS}~\citep{conklin1988gibis} and Questions--Options--Criteria (\texttt{QOC})~\citep{maclean1991qoc}---recognized that preserving the argumentative structure behind engineering choices matters across team turnover, but treated rationale strictly as advisory human hypertext decoupled from formal state-transition admission. We define \emph{Cognitive Coherence} directly over our coupled SOS model and prove its strict \emph{two-way logical independence} from all four classical reliability properties.
+
+\subsection{Formal Definition of Cognitive Coherence}
+
+\begin{definition}[Cognitive Coherence]
+\label{def:cognitive-coherence}
+Let $(S_t, G_t) \in \Sart \times \Gspace$ be a coupled configuration with $G_t = (\Int_t, K_t, A_t, T_t, E_t)$, custody tuple $A_t = (L_t, D_t, W_t, \mathrm{Pol}_t)$, and active participant population $P_t = H_t \cup M_t$. For any active actor $p \in P_t$ holding a lease on task $\tid \in \mathrm{dom}(L_t)$ ($L_t(\tid) \neq \varnothing$), let $\Sigma_t(p, \tid)$ denote the effective decision context resolved by $p$ via $\Gamma_\downarrow$ prior to proposing an operation. The system exhibits \emph{Cognitive Coherence} at epoch $t$, written $\Coh(S_t, G_t, P_t) = 1$, if and only if all four structural conditions hold simultaneously:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Intent Anchoring:} Every active task $\tid$ with non-empty $L_t(\tid)$ references an explicit, non-superseded projection in $\Int_t$ whose admissible constraint subspace $\mathcal{C}^{\mathrm{inv}}_t$ and target acceptance predicates $\Omega_t$ are resolvable by any authorized cold successor $p' \in P_{t'}$ without access to $p$'s private conversational transcript.
+    \item \textbf{Custody Non-Contradiction:} Active leases in $L_t$ satisfy INV-2 (well-formed exclusivity and shared-lease compatibility over bound workspaces $W_t$), and every declared cross-task dependency edge $(\tid_1, \tid_2) \in D_t$ is externally materialized in $A_t$ rather than implicit in one actor's prompt history.
+    \item \textbf{Epistemic Traceability:} Every decision or factual premise relied upon in $\Sigma_t(p, \tid)$ maps to a content-addressed provenance vertex in $K_t$ whose bilattice label in $\Lep$, temporal validity window, supersession lineage, and unresolved contradictions ($\top_{\mathrm{con}}$) are preserved without silent erasure.
+    \item \textbf{Admission--Evidence Closure:} No artifact transition advances accepted baseline state from $S_t$ to $S_{t+1}$ unless its candidate-bound receipt $\rE \in E_t$ satisfies $\AdmitPhi(G_t, o) = \mathrm{Admit}$, certifying both local constraints and post-composition integration against the exact target baseline and accepted policy $\mathrm{Pol}_t$.
+\end{enumerate}
+\end{definition}
+
+Notice what Definition~\ref{def:cognitive-coherence} deliberately \emph{excludes}: it does not require participants $p_1, p_2 \in P_t$ to share identical model weights, identical hidden chain-of-thought representations, identical prompts, or simultaneous existence. Two agents executing days apart on different model families achieve Cognitive Coherence if both anchor to $\Int_t$, respect custody $(L_t, D_t, W_t, \mathrm{Pol}_t)$, inherit provenance-bearing claims and unresolved contradictions from $K_t$, and submit candidate transitions to the exact-state admission gate $\AdmitPhi$.
+
+\subsection{Two-Way Logical Independence from Classical Properties}
+
+Showing only that classical properties fail to imply Cognitive Coherence proves mere insufficiency. To establish that Cognitive Coherence occupies a genuinely orthogonal dimension of systems reliability, we prove \emph{two-way logical independence}: none of the four classical properties implies $\Coh$ (even jointly), and conversely $\Coh$ does not imply any of the four classical properties individually.
+
+\begin{theorem}[Two-Way Logical Independence of Cognitive Coherence]
+\label{thm:two-way-independence}
+Let $\mathcal{P}_1 = \mathcal{P}_{\mathrm{cons}}$ denote multi-replica distributed consensus (Paxos, Raft, or BFT agreement on a totally ordered log~\citep{lamport1998paxos,ongaro2014raft,lamport1982byzantine}), $\mathcal{P}_2 = \mathcal{P}_{\mathrm{data}}$ denote strong data consistency (linearizability or strict serializability over read/write objects~\citep{herlihy1990linearizability,gray1981transaction}), $\mathcal{P}_3 = \mathcal{P}_{\mathrm{align}}$ denote single-model preference/value alignment (RLHF or Constitutional AI~\citep{ouyang2022instructgpt,bai2022constitutional}), and $\mathcal{P}_4 = \mathcal{P}_{\mathrm{point}}$ denote pointwise local patch correctness (each active branch passes local compiler and unit tests~\citep{hoare1969axiomatic,bessey2010billion}). Then over the space of coupled engineering systems:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Insufficiency:} For every $i \in \{1,2,3,4\}$, $\mathcal{P}_i \not\Rightarrow \Coh$, and moreover their conjunction does not imply Cognitive Coherence:
+    \[
+        \bigl(\mathcal{P}_{\mathrm{cons}} \land \mathcal{P}_{\mathrm{data}} \land \mathcal{P}_{\mathrm{align}} \land \mathcal{P}_{\mathrm{point}}\bigr) \;\not\Longrightarrow\; \Coh(S_t, G_t, P_t).
+    \]
+    \item \textbf{Non-necessity:} Conversely, for every $i \in \{1,2,3,4\}$, Cognitive Coherence does not imply $\mathcal{P}_i$:
+    \[
+        \forall\, i \in \{1,2,3,4\}:\qquad \Coh(S_t, G_t, P_t) \;\not\Longrightarrow\; \mathcal{P}_i.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We exhibit explicit formal SOS configurations separating both directions.
+
+\emph{Part (1) (Insufficiency---single joint witness suffices for both $\bigwedge_i \mathcal{P}_i \not\Rightarrow \Coh$ and each individual $\mathcal{P}_i \not\Rightarrow \Coh$):}
+Consider a Raft-replicated, strictly linearizable Git forge hosting two aligned autonomous agents $m_1, m_2 \in M_t$ ($\mathcal{P}_{\mathrm{cons}} = 1$, $\mathcal{P}_{\mathrm{data}} = 1$, $\mathcal{P}_{\mathrm{align}} = 1$). Agent~$m_1$ edits \texttt{pricing.py} to assume field \texttt{tax\_exempt} is deprecated based on an unrecorded assumption in its private session; Agent~$m_2$ concurrently edits \texttt{limits.py} to enforce a cap invariant over \texttt{tax\_exempt}. Both branches pass their local compiler and unit tests against base $S_0$ ($\mathcal{P}_{\mathrm{point}} = 1$), and both commits replicate linearizably through Raft. Yet neither task registers a dependency edge in $D_t$, the conflicting assumption is absent from $K_t$ (violating Epistemic Traceability), and promotion occurs without post-composition evidence $\rE \in E_t$ certifying the merged state against the global invariant $\Psi$ (violating Admission--Evidence Closure, as proved in Theorem~\ref{thm:difunctionality}). Hence $\mathcal{P}_1 \land \mathcal{P}_2 \land \mathcal{P}_3 \land \mathcal{P}_4 = 1$ while $\Coh(S_t, G_t, P_t) = 0$.
+
+\emph{Part (2) (Non-necessity---four SOS witnesses with $\Coh = 1$ and $\mathcal{P}_i = 0$):}
+\begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=2pt]
+    \item $\Coh \not\Rightarrow \mathcal{P}_{\mathrm{cons}}$: Consider a single-node local-first repository enforcing Definition~\ref{def:transition} with complete mediation over a local Git store and local verifier $\mathcal{V}$. All four conditions of Definition~\ref{def:cognitive-coherence} hold at every epoch ($\Coh = 1$), yet no multi-replica consensus protocol exists or is satisfied ($\mathcal{P}_{\mathrm{cons}} = 0$).
+    \item $\Coh \not\Rightarrow \mathcal{P}_{\mathrm{data}}$: Consider two disconnected Git clones synchronized asynchronously by three-way reconciliation~\citep{shapiro2011crdt} where each clone reads its own immutable snapshot digest and $\AdmitPhi$ enforces fast-forward-only admission against the exact remote baseline (rejecting stale receipts under Lemma~\ref{lem:freshness}). During a network partition, reads across clones violate linearizability ($\mathcal{P}_{\mathrm{data}} = 0$), yet every active task remains intent-anchored, custody-disjoint on its local branch, epistemically traceable to pinned snapshots, and blocked from admitting stale transitions ($\Coh = 1$).
+    \item $\Coh \not\Rightarrow \mathcal{P}_{\mathrm{align}}$: Replace the aligned model in $M_t$ with an unaligned stochastic mutator or adversarial fuzzing policy $\genpol$ ($\mathcal{P}_{\mathrm{align}} = 0$) enclosed inside a completely mediated SOS kernel satisfying Assumption~\ref{assump:authority-independence}. Every invalid or policy-weakening proposal triggers \textsc{SOS-Deny}, leaving $S_t$ untouched and appending a typed denial event to $T_t$; only proposals carrying valid independent receipts $\rE \in E_t$ advance $S_t$. Thus $\Coh = 1$ holds identically despite $\mathcal{P}_{\mathrm{align}} = 0$ (at the cost of higher denial rates and lower liveness).
+    \item $\Coh \not\Rightarrow \mathcal{P}_{\mathrm{point}}$: Consider an active repair task $\tid$ holding an exclusive lease on isolated workspace $\ws = W_t(\tid)$ midway through a multi-step migration where a local unit test on the unpromoted branch $\ws$ currently fails ($\mathcal{P}_{\mathrm{point}} = 0$). Because the unpromoted workspace is isolated from the accepted baseline (INV-3), the active defect is recorded in $T_t$ and $K_t$, and $\AdmitPhi$ refuses \texttt{candidate.admit} until verification passes, all four clauses of Definition~\ref{def:cognitive-coherence} hold simultaneously ($\Coh = 1$) even though the active branch is not pointwise locally green.
+\end{enumerate}
+\end{proof}
+
+Table~\ref{tab:coherence-contrast} summarizes the exact scope and blind spots of each paradigm.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Formal contrast between Cognitive Coherence and four classical reliability properties.}
+\label{tab:coherence-contrast}
+\begin{tabularx}{\textwidth}{@{}lXXXX@{}}
+\toprule
+\textbf{Property} & \textbf{Object Governed} & \textbf{Canonical Mechanism} & \textbf{What It Solves} & \textbf{Remaining Blind Spot} \\
+\midrule
+Distributed Consensus & Replicated operation log & Paxos, Raft, PBFT & Replica agreement despite crashes/Byzantine faults & Silent agreement on semantically incoherent or unproved transitions \\
+Data Consistency & Read/write register histories & Linearizability, serializability, CRDTs & Visibility and ordering of storage mutations & Provenance loss, silent contradiction overwrite, intent drift \\
+Value Alignment & Model policy $\genpol$ & RLHF, Constitutional AI & Single-model behavioral safety and helpfulness & Cross-session turnover, custody collisions, stale proofs \\
+Pointwise Correctness & Individual workspace $f(S)$ & Type systems, unit tests, static analysis & Local specification compliance of one artifact & Non-compositional interference across concurrent candidates \\
+\textbf{Cognitive Coherence} & \textbf{Coupled $(S_t, G_t)$ across $P_t$} & \textbf{$\Int_t$, $A_t$, Bilattice $\Lep$, $\AdmitPhi$} & \textbf{Continuity of the undertaking across transient actors} & \textbf{Does not replace model intelligence or guarantee semantic truth beyond configured verifiers} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{counterexample}[Over-Constraining Coherence Into Bureaucratic Paralysis]
+\label{ce:coherence-overhead}
+Cognitive Coherence is not monotonic in governance ceremony. Suppose an undertaking enforces heavyweight Intent Anchoring, Custody leasing, and full repository re-verification on trivial single-line typographical fixes or exploratory throwaway prototypes whose risk surface is near zero. Let $C_{\mathrm{gov}}$ denote governance overhead (session bootstrap, worktree provisioning, spec review, verification runtime) and $C_{\mathrm{err}}$ denote expected defect cost without governance. Whenever $C_{\mathrm{gov}} > C_{\mathrm{err}}$, enforcing full Cognitive Coherence reduces net engineering utility (as observed quantitatively in Section~\ref{sec:empirical}, where debug-CLI governed workflows consumed $32.4$--$56.3$\,s per disposable task versus $<0.1$\,s for raw Git operations). Coherence architecture must therefore be risk-stratified: proportional to consequence and concurrency hazard, never applied as a uniform ritual regardless of task scale.
+\end{counterexample}

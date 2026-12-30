@@ -1,0 +1,74 @@
+\section{Spatial Intent}
+\label{sec:spatial-intent}
+
+In conversational AI workflows, intent is typically treated as a scalar utterance: a prompt string emitted once at the start of a chat. That representation fails systematically in complex systems engineering because an engineering objective is never a single point; it is a constrained region of acceptable target states together with rules restricting how the system may move from its present state to that region. This structure has direct roots in two classical formal traditions: \emph{supervisory control of discrete-event systems}~\citep{ramadge1987supervisory}, where a supervisor restricts the plant's controllable event sequences to a legal specification sublanguage, and \emph{problem-domain requirements engineering}~\citep{jackson1995problem,jackson2001problemframes}, which separates desired behavior in the problem world from the machine's local specification and domain invariants. We operationalize this structure for discrete versioned artifact trees as \emph{Spatial Intent}.
+
+\subsection{Operational Formalization}
+
+\begin{definition}[Spatial Intent]
+\label{def:spatial-intent}
+At governing epoch $t$, the \emph{Spatial Intent} component $\Int_t$ of governing state $G_t$ is a four-tuple
+\[
+    \Int_t \;=\; \bigl(\Omega_t,\, \mathcal{C}^{\mathrm{inv}}_t,\, \mathcal{T}^{\mathrm{adm}}_t,\, \Eesct\bigr),
+\]
+defined over discrete artifact state space $\Sart$ and finite state trajectories $\rho = (S_0, S_1, \dots, S_k) \in \Sart^+$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Target Outcome Region} $\Omega_t \subseteq \Sart$: the set of acceptable terminal artifact states satisfying the functional objectives authorized by human principals $H_t$.
+    \item \textbf{Admissible Constraint Subspace} $\mathcal{C}^{\mathrm{inv}}_t \subseteq \Sart$: the intersection of all mandatory safety, security, architectural, compatibility, and non-goal invariants in the active constraint family $C_t$,
+    \[
+        \mathcal{C}^{\mathrm{inv}}_t \;=\; \bigcap_{\psi \in C_t} \{S \in \Sart \mid \psi(S) = 1\},
+    \]
+    which must hold across every admitted baseline state along the undertaking's evolution.
+    \item \textbf{Admissible Trajectory Language} $\mathcal{T}^{\mathrm{adm}}_t \subseteq \Sart^+$: the legal specification sublanguage of finite state sequences $\rho = (S_0, S_1, \dots, S_k)$ starting at accepted base $S_0 \in \mathcal{C}^{\mathrm{inv}}_t$ such that:
+    \begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=1pt]
+        \item $S_k \in \Omega_t \cap \mathcal{C}^{\mathrm{inv}}_t$ (terminal acceptability within the admissible constraint subspace);
+        \item every intermediate promoted checkpoint satisfies $S_i \in \mathcal{C}^{\mathrm{inv}}_t$; and
+        \item every transition step $(S_{i-1}, S_i)$ respects declared scope boundaries (e.g., forbidden path mutations, non-destructive migration rules, and monotonicity of security policy).
+    \end{enumerate}
+    \item \textbf{Escalation Predicate Set} $\Eesct$: a finite set of decidable ambiguity, conflict, and authority-boundary predicates $\pi: \Gspace \times \Op \to \{0,1\}$ that, when triggered, halt autonomous transition via \textsc{SOS-Escalate} and require principal resolution $h \in H_t$ rather than speculative completion.
+\end{enumerate}
+\end{definition}
+
+Under Definition~\ref{def:spatial-intent}, a natural-language user prompt $u$ is merely a lossy \emph{projection} of $\Int_t$: it typically names a coarse superset $\widehat{\Omega}(u) \supseteq \Omega_t$ while leaving the vast majority of $\mathcal{C}^{\mathrm{inv}}_t$, $\mathcal{T}^{\mathrm{adm}}_t$, and $\Eesct$ implicit in repository specifications, security policies, and prior decisions. The central engineering problem of pre-inference context resolution ($\Gamma_{\mathrm{orient}}$) is not simply ``providing more context,'' but selecting a \emph{bounded-token constraint projection} $C^{\mathrm{res}} \subseteq C_t$ that covers the constraints active on a task without exceeding finite model attention capacity.
+
+\subsection{Complexity, Tractability, and Inverted-U Optimality of Constraint Projection}
+
+Let $\Sart = \prod_{k \in \mathcal{F}} \mathcal{D}_k$ be a repository decomposed into files or logical components $\mathcal{F}$. For a task $\tid$ touching component footprint $U(\tid) \subseteq \mathcal{F}$, let $C_t(\tid) = \{\psi \in C_t \mid \Supp(\psi) \cap U(\tid) \neq \varnothing\}$ denote the finite set of active invariants whose support intersects the task. Suppose governing state $G_t$ exposes a corpus of context documents (spec sections, policy files, ADRs, epistemic records) $\mathcal{D} = \{d_1, \dots, d_m\}$, where each document $d \in \mathcal{D}$ carries positive integer token cost $w(d) \in \mathbb{N}_+$ and specifies a constraint subset $\mathrm{Cov}(d) \subseteq C_t(\tid)$. Given a finite prompt budget $B_{\mathrm{ctx}} \in \mathbb{N}_+$, the \emph{Minimum-Token Constraint Projection Problem} asks for a subset $\mathcal{S} \subseteq \mathcal{D}$ minimizing $\sum_{d \in \mathcal{S}} w(d)$ subject to $\bigcup_{d \in \mathcal{S}} \mathrm{Cov}(d) = C_t(\tid)$.
+
+\begin{theorem}[Finite-Budget Constraint Projection: Complexity, Tractability, and Inverted-U Optimality]
+\label{thm:context-projection}
+Consider the Minimum-Token Constraint Projection Problem over active constraint set $C_t(\tid)$ and document corpus $\mathcal{D}$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{NP-hardness (unstructured corpora):} Determining whether there exists a constraint-covering projection $\mathcal{S} \subseteq \mathcal{D}$ with total token cost $\sum_{d \in \mathcal{S}} w(d) \le B_{\mathrm{ctx}}$ is \textup{NP}-complete (and computing the minimum-token cover is \textup{NP}-hard). Standard greedy token-normalized coverage achieves an approximation ratio of $H(|C_t(\tid)|) \le 1 + \ln|C_t(\tid)|$, which is tight up to lower-order factors unless $\mathrm{P} = \mathrm{NP}$.
+    \item \textbf{Polynomial tractability under modular support decomposition:} If the repository's specification architecture follows Parnas information-hiding decomposition~\citep{parnas1972criteria} such that every active invariant $\psi \in C_t(\tid)$ is canonically owned by a unique authoritative module document $d^*(\psi) \in \mathcal{D}$ (frequency $f_{\max} = 1$, or more generally a bounded-treewidth constraint--document incidence graph of treewidth $\kappa = O(1)$), then an exact minimum-token constraint cover is computable in $O(|\mathcal{D}| + |C_t(\tid)|)$ time (or $O(2^{\kappa}\,|\mathcal{D}|)$ time for bounded treewidth $\kappa$).
+    \item \textbf{Inverted-U optimal context budget under decaying compliance:} For an optimal projection of token budget $b \in [0, B_{\max}]$, let $R(b) \in [0,1]$ be a continuously differentiable, non-decreasing, concave fraction of required task constraints covered, with saturation threshold $b_{\mathrm{suf}} < B_{\max}$ beyond which $R'(b) = 0$ (all relevant constraints are already included). Let $q(b) \in (0,1]$ be the actor's instruction-compliance probability, strictly decreasing with $q'(b) < 0$ for $b > b_0$ due to finite attention dilution and distracting irrelevant rules. Under factorized task success $P_{\mathrm{succ}}(b) = R(b)\,q(b)$, if marginal initial coverage exceeds initial dilution ($R'(b_1)/R(b_1) > |q'(b_1)|/q(b_1)$ for some $b_1 < b_{\mathrm{suf}}$), then $P_{\mathrm{succ}}(b)$ is strictly non-monotonic and attains a unique interior maximum (an \emph{inverted-U}) at finite optimal budget $b^* \in (b_1, b_{\mathrm{suf}})$ satisfying the elasticity balance
+    \[
+        \frac{R'(b^*)}{R(b^*)} \;=\; -\,\frac{q'(b^*)}{q(b^*)},
+    \]
+    and degrades strictly for every budget $b > b_{\mathrm{suf}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (1):} Membership in $\mathrm{NP}$ is immediate: verifying $\sum_{d \in \mathcal{S}} w(d) \le B_{\mathrm{ctx}}$ and $\bigcup_{d \in \mathcal{S}} \mathrm{Cov}(d) = C_t(\tid)$ takes polynomial time. For $\mathrm{NP}$-hardness, we reduce from \textsc{Weighted Set Cover}: given a finite universe $U$, a collection of subsets $\mathcal{F} = \{F_1, \dots, F_m\}$ with positive integer weights $w_1, \dots, w_m$, and threshold $B$, construct an instance of Minimum-Token Constraint Projection with active invariants $C_t(\tid) = U$, context documents $\mathcal{D} = \{d_1, \dots, d_m\}$ having token costs $w(d_i) = w_i$ and coverage $\mathrm{Cov}(d_i) = F_i$, and budget $B_{\mathrm{ctx}} = B$. A subset $\mathcal{S} \subseteq \mathcal{D}$ covers $C_t(\tid)$ within token budget $B_{\mathrm{ctx}}$ if and only if the corresponding subfamily of $\mathcal{F}$ covers $U$ with total weight at most $B$. Because the reduction is bijection-preserving on costs, the classical $H(|U|)$ greedy approximation and $(1-o(1))\ln|U|$ inapproximability threshold transfer directly.
+
+\emph{Part (2):} When each invariant $\psi \in C_t(\tid)$ has a unique canonical owner $d^*(\psi) \in \mathcal{D}$, every covering set $\mathcal{S}$ must include $\mathcal{S}^* = \{d^*(\psi) \mid \psi \in C_t(\tid)\}$, which is therefore the unique minimum-token cover and is computed in a single linear pass $O(|\mathcal{D}| + |C_t(\tid)|)$. More generally, when the bipartite incidence graph between $C_t(\tid)$ and $\mathcal{D}$ has constant treewidth $\kappa$, standard bottom-up dynamic programming over a nice tree decomposition solves minimum-weight hitting/set cover in $O(2^{\kappa}\,|\mathcal{D}|)$ time.
+
+\emph{Part (3):} Differentiating $P_{\mathrm{succ}}(b) = R(b)\,q(b)$ yields
+\[
+    P'_{\mathrm{succ}}(b) \;=\; R'(b)\,q(b) + R(b)\,q'(b) \;=\; R(b)\,q(b)\!\left(\frac{R'(b)}{R(b)} + \frac{q'(b)}{q(b)}\right).
+\]
+At $b_1$, $\frac{R'(b_1)}{R(b_1)} + \frac{q'(b_1)}{q(b_1)} > 0$, so $P'_{\mathrm{succ}}(b_1) > 0$. For every $b \ge b_{\mathrm{suf}}$ (assuming $b_{\mathrm{suf}} > b_0$), $R'(b) = 0$ while $R(b) > 0$ and $q'(b) < 0$, so $P'_{\mathrm{succ}}(b) = R(b)\,q'(b) < 0$ strictly. By continuity and Rolle's/extreme-value theorem on $[b_1, b_{\mathrm{suf}}]$, $P_{\mathrm{succ}}$ attains an interior maximum at $b^* \in (b_1, b_{\mathrm{suf}})$ where $P'_{\mathrm{succ}}(b^*) = 0$, i.e., $R'(b^*)/R(b^*) = -q'(b^*)/q(b^*)$, and strictly decreases throughout $(b_{\mathrm{suf}}, B_{\max}]$.
+\end{proof}
+
+Theorem~\ref{thm:context-projection}(3) provides a direct mathematical explanation for two otherwise puzzling empirical observations: first, \citet{gloaguen2026agentsmd} showed that dumping broad repository-wide \texttt{AGENTS.md} files into coding agents failed to improve average task success while increasing inference cost by over $20\%$---pushing $b \gg b_{\mathrm{suf}}$ into the strictly negative-slope distraction regime $R'(b) \approx 0, q'(b) < 0$; second, the matched context-selection pilot in Section~\ref{sec:empirical} demonstrates both sides of the curve simultaneously, where undershooting $b < b^*$ omitted default policy \texttt{C} on the cleanroom exception while overshooting $b > b^*$ leaked obsolete plan \texttt{F} on handoff.
+
+\begin{counterexample}[Over-Constraint Unreachability and Context Poisoning]
+\label{ce:context-poisoning}
+Theorem~\ref{thm:context-projection} assumes that every document $d \in \mathcal{D}$ encodes \emph{sound, non-stale} constraints satisfied by $\Omega_t \cap \mathcal{C}^{\mathrm{inv}}_t$. When that assumption fails, optimal coverage actively harms execution:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Stale or contradictory constraints (empty intersection):} If a retrieved document contains an obsolete architectural rule $\psi_{\mathrm{stale}}$ such that $(\Omega_t \cap \mathcal{C}^{\mathrm{inv}}_t) \cap \{S \mid \psi_{\mathrm{stale}}(S)=1\} = \varnothing$, then any projection covering $\psi_{\mathrm{stale}}$ renders the true objective unreachable---forcing either endless retry loops or unauthorized violation of the supplied rules.
+    \item \textbf{Unstructured prose sprawl:} If invariants are scattered across overlapping narrative documents rather than canonically anchored modules, the incidence graph loses bounded frequency ($f_{\max} \gg 1$), forcing either NP-hard covering heuristics or oversized redundant packets that degrade $q(b)$.
+\end{enumerate}
+Hence Spatial Intent cannot be operationalized by static markdown dumps; it requires \emph{canonically modularized, provenance-audited, budget-bounded} projections coupled to Epistemic Custody (Section~\ref{sec:epistemic-custody}).
+\end{counterexample}

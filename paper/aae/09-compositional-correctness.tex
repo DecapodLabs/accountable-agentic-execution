@@ -1,0 +1,102 @@
+\section{Compositional Correctness}
+\label{sec:compositional}
+
+A widespread assumption in multi-agent coding architectures is that isolating concurrent agents into separate Git branches or worktrees solves multi-agent concurrency so long as each branch passes its own test suite and merges cleanly without textual conflicts. Classical concurrency and software-merging theory---notably \citet{bernstein1966analysis}, \citet{owicki1976axiomatic}, \citet{horwitz1989integrating}, and \citet{mens2002state}---established decades ago that syntactic non-overlap is strictly weaker than semantic non-interference. We sharpen this insight into an exact algebraic characterization for versioned repository invariants using \citet{riguet1948relations}'s theory of difunctional relations.
+
+\subsection{Three-Way Syntactic Merge vs.\ Sequential Composition (Bernstein's Conditions)}
+
+Let $\Sart = \prod_{k \in \mathcal{F}} \mathcal{D}_k$ represent a repository state indexed by a finite set of files or state variables $\mathcal{F}$, where $S[k] \in \mathcal{D}_k$ denotes the content of component $k$ in state $S$. For a deterministic candidate transformation $f: \Sart \to \Sart$, define its \emph{write footprint} and \emph{read footprint}:
+\begin{align*}
+    \mathrm{Write}(f) &\;=\; \bigl\{k \in \mathcal{F} \;\big|\; \exists\, S \in \Sart : f(S)[k] \neq S[k]\bigr\}, \\
+    \mathrm{Read}(f) &\;=\; \bigl\{k \in \mathcal{F} \;\big|\; \exists\, S, S' \in \Sart \text{ differing only at } k \text{ with } f(S)\big|_{\mathrm{Write}(f)} \neq f(S')\big|_{\mathrm{Write}(f)}\bigr\}.
+\end{align*}
+Two transformations $f_1, f_2$ are \emph{write-disjoint} (syntactically conflict-free) if $\mathrm{Write}(f_1) \cap \mathrm{Write}(f_2) = \varnothing$. On write-disjoint patches branched from base $S_0$, three-way syntactic merge $\mathrm{Merge}_3(S_0, f_1(S_0), f_2(S_0))$ succeeds with zero textual conflicts and returns the state $S_m$ defined coordinate-wise by
+\[
+    S_m[k] \;=\;
+    \begin{cases}
+        f_1(S_0)[k] & \text{if } k \in \mathrm{Write}(f_1),\\
+        f_2(S_0)[k] & \text{if } k \in \mathrm{Write}(f_2),\\
+        S_0[k]      & \text{otherwise.}
+    \end{cases}
+\]
+
+\begin{lemma}[Bernstein's Conditions Separating $\mathrm{Merge}_3$ from Sequential Composition~\citep{bernstein1966analysis}]
+\label{lem:bernstein}
+Write-disjointness $\mathrm{Write}(f_1) \cap \mathrm{Write}(f_2) = \varnothing$ alone does \emph{not} imply $\mathrm{Merge}_3(S_0, f_1(S_0), f_2(S_0)) = (f_2 \circ f_1)(S_0)$. Equality $\mathrm{Merge}_3(S_0, f_1(S_0), f_2(S_0)) = (f_2 \circ f_1)(S_0) = (f_1 \circ f_2)(S_0)$ holds for all $S_0 \in \Sart$ if and only if all three of Bernstein's non-interference conditions hold:
+\[
+    \mathrm{Write}(f_1) \cap \mathrm{Write}(f_2) = \varnothing, \qquad
+    \mathrm{Write}(f_1) \cap \mathrm{Read}(f_2) = \varnothing, \qquad
+    \mathrm{Read}(f_1) \cap \mathrm{Write}(f_2) = \varnothing.
+\]
+\end{lemma}
+
+\begin{proof}
+To see that write-disjointness alone is insufficient, take $\Sart = \mathbb{Z}^2$ with $f_1(x,y) = (y+1, y)$ ($\mathrm{Write}(f_1)=\{x\}, \mathrm{Read}(f_1)=\{y\}$) and $f_2(x,y) = (x, x+1)$ ($\mathrm{Write}(f_2)=\{y\}, \mathrm{Read}(f_2)=\{x\}$) at base $S_0 = (0,0)$. Although $\mathrm{Write}(f_1) \cap \mathrm{Write}(f_2) = \varnothing$,
+\[
+    \mathrm{Merge}_3(S_0, f_1(S_0), f_2(S_0)) = (1, 1), \qquad
+    (f_2 \circ f_1)(S_0) = (1, 2), \qquad
+    (f_1 \circ f_2)(S_0) = (2, 1),
+\]
+all three of which are distinct! Conversely, when $\mathrm{Write}(f_1) \cap \mathrm{Read}(f_2) = \varnothing$, applying $f_1$ first leaves $f_2$'s read inputs unchanged, so $f_2(f_1(S_0))|_{\mathrm{Write}(f_2)} = f_2(S_0)|_{\mathrm{Write}(f_2)}$; symmetrically $\mathrm{Read}(f_1) \cap \mathrm{Write}(f_2) = \varnothing$ yields $f_1(f_2(S_0))|_{\mathrm{Write}(f_1)} = f_1(S_0)|_{\mathrm{Write}(f_1)}$, making both sequential compositions coincide identically with $\mathrm{Merge}_3(S_0, f_1(S_0), f_2(S_0))$.
+\end{proof}
+
+\subsection{Exact Algebraic Characterization: Difunctionality iff 3-Way Merge Closure}
+
+We now determine \emph{precisely which} global semantic invariants $\Psi: \Sart \to \{0,1\}$ survive conflict-free three-way merging of individually $\Psi$-preserving patches. Fix any bipartition of repository components $\mathcal{F} = F_1 \sqcup F_2$, writing $\Sart = X \times Y$ with $X = \prod_{k \in F_1} \mathcal{D}_k$ and $Y = \prod_{k \in F_2} \mathcal{D}_k$. Identify $\Psi$ with its satisfying binary relation $R_\Psi = \{(x,y) \in X \times Y \mid \Psi(x,y) = 1\} \subseteq X \times Y$.
+
+Say that $\Psi$ is \emph{3-way merge-closed across $(F_1, F_2)$} if for every admissible base $(x_0, y_0) \in R_\Psi$ and every pair of transformations $f_1, f_2$ with $\mathrm{Write}(f_1) \subseteq F_1$ and $\mathrm{Write}(f_2) \subseteq F_2$ that individually preserve $\Psi$ at $(x_0, y_0)$ (i.e., $f_1(x_0, y_0) = (x_1, y_0) \in R_\Psi$ and $f_2(x_0, y_0) = (x_0, y_1) \in R_\Psi$), their conflict-free syntactic merge satisfies $\mathrm{Merge}_3((x_0,y_0), (x_1,y_0), (x_0,y_1)) = (x_1, y_1) \in R_\Psi$.
+
+\begin{theorem}[Exact Characterization of 3-Way Merge Closure via Riguet Difunctionality~\citep{riguet1948relations}]
+\label{thm:difunctionality}
+An invariant $\Psi: X \times Y \to \{0,1\}$ is 3-way merge-closed across $(F_1, F_2)$ \textbf{if and only if} its satisfying relation $R_\Psi \subseteq X \times Y$ is \emph{difunctional} ($R_\Psi \circ R_\Psi^{-1} \circ R_\Psi \subseteq R_\Psi$):
+\begin{equation}
+    \forall\, x_0, x_1 \in X,\;\forall\, y_0, y_1 \in Y:\qquad
+    \bigl((x_0, y_0) \in R_\Psi \;\land\; (x_1, y_0) \in R_\Psi \;\land\; (x_0, y_1) \in R_\Psi\bigr)
+    \;\Longrightarrow\; (x_1, y_1) \in R_\Psi,
+    \label{eq:difunctional}
+\end{equation}
+equivalently, $R_\Psi$ decomposes as a disjoint union of Cartesian rectangles
+\[
+    R_\Psi \;=\; \bigsqcup_{i \in I} (A_i \times B_i),
+\]
+where $\{A_i\}_{i \in I}$ are pairwise disjoint non-empty subsets of $X$ and $\{B_i\}_{i \in I}$ are pairwise disjoint non-empty subsets of $Y$.
+\end{theorem}
+
+\begin{proof}
+\emph{($\Leftarrow$) Difunctionality implies 3-way merge closure:} Assume \eqref{eq:difunctional}. Let $(x_0, y_0) \in R_\Psi$, and let $f_1, f_2$ satisfy $\mathrm{Write}(f_1) \subseteq F_1$, $\mathrm{Write}(f_2) \subseteq F_2$, $f_1(x_0,y_0) = (x_1, y_0) \in R_\Psi$, and $f_2(x_0,y_0) = (x_0, y_1) \in R_\Psi$. Because $F_1 \cap F_2 = \varnothing$, $\mathrm{Merge}_3((x_0,y_0), (x_1,y_0), (x_0,y_1)) = (x_1, y_1)$, which lies in $R_\Psi$ immediately by \eqref{eq:difunctional}.
+
+\emph{($\Rightarrow$) 3-way merge closure implies difunctionality:} Assume $\Psi$ is 3-way merge-closed across $(F_1, F_2)$, and let $(x_0, y_0), (x_1, y_0), (x_0, y_1) \in R_\Psi$. Define two Bernstein-disjoint transformations
+\[
+    f_1(x, y) = \begin{cases}(x_1, y) & \text{if } x = x_0,\\ (x,y) & \text{otherwise,}\end{cases}
+    \qquad
+    f_2(x, y) = \begin{cases}(x, y_1) & \text{if } y = y_0,\\ (x,y) & \text{otherwise.}\end{cases}
+\]
+Then $\mathrm{Write}(f_1) \subseteq F_1$, $\mathrm{Write}(f_2) \subseteq F_2$, $\mathrm{Read}(f_1) \subseteq F_1$, and $\mathrm{Read}(f_2) \subseteq F_2$ (so by Lemma~\ref{lem:bernstein}, $\mathrm{Merge}_3 = f_2 \circ f_1 = f_1 \circ f_2$ holds here too). Both $f_1$ and $f_2$ individually preserve $\Psi$ at $(x_0, y_0)$. By 3-way merge closure, $\mathrm{Merge}_3((x_0,y_0), f_1(x_0,y_0), f_2(x_0,y_0)) = (x_1, y_1) \in R_\Psi$, establishing \eqref{eq:difunctional}.
+
+\emph{Equivalence to disjoint Cartesian rectangles~\citep{riguet1948relations}:} Any disjoint union $\bigsqcup_i (A_i \times B_i)$ trivially satisfies \eqref{eq:difunctional}, since $(x_0,y_0) \in A_i \times B_i$ forces $(x_1,y_0)$ to lie in the same block $A_i \times B_i$ (as $\{B_j\}$ are disjoint) and $(x_0,y_1)$ to lie in $A_i \times B_i$ (as $\{A_j\}$ are disjoint), hence $(x_1,y_1) \in A_i \times B_i$. Conversely, given \eqref{eq:difunctional}, define on $\mathrm{dom}(R_\Psi) = \{x \in X \mid \exists y,\,(x,y)\in R_\Psi\}$ the relation $x \sim x' \iff \exists y \in Y : (x,y),(x',y) \in R_\Psi$. Reflexivity and symmetry are immediate; for transitivity, if $(x,y),(x',y) \in R_\Psi$ and $(x',y'),(x'',y') \in R_\Psi$, applying \eqref{eq:difunctional} to the triple $(x',y),(x,y),(x',y')$ yields $(x,y') \in R_\Psi$, so $x \sim x''$. Partition $\mathrm{dom}(R_\Psi)$ into equivalence classes $\{A_i\}_{i \in I}$ and set $B_i = \{y \in Y \mid \exists x \in A_i,\,(x,y)\in R_\Psi\}$. If $y \in B_i \cap B_j$, then some $x \in A_i$ and $x' \in A_j$ satisfy $x \sim x'$, forcing $A_i = A_j$; hence $\{B_i\}$ are pairwise disjoint. Finally, for any $x \in A_i$ and $y \in B_i$, picking $x' \in A_i$ with $(x',y) \in R_\Psi$ and $y' \in Y$ with $(x,y'),(x',y') \in R_\Psi$ yields $(x,y) \in R_\Psi$ by \eqref{eq:difunctional}. Thus $R_\Psi = \bigsqcup_{i \in I} (A_i \times B_i)$.
+\end{proof}
+
+Theorem~\ref{thm:difunctionality} sharpens informal intuition in two decisive directions:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Why naive ``non-separability'' is strictly false as a characterization:} Consider the lockstep interface-equality invariant $\Psi_{\mathrm{eq}}(x, y) \equiv (x = y)$ over $X = Y = \mathbb{Z}$. Although $\Psi_{\mathrm{eq}}$ is strictly non-separable (it cannot be written $\Psi_1(x) \land \Psi_2(y)$), its relation $R_{\Psi_{\mathrm{eq}}} = \bigsqcup_{v \in \mathbb{Z}} (\{v\} \times \{v\})$ \emph{is} difunctional! Indeed, from any valid base $(v, v)$, any individually $\Psi_{\mathrm{eq}}$-preserving patch touching only $x$ must keep $x_1 = v$, and touching only $y$ must keep $y_1 = v$, so $(x_1, y_1) = (v, v)$ preserves $\Psi_{\mathrm{eq}}$ automatically.
+    \item \textbf{Why coupled resource/budget and cross-module slack invariants fail closure:} Consider a conservation or budget invariant across two disjoint files (\texttt{pricing.py} holding $x \in \mathbb{Z}$ and \texttt{limits.py} holding $y \in \mathbb{Z}$):
+    \[
+        \Psi_{\mathrm{cap}}(x, y) \;\iff\; x + y \;\le\; 100.
+    \]
+    Starting from base $S_0 = (40, 40) \in R_{\Psi_{\mathrm{cap}}}$ (slack $= 20$), Agent~1 applies $f_1(x,y) = (x+15, y) \mapsto (55, 40) \in R_{\Psi_{\mathrm{cap}}}$, while Agent~2 concurrently applies $f_2(x,y) = (x, y+15) \mapsto (40, 55) \in R_{\Psi_{\mathrm{cap}}}$. Both branches pass every local check against $S_0$ and merge with zero textual conflict into $\mathrm{Merge}_3(S_0, f_1(S_0), f_2(S_0)) = (55, 55)$, yet $55 + 55 = 110 > 100$ violates $\Psi_{\mathrm{cap}}$. Visually, $R_{\Psi_{\mathrm{cap}}}$ is a half-plane---not a disjoint union of Cartesian rectangles---so \eqref{eq:difunctional} fails at the three corners $(40,40), (55,40), (40,55)$. The identical non-difunctional geometry arises in latency budgets, memory caps, rate limits, schema tolerance bands, and multi-module authorization policies whenever each patch consumes shared slack.
+\end{enumerate}
+
+\begin{corollary}[Insufficiency of Syntactic Worktree Isolation]
+\label{cor:worktree-insufficient}
+Isolating concurrent autonomous agents into separate Git worktrees and requiring green branch-local tests preserves global invariant $\Psi$ across conflict-free merges if and only if $\Psi$ is difunctional across the agents' write footprints. For every non-difunctional cross-module invariant, syntactic worktree isolation defers semantic interference to integration time; admission into the accepted baseline MUST therefore verify the \emph{post-composition} candidate state against the exact current target baseline.
+\end{corollary}
+
+\begin{counterexample}[Exact Sufficient Condition for Safe Parallelism (Support-Disjoint Factorization)]
+\label{ce:safe-parallelism}
+Theorem~\ref{thm:difunctionality} must not be misread as demanding global serialization of all autonomous work. Define the \emph{invariant support} $\Supp(\psi) \subseteq \mathcal{F}$ of predicate $\psi$ as the minimal subset of components affecting $\psi(S)$. Suppose $\Psi(S) = \bigwedge_{j=1}^r \Psi_j(S)$, and two transformations $f_1, f_2$ satisfy \emph{support-disjointness}:
+\[
+    \forall\, j \in \{1, \dots, r\}:\quad
+    \neg\Bigl(\bigl(\mathrm{Write}(f_1) \cap \Supp(\Psi_j) \neq \varnothing\bigr) \;\land\; \bigl(\mathrm{Write}(f_2) \cap \Supp(\Psi_j) \neq \varnothing\bigr)\Bigr).
+\]
+Then across the bipartition separating $\mathrm{Write}(f_1)$ and $\mathrm{Write}(f_2)$, every $\Psi_j$ depends on at most one side, so $R_\Psi = A \times B$ is a single Cartesian rectangle---trivially difunctional---and $\Psi(\mathrm{Merge}_3(S_0, f_1(S_0), f_2(S_0))) = 1$ is guaranteed without re-verification! This gives the exact architectural boundary between \emph{false serialization} (unnecessarily blocking support-disjoint work) and \emph{missed semantic interference} (merging non-difunctional coupled patches without post-composition proof).
+\end{counterexample}

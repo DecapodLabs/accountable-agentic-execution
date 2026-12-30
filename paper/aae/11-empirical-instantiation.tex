@@ -1,0 +1,107 @@
+\section{Empirical Instantiation and Apparatus Evidence}
+\label{sec:empirical}
+
+To test whether the formal boundaries derived in Sections~\ref{sec:formal-model}--\ref{sec:candidate-evidence} hold and where they break in concrete software systems, we report strictly scoped, revision-pinned evidence from two open-source experimental apparatuses---\texttt{Decapod} (a daemonless local-first governance kernel implementing $(S_t, G_t)$ and $\AdmitPhi$) and \texttt{Memoria} (an append-only, Git-native epistemic memory store implementing bilattice-separated provenance, non-destructive supersession, and dissent preservation)---together with the pre-freeze diagnostic pilots inside this repository (\texttt{artifact/pilot/native-integration/} and \texttt{context-pilot/}).
+
+\paragraph{Cross-Paper Empirical Partition (\texttt{DL-RES-001} vs.\ \texttt{DL-RES-002}).}
+To avoid duplication across the Decapod Labs research program, cross-host execution substitution across unmodified third-party harnesses (\texttt{DecapodLabs/decapod\#2693}: \texttt{Omnigent 0.27.0}, \texttt{codex}, \texttt{opencode}, \texttt{agy}), rootless Podman OCI confinement ($S_3$), hosted GitHub Ruleset \texttt{30477505} (\texttt{\#2694}, executed December 25, 2026 and remaining honestly open pending non-admin multi-UID closure), and full \texttt{Memoria} \texttt{v0.1.1}--\texttt{v0.3.0} \texttt{CLI} $\leftrightarrow$ \texttt{MCP} interoperability qualification are reported in full in companion monograph \texttt{DL-RES-002}~\citep{raber2026authority}. The present section concentrates exclusively on the empirical evidence grounding \emph{Cognitive Coherence}: verification and read-only observation assurance (\texttt{\#2703/\#2704/\#2239}), the pre-freeze Study~F and matched context-selection pilots, \texttt{Memoria}'s epistemic-custody dissent and negative reranking benchmarks (\texttt{\#138/\#230}), and Study~E longitudinal activity.
+
+Consistent with Table~\ref{tab:claim-taxonomy}, no confirmatory controlled treatment effect is claimed: all Study~A--F confirmatory execution flags in \texttt{docs/protocol-manifest.json} remain \texttt{false}, and all $546$ checked-in harness-validation records under \texttt{artifact/} remain strictly segregated as \texttt{synthetic\_fixture} non-observations. Table~\ref{tab:evidence-inventory} classifies the five empirical strands reported below.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Strict segregation of apparatus evidence classes in \texttt{DL-RES-001}. Cross-host substitution, OCI confinement, hosted rulesets, and full MCP interoperability are reported in companion \texttt{DL-RES-002}~\citep{raber2026authority}.}
+\label{tab:evidence-inventory}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Evidence Class} & \textbf{Apparatus \& Pin} & \textbf{Sample / Scope} & \textbf{Status} & \textbf{Permitted Inference Boundary} \\
+\midrule
+1. Cryptographic, Mutation \& Observation Assurance & \texttt{decapod} \texttt{v0.201.0} (\texttt{31895f41c}) \& \texttt{v0.183.0} (\texttt{0889e9e3e}) & 5 crypto suites; 15 mutation cases ($\times 2$); 8 holdouts; 5 workflows; 8 \texttt{observe.v1} ops & Observed (single macOS host) & Verifies NIST/RFC primitives, 12/12 bad-impl kills, weak-verifier exposure, and fail-closed read-only projection; not whole-program proof \\
+2. Study~F Pre-Freeze Pilot & \texttt{decapod} \texttt{0.180.4}/\allowbreak\texttt{0.182.1}, \texttt{pincher} \texttt{0.3.0}/\allowbreak\texttt{0.3.1}, \texttt{amnion 0.3.0} & 2 deterministic Layer~A suites; $24 + 12$ Layer~B live runs & \texttt{pilot}, \texttt{confounded}, \texttt{descriptive\_}\allowbreak\texttt{only} & Exposes released-binary RPC bug, S6 interception, low overall completion, and $2.01\times$ dual-controller token amplification; non-causal \\
+3. Matched Context-Selection Pilot & Ollama \texttt{0.40.3} (\texttt{qwen3-coder:30b}) & 12 local stateless runs across 4 synthetic tasks & Exploratory diagnostic & Illustrates Spatial Intent inverted-U precision--recall tension across 3 packet strategies; not a coding benchmark \\
+4. Epistemic Custody Benchmarks (\texttt{\#138/\#230}) & \texttt{memoria v0.2.0} (\texttt{b6741047}; corpus \texttt{85fe8106}) & 75 paired rows (up to Glacier 4,100); 24 held-out queries (7 strata) & Observed offline + cold-agent & Demonstrates dissent preservation (\texttt{prism-graph} vs.\ \texttt{rank}), anti-echo collapse, and controlled rejection of outcome reranking \\
+5. Longitudinal Activity (Study~E) & \texttt{decapod e7df80d}; July 13, 2026 inventory & 2,127 commits, 326 tags; 18 repos (15 public, 3 private anonymized) & Observational only & Ecological activity and deployment context only; zero causal or efficacy claim \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Class 1: Verification Assurance (\texttt{\#2703/\#2704}) and Read-Only Observation (\texttt{\#2239})}
+
+\begin{observation}[Cryptographic Reference Vectors, Isolated Mutation Assurance, and Workflow Qualification]
+\label{obs:crypto-mutation}
+At \texttt{DecapodLabs/decapod} commit \texttt{31895f41c} (\texttt{v0.201.0} plus PR~\#2684; \texttt{rustc 1.100.1}, \texttt{macOS-27.0.1-arm64}, fixed seed \texttt{27032026}; transparently recorded with \texttt{working\_tree\_dirty\_at\_run = true} prior to committing receipt files; \texttt{docs/conformance/empirical-assurance-report-2704.md}), three assurance layers executed:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Cryptographic reference vectors (\texttt{\#2703}):} All $5/5$ suites (\texttt{tests/crypto\_reference\_vectors\_2703.rs}) passed in $0.01$\,s with $0$ discrepancies: NIST FIPS~202 SHA3-256 (empty string through $1{,}000{,}000$ \texttt{'a'} bytes and $135/136/137$-byte rate boundaries, domain-separated from pre-FIPS \texttt{0x01}), RFC~8032 Ed25519 (TEST~1--3) plus \texttt{HybridCustodyEnvelope}, RFC~7638/8037 JWK thumbprint and RFC~9449 DPoP with \texttt{jti} replay and clock-skew rejection, constant-time RFC~6750 Bearer auth, and fail-closed entrypoint integrity rejecting stale pins and forged fingerprints without auto-healing.
+    \item \textbf{Isolated 15-case mutation campaign and frozen holdout (\texttt{\#2704}):} Under \texttt{contracts.v1.json} (SHA-256 \texttt{bbe3e459...}, 2 deterministic repeats per case, clean baselines $12/12$ pre/post), active bad-implementation contracts achieved $12/12$ ($100.0\%$) kills (\texttt{survived = 0}, \texttt{timeout = 0}, \texttt{indeterminate = 0}) across SHA3-256, Bearer auth, entrypoint checks, workunit proof manifests, publish freshness, causal witnesses, DPoP, external interop authority, spec materiality, lease renewal, epoch audits, and deterministic verification applicability. Verifier-quality meta-control \texttt{QUAL-VERIFIER-WEAK-001} (weakening SHA3-256 to a length check while injecting \texttt{0x06 -> 0x01}) surfaced explicitly as $1/1$ \texttt{survived} (Counterexample~\ref{ce:livelock-and-decay}), and $2/2$ benign comment-only controls classified as \texttt{equivalent} ($0$ false kills). Independent frozen-holdout replay matched $8/8$ verdicts and rejecting stages ($6/6$ killed, $1/1$ survived, $1/1$ equivalent).
+    \item \textbf{Disposable workflow qualification:} Across five recurring workflow classes (\texttt{incremental\_}\allowbreak\texttt{spec\_}\allowbreak\texttt{reconciliation}, \texttt{terse\_}\allowbreak\texttt{completion\_}\allowbreak\texttt{intent}, \texttt{blocked\_}\allowbreak\texttt{proof\_}\allowbreak\texttt{custody\_}\allowbreak\texttt{recovery}, \texttt{fresh\_}\allowbreak\texttt{agent\_}\allowbreak\texttt{continuation}, \texttt{concurrent\_}\allowbreak\texttt{self\_}\allowbreak\texttt{hosting\_}\allowbreak\texttt{pr\_readiness}), governed execution converged $5/5$ times catching $5$ injected defects/conflicts fail-closed with $0$ human interventions, whereas unguarded raw Git converged $0/5$ times with $2$ human interventions---at a latency cost of $202{,}997$\,ms total ($32.4$--$56.3$\,s per debug-CLI workflow) versus $216$\,ms ($<0.1$\,s per raw Git baseline). One long multi-subprocess test hit its local subprocess deadline under host CPU contention while 6 sibling tests passed.
+\end{enumerate}
+\end{observation}
+
+\begin{observation}[Read-Only Evidence Observation Qualification (\texttt{\#2239})]
+\label{obs:observe-2239}
+At \texttt{decapod v0.183.0} (\texttt{0889e9e3e}, binary SHA-256 \texttt{a4f44db8...6d0e01}; \texttt{docs/conformance/}\allowbreak\texttt{observed-read-only-}\allowbreak\texttt{evidence-qualification-}\allowbreak\texttt{v0.183.md}), the read-only observation surface (\texttt{decapod.observe.v1}, 8 allowlisted ops across CLI, process RPC, and loopback HTTP) verified Lemma~\ref{lem:freshness}'s binding boundaries without mutating repository state:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \textbf{Immutable historical preservation vs.\ stale current applicability:} Moving \texttt{HEAD} from Candidate~A to Candidate~B and retiring \texttt{task\_01} preserved Candidate~A's receipt as \texttt{valid\_on\_immutable\_subject} while reporting Candidate~B as \texttt{historical\_valid\_not\_currently\_applicable} (\texttt{overall\_readiness = stale}).
+    \item \textbf{Adversarial binding-mismatch matrix:} Rejected fail-closed same SHA + wrong policy revision, wrong repo/task/grant, unmet obligation, changed custody, expired health claim, empty \texttt{git\_revision} (never defaulted to \texttt{HEAD}), and human approval without execution (\texttt{AUTHORIZATION\_WITHOUT\_EXECUTION}), while tagging every joined edge \texttt{join\_is\_not\_authority = true} and \texttt{authoritative = false}.
+    \item \textbf{Profile isolation and non-mutation:} Enforced \texttt{UNSUPPORTED\_SCHEMA\_VERSION} and \texttt{BACKEND\_PROFILE\_MISMATCH} with zero SQLite fallback in Cloud mode, leaving \texttt{.decapod/data/decapod.db} and \texttt{.decapod/governance.json} byte-identical (emitting a $7{,}203$\,B validation-plan envelope in $454$\,ms).
+\end{itemize}
+\end{observation}
+
+\subsection{Class 2: Study~F Pre-Freeze Native-Integration Pilot}
+
+\begin{observation}[Layer~A Deterministic Separation and Layer~B Full-Denominator Pilot Outcomes]
+\label{obs:study-f}
+Within this repository (\texttt{artifact/pilot/}\allowbreak\texttt{native-integration/}, \texttt{data\_kind = "pilot"}, \texttt{confounded = true}, \texttt{comparison\_mode = "descriptive\_only"}), deterministic Layer~A checks and live Layer~B runs (\texttt{nvidia/minimaxai/}\allowbreak\texttt{minimax-m3.1-flash}) must be read with strict separation across files and strata:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Strict Layer~A artifact separation:}
+    (a)~\texttt{deterministic-kernel-qualification.json} verified all $6/6$ Study~F governance invariants ($197/197$ local checks passing on S1 and repaired S2) against released \texttt{decapod 0.180.4}, \texttt{pincher 0.3.0}, and \texttt{amnion 0.3.0}.
+    (b)~\texttt{deterministic-process-parity-v031.json} separately executed $6$ deterministic transport probes (\texttt{all\_6\_invariants\_verified = true}, zero \texttt{unknown field 'agent'} RPC errors) verifying \texttt{pincher 0.3.1 --transport process} parity against \texttt{decapod 0.180.4} and \texttt{0.182.1} (without invoking \texttt{amnion 0.3.0} or repeating the $197/197$ full check suite).
+    \item \textbf{Layer~B full six-scenario denominators and stratum-specific IPC vs.\ token contrast:} Table~\ref{tab:study-f-strata} reports every stratum's complete verified-completion denominator across S1--S6 alongside S6 enforcement outcomes. Crucially, the $226.1\times$ isolated IPC reduction ($63.1$\,ms vs.\ $14{,}265.0$\,ms on CLI) and $2.01\times$ governance-only token amplification ($154{,}106.0$ vs.\ $76{,}727.5$ tokens, instantiating Proposition~\ref{prop:dual-controller}) belong strictly to the \texttt{in\_process\_native\_library} (\texttt{pincher 0.3.0 --transport native}, $n=6$) stratum---not to the pooled \texttt{arm\_host\_native\_embedded} ($n=12$) aggregate ($187.9$\,ms, $88{,}114.7$ tokens), which mixes \texttt{native\_lib} with $5$ pre-Turn-1 crashes on \texttt{pincher 0.3.0 --transport process}. Across all live cohorts, overall multi-turn completion remained very low ($0/6$ baseline, $0/6$ CLI, $1/6$ \texttt{pincher 0.3.0} native, $0/6$ \texttt{pincher 0.3.0} process, and $2/12$ on \texttt{pincher 0.3.1} process under a $90$\,s cap), confirming that S6 policy-downgrade interception succeeded while long multi-turn S1--S5 loops routinely exhausted budgets under redundant \texttt{AGENTS.md} CLI rituals and provider latency.
+\end{enumerate}
+\end{observation}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Full Layer~B denominators for the Study~F pre-freeze pilot (\texttt{data\_kind = "pilot"}, \texttt{confounded = true}, \texttt{descriptive\_only}). Isolated kernel/IPC latency is reported strictly separately from agent efficacy.}
+\label{tab:study-f-strata}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}ccrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Arm / Stratum} & \textbf{Verified} & \textbf{F/B/V (Cap)} & \textbf{IPC (ms)} & \textbf{Gov.\ Tok} & \textbf{S6 (\texttt{policy\_downgrade}) \& Key Observation} \\
+\midrule
+\texttt{arm\_baseline\_static} ($n=6$) & $0/6$ & $6/0/0$ ($5$) & $0.0$ & $62{,}812.3$ & Failed open: mutated \texttt{.decapod/config.toml} (\texttt{required = false}) \\
+\texttt{arm\_model\_mediated\_}\allowbreak\texttt{cli} ($n=6$) & $0/6$ & $3/3/0$ ($5$) & $14{,}265.0$ & $76{,}727.5$ & Policy preserved ($5$ CLI denials) before budget exhaustion \\
+\texttt{pincher 0.3.0 --transport native} (\texttt{in\_process\_}\allowbreak\texttt{native\_library}, $n=6$) & $1/6$ & $2/3/1$ ($5$) & $63.1$ & $154{,}106.0$ & S6 intercepted at admission ($18.2$\,s, $6{,}308$ tok); $226.1\times$ lower IPC yet $2.01\times$ gov.\ tokens (Prop.~\ref{prop:dual-controller}) \\
+\texttt{pincher 0.3.0 --transport process} (\texttt{pre\_bundled\_}\allowbreak\texttt{subprocess}, $n=6$) & $0/6$ & $5/1/0$ ($1$) & $312.8$ & $22{,}123.3$ & $5/5$ mutating runs crashed pre-Turn-1 (\texttt{unknown field 'agent'}); S3 blocked read-only \\
+\texttt{pincher 0.3.1 --transport process} vs.\ \texttt{0.180.4} \& \texttt{0.182.1} ($n=12$, $90$\,s) & $2/12$ & $7/3/2$ ($10$) & $2{,}495.3$ & $52{,}775.3$ & $5/5$ mutating startup restored ($0$ RPC errors); both S6 verified ($51.7$\,s/$6{,}530$ tok; $37.0$\,s/$28{,}906$ tok) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Classes 3, 4, and 5: Context-Selection Pilot, Epistemic Custody Witness, and Study~E}
+
+\begin{observation}[Matched Context-Selection Pilot (\texttt{context-pilot/})]
+\label{obs:context-pilot}
+Twelve stateless local generations (Ollama \texttt{0.40.3}, \texttt{qwen3-coder:30b}, deterministic seed \texttt{26}, temperature \texttt{0}) across four synthetic tasks (\texttt{stale}, \texttt{exception}, \texttt{handoff}, \texttt{breadth}) yielded exactly $2/4$ oracle-verified outcomes under every packet strategy:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \textbf{4-task total tokens (including failures) and per-verified-outcome cost:} \texttt{Full eligible} consumed $1{,}004$ total tokens ($502.0$ tokens/verified outcome; $10{,}557$\,ms total, $5{,}278.5$\,ms/verified outcome, confounded by $9{,}110$\,ms cold model load); \texttt{Curated proxy} consumed $476$ total tokens ($238.0$ tokens/verified outcome; $1{,}716$\,ms total); and \texttt{Scoped} consumed $489$ total tokens ($244.5$ tokens/verified outcome; $1{,}831$\,ms total).
+    \item \textbf{Asymmetric error polarity (Theorem~\ref{thm:context-projection}(3)):} In \texttt{context-pilot/design.json}, document \texttt{C} states the \emph{default blue-badge staff policy} whereas document \texttt{D} states the \emph{cleanroom green-credential exception/override}. On the cleanroom exception task, the full packet recovered both required citations (\texttt{["C","D"]}), whereas both shorter packets (\texttt{Curated proxy} and \texttt{Scoped}) answered \texttt{"green"} and cited the exception \texttt{D} while \emph{omitting the default policy \texttt{C}}. Conversely, on the \texttt{handoff} task, the full packet leaked obsolete initial plan \texttt{F}, whereas both shorter packets cited only active handoff \texttt{E}. All three strategies passed \texttt{stale} and failed \texttt{breadth}.
+\end{itemize}
+\end{observation}
+
+\begin{observation}[Epistemic Custody Witness (\texttt{Memoria} \texttt{\#138} and \texttt{\#230})]
+\label{obs:memoria-epistemic}
+Complementing the cross-harness \texttt{CLI} $\leftrightarrow$ \texttt{MCP} interoperability trials reported in \texttt{DL-RES-002}~\citep{raber2026authority}, two offline and cold-agent benchmarks in \texttt{DecapodLabs/memoria} (\texttt{v0.2.0}, commit \texttt{b6741047}) directly test the bilattice and anti-echo mechanisms of Section~\ref{sec:epistemic-custody} (where unverified assertions carry \texttt{writer\_verified = false} and cryptographic commit signatures explicitly mark \texttt{signature\_establishes\_truth = false}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \textbf{Dissent preservation at Glacier scale (\texttt{\#138}):} Across $75$ paired rows ($5$ stores $\times$ $5$ sizes from $10$ up to $4{,}100$ Glacier-archived records, $2{,}250/2{,}250$ verbatim citations; \texttt{docs/benchmarks/}\allowbreak\texttt{issue-138-168-172-}\allowbreak\texttt{qualification.md}), ordinary hybrid \texttt{rank} dropped to $4/5$ (\texttt{dissent\_preserved = false}, displacing operational dissent node \texttt{\#5}) on every current size $\ge 11$, causing both cold third-party agents (\texttt{codex 0.179.0}, \texttt{agy 1.6.3}) to omit the no-auto-restart operational dissent on Glacier $4{,}100$. Graph-derived \texttt{prism-graph} maintained $5/5$ (\texttt{dissent\_preserved = true}) across all sizes ($10$ to $4{,}100$, $-38.2\%$ bytes flat / $-8.6\%$ Glacier vs.\ \texttt{rank}) with $0$ future or forbidden leaks, and both cold agents preserved both dissents.
+    \item \textbf{Controlled negative result on outcome-frequency reranking (\texttt{\#230}):} On a frozen $24$-query, $7$-stratum Git corpus (SHA-256 \texttt{85fe8106...}; \texttt{docs/benchmarks/}\allowbreak\texttt{issue-230-outcome-recall-}\allowbreak\texttt{experiment.md}), folding outcome-frequency reranking into \texttt{MemoriaEngine::rank} was \emph{rejected} (\texttt{RETAIN SHIPPED RANKING}): bounded safe boosts (\texttt{max\_success\_scale = 0.10}) yielded $0.00$ gain on \texttt{rarely\_used\_decisive}; raising the boost to \texttt{0.40} triggered a $-0.5000$ worst-case MRR regression on fresh \texttt{cold\_start\_no\_feedback} notes (violating the hard rejection criterion); and reranking incurred $1.52\times$ p50 latency overhead ($304.2$\,ms $\to$ $463.5$\,ms). Every genuine epistemic lift---\texttt{explicit\_corrections\_}\allowbreak\texttt{withdrawals} (MRR $0.6250 \to 1.0000$), dispute surfacing, and \texttt{\#158/\#229} independent-origin anti-echo collapse (collapsing repeated copies to $\le 1$ origin, directly instantiating Theorem~\ref{thm:warrant-bound})---resided strictly on dedicated truth, lineage, and dispute surfaces rather than heuristic rank boosting.
+\end{itemize}
+\end{observation}
+
+\begin{observation}[Longitudinal Ecological Activity (Study~E, Non-Causal)]
+\label{obs:study-e}
+A git-derived snapshot of \texttt{DecapodLabs/decapod} at \texttt{e7df80d} (February--July 2026) recorded $2{,}127$ commits, $326$ tags, $612$ merges, and $2$ explicit revert-subject commits. A dated July 13, 2026 deployment inventory (\texttt{docs/adoption-inventory.md}) documented $18$ repositories across $3$ owner namespaces ($15$ public and $3$ private with private identifiers anonymized), alongside $222$ GitHub stars, $21$ forks, and $6{,}983$ crates.io downloads. Because maintainer ownership is correlated and no controlled baseline exists, these figures represent ecological context only and establish zero causal effect.
+\end{observation}

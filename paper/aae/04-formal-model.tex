@@ -1,0 +1,164 @@
+\section{Formal Model: Governing State and Heterogeneous Participant Population}
+\label{sec:formal-model}
+
+To elevate autonomous engineering from ad hoc prompt heuristics to analyzable systems architecture, we model an enduring undertaking as a coupled, admission-guarded state transition system in the lineage of temporal-logic specifications, I/O automata, and TLA+~\citep{pnueli1977temporal,lynch1989ioa,lamport1994tla,lamport2002specifying}, shared by a heterogeneous and continuously turning-over population of human and machine participants.
+
+\subsection{Heterogeneous Participant Population}
+
+\begin{definition}[Heterogeneous Participant Population]
+\label{def:participants}
+At discrete epoch $t \in \mathbb{N}$, the active participant population is the disjoint union
+\[
+    P_t \;=\; H_t \cup M_t, \qquad H_t \cap M_t = \varnothing,
+\]
+where:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item $H_t$ is a finite set of \emph{human principals} possessing delegated normative authority to establish or amend root intent, resolve escalations, and ratify policy epochs;
+    \item $M_t$ is a finite set of \emph{transient autonomous agents}, each represented by a tuple $m = (\mathrm{id}_m, \mathrm{model}_m,\allowbreak \mathrm{harness}_m, \mathrm{caps}_m, t_{\mathrm{exp}, m})$ recording actor identity, model snapshot, host harness, permitted tool capabilities, and lease expiry $t_{\mathrm{exp}, m} \in \mathbb{N}$.
+\end{itemize}
+Crucially, $P_t$ is non-stationary: $M_t \cap M_{t+1} = \varnothing$ (total agent turnover between epochs) is permitted and routine, and concurrent agents $m_1, m_2 \in M_t$ may execute under distinct model families and harnesses.
+\end{definition}
+
+\subsection{Versioned Governing State Tuple}
+
+\begin{definition}[Versioned Governing State]
+\label{def:governing-state}
+At each epoch $t \in \mathbb{N}$, the \emph{governing state} of an engineering undertaking is a five-tuple
+\[
+    G_t \;=\; \bigl(\Int_t,\, K_t,\, A_t,\, T_t,\, E_t\bigr) \in \Gspace,
+\]
+coupled to an underlying content-addressed artifact state $S_t \in \Sart$ (e.g., a Git commit graph and tree), where:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item $\Int_t$ (\textbf{Spatial Intent}) specifies target outcomes, the admissible constraint subspace $\mathcal{C}^{\mathrm{inv}}_t$, admissible trajectory language $\mathcal{T}^{\mathrm{adm}}_t$, and escalation predicates $\Eesct$ (Section~\ref{sec:spatial-intent}).
+    \item $K_t$ (\textbf{Epistemic Knowledge Store}) is an append-only, content-addressed provenance DAG whose vertices carry labels in a two-dimensional epistemic bilattice $\Lep$, explicit validity windows, supersession edges, and active contradiction sets (Section~\ref{sec:epistemic-custody}).
+    \item $A_t$ (\textbf{Authority and Custody}) is the custody tuple $(L_t, D_t, W_t, \mathrm{Pol}_t)$, where:
+    \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+        \item $L_t: \mathrm{TaskID} \to \mathcal{P}\bigl(P_t \times \{\mathrm{excl}, \mathrm{shared}\} \times \mathbb{N}_{\ge t}\bigr)$ is a \emph{set-valued} task-lease assignment mapping each task identifier $\tid \in \mathrm{TaskID}$ to a finite set of bounded-TTL leases $(p, \mathrm{mode}, \texp)$, subject to the well-formedness constraint that any active exclusive lease ($\mathrm{mode} = \mathrm{excl}$, $\texp > t$) must be the unique active element of $L_t(\tid)$, whereas multiple actors may simultaneously hold active $\mathrm{shared}$ leases;
+        \item $D_t \subseteq \mathrm{TaskID} \times \mathrm{TaskID}$ is an acyclic \emph{custody dependency DAG} declaring explicit inter-task dependencies $(\tid_1, \tid_2)$;
+        \item $W_t: \mathrm{TaskID} \rightharpoonup \mathrm{WorkspaceRef}$ binds each active task $\tid$ to an isolated workspace $\ws = W_t(\tid)$ disjoint from the protected accepted baseline;
+        \item $\mathrm{Pol}_t = (\ep_t, \mathrm{rules}_t)$ is the epoch-indexed accepted policy governing required proofs, protected paths, and execution confinement mode (with immutable digest $\Digest(\mathrm{Pol}_t)$ per policy epoch $\ep_t$).
+    \end{itemize}
+    \item $T_t$ (\textbf{Trajectory}) is an append-only sequence of epoch-indexed governance transition events $T_t = [\eta_1, \dots, \eta_t]$ recording actor identity, operation class, causal preconditions, admission verdict ($\mathrm{Admit}$, $\mathrm{Deny}$, or $\mathrm{Escalate}$), diagnostic reason codes, and bound artifact digests.
+    \item $E_t$ (\textbf{Evidence}) is a set of candidate-bound verification receipts $\rE$ binding exact candidate, target-base, policy, and toolchain digests to independent verifier verdicts (Section~\ref{sec:candidate-evidence}).
+\end{enumerate}
+\end{definition}
+
+\subsection{Small-Step Operational Semantics and Structural Invariants}
+
+Participants interact with the coupled configuration $(S_t, G_t) \in \Sart \times \Gspace$ through typed operations $o = (p, \mathrm{op}, \mathrm{arg}, w) \in \Op$, where $p \in P_t$ is the authenticated actor, $\mathrm{op}$ is a state-changing operation (such as \texttt{intent.amend}, \texttt{policy.amend}, \texttt{lease.claim}, \texttt{workspace.bind}, \texttt{workspace.\allowbreak mutate}, \texttt{knowledge.\allowbreak record}, \texttt{knowledge.\allowbreak supersede}, \texttt{evidence.\allowbreak attach}, or \texttt{candidate.\allowbreak admit}), $\mathrm{arg}$ carries operation parameters, and $w \in \mathcal{W}$ carries any independently produced verification witnesses.
+
+\begin{definition}[Coupled Small-Step Operational Semantics]
+\label{def:transition}
+Let $\AdmitPhi: \Gspace \times \Op \to \{\mathrm{Admit},\allowbreak \mathrm{Deny}(\mathrm{reason}),\allowbreak \mathrm{Escalate}(\pi)\}$ be the deterministic admission oracle parameterized by $\mathrm{Pol}_t$. Each submitted operation $o \in \Op$ induces a deterministic small-step transition $(S_t, G_t) \xrightarrow{o} (S_{t+1}, G_{t+1})$ defined by three mutually exclusive rules:
+\begin{align}
+    \frac{\AdmitPhi(G_t, o) = \mathrm{Admit}}
+         {(S_t, G_t) \xrightarrow{\;o\;} \bigl(\mathrm{ApplyArt}(S_t, o),\; \mathrm{ApplyGov}(G_t, o)\bigr)}
+    &\qquad\text{(\textsc{SOS-Admit})} \\[4pt]
+    \frac{\AdmitPhi(G_t, o) = \mathrm{Deny}(\mathrm{reason})}
+         {(S_t, G_t) \xrightarrow{\;o\;} \bigl(S_t,\; (\Int_t, K_t, A_t, T_t \mathbin{\Vert} [\eta^{\mathrm{deny}}_{t+1}(o, \mathrm{reason})], E_t)\bigr)}
+    &\qquad\text{(\textsc{SOS-Deny})} \\[4pt]
+    \frac{\AdmitPhi(G_t, o) = \mathrm{Escalate}(\pi)}
+         {(S_t, G_t) \xrightarrow{\;o\;} \bigl(S_t,\; (\Int_t, K_t, A_t, T_t \mathbin{\Vert} [\eta^{\mathrm{esc}}_{t+1}(o, \pi)], E_t)\bigr)}
+    &\qquad\text{(\textsc{SOS-Escalate})}
+\end{align}
+In \textsc{SOS-Admit}, $\mathrm{ApplyArt}$ mutates strictly inside bound workspace $\ws = W_t(\tid)$ for workspace-scoped operations and advances the accepted baseline strictly on \texttt{candidate.admit}, while $\mathrm{ApplyGov}$ updates the affected governing components and appends the admitted event $\eta^{\mathrm{admit}}_{t+1}$ to $T_t$. In \textsc{SOS-Deny} and \textsc{SOS-Escalate}, the transition fails closed: artifact state $S_t$ and components $(\Int_t, K_t, A_t, E_t)$ are strictly preserved, while a typed denial or escalation event is deterministically appended to $T_t$.
+\end{definition}
+
+Unlike informal partial-function formulations that conflate rejection with an unrecorded bottom symbol, Definition~\ref{def:transition} makes denial and escalation first-class observable transitions: rejected policy-downgrade attempts and unresolved escalations leave $S_t$ untouched while remaining permanently inspectable in $T_t$.
+
+We require $\AdmitPhi(G_t, o)$ to enforce five structural invariants over every reachable configuration $(S_t, G_t)$:
+\begin{description}[leftmargin=1.5em,itemsep=2pt]
+    \item[INV-1 (Authority Partition):] Policy amendments to $\mathrm{Pol}_t$ and root intent amendments to $\Int_t$ require principal authorization $p \in H_t$ (or a cryptographically delegated capability from $H_t$); no $m \in M_t$ may unilaterally weaken $\mathrm{Pol}_t$.
+    \item[INV-2 (Custody Lease Well-Formedness and Exclusivity):] For every task $\tid$, whenever an active exclusive lease $(p, \mathrm{excl}, \texp) \in L_t(\tid)$ with $\texp > t$ holds, $L_t(\tid)$ contains no other active lease, and no actor $p' \neq p$ is admitted to mutate $\ws = W_t(\tid)$ or acquire any conflicting lease on $\tid$ until explicit release, governed handoff, or expiry $t \ge \texp$. Multiple actors may concurrently hold active $\mathrm{shared}$ leases on $\tid$ only when no active $\mathrm{excl}$ lease is present.
+    \item[INV-3 (Protected Baseline Isolation):] No mutating operation by $m \in M_t$ modifies the accepted baseline directly; workspace mutations occur strictly inside a bound workspace $\ws = W_t(\tid)$ and enter the accepted baseline exclusively via \texttt{candidate.admit}.
+    \item[INV-4 (Append-Only Trajectory and Epistemic Lineage):] For all $t$, $T_t$ is a prefix of $T_{t+1}$, and previously recorded entries in $K_t$ are never deleted or overwritten in place; revisions occur strictly by appending content-addressed superseding vertices linked to prior identifiers.
+    \item[INV-5 (Candidate-Bound Admission Freshness):] Operation \texttt{candidate.admit} promoting candidate $c$ against target base $b$ succeeds only if $E_t$ contains a valid, independently verified receipt $\rE$ bound to the exact tuple $(\Digest(c), \Digest(b), \Digest(\mathrm{Pol}_t), \Digest(\mathrm{Tool}_t))$.
+\end{description}
+
+Figure~\ref{fig:governing-architecture} illustrates the coupled epoch-transition architecture across turning-over agents.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small\sffamily,
+    node distance=1.0cm and 0.9cm,
+    box/.style={draw=ink-accent, rounded corners=3pt, fill=box-bg, minimum width=2.8cm, minimum height=0.9cm, align=center, line width=0.8pt},
+    gate/.style={draw=ink-primary, fill=ink-primary!10, rounded corners=3pt, minimum width=3.1cm, minimum height=0.95cm, align=center, line width=1.1pt},
+    actor/.style={draw=ink-muted, dashed, rounded corners=3pt, fill=white, minimum width=2.5cm, minimum height=0.8cm, align=center, line width=0.7pt},
+    arr/.style={-{Latex[length=2.2mm]}, line width=0.8pt, color=ink-primary},
+    darr/.style={-{Latex[length=2.2mm]}, dashed, line width=0.75pt, color=ink-muted}
+]
+    % Governing state box
+    \node[gate, minimum width=6.1cm, minimum height=1.15cm] (G) {\textbf{Coupled Configuration $(S_t, G_t) \in \Sart \times \Gspace$}\\ \footnotesize $\Int_t$ (Intent) $\cdot$ $K_t$ (Knowledge) $\cdot$ $A_t$ (Custody) $\cdot$ $T_t$ (Trajectory) $\cdot$ $E_t$ (Evidence)};
+
+    % Heterogeneous actors above
+    \node[actor, above left=1.05cm and -0.4cm of G] (M1) {\textbf{Transient Agent $m_1$ ($\genpol$)}\\ \footnotesize Harness A / Model X};
+    \node[actor, above=1.05cm of G] (H) {\textbf{Human Principal $h \in H_t$}\\ \footnotesize Root Intent \& Escalations};
+    \node[actor, above right=1.05cm and -0.4cm of G] (M2) {\textbf{Transient Agent $m_2$ ($\genpol'$)}\\ \footnotesize Harness B / Model Y};
+
+    % Admission gate and verifier below
+    \node[gate, below left=1.05cm and -0.8cm of G] (Admit) {\textbf{Upward Gate $\Gamma_\uparrow = \AdmitPhi$}\\ \footnotesize SOS-Admit / Deny / Escalate};
+    \node[box, below right=1.05cm and -0.8cm of G] (Ver) {\textbf{Independent Verifier $\mathcal{V}$}\\ \footnotesize Exact $(c, b, \mathrm{Pol}_t, \mathrm{Tool}_t) \to \rE \in E_t$};
+
+    % Arrows
+    \draw[darr] (G.north west) to[bend left=14] node[left, font=\scriptsize] {$\Gamma_\downarrow \to \Sigma_{\mathrm{obs}}$} (M1.south);
+    \draw[arr] (M1.south east) to[bend left=14] node[right, font=\scriptsize, pos=0.45] {proposal $o$} (G.north west);
+
+    \draw[arr] (H.south) -- node[right, font=\scriptsize] {$\Int_t, \mathrm{Pol}_t$} (G.north);
+
+    \draw[darr] (G.north east) to[bend right=14] node[right, font=\scriptsize] {cold handoff} (M2.south);
+    \draw[arr] (M2.south west) to[bend right=14] node[left, font=\scriptsize, pos=0.45] {proposal $o'$} (G.north east);
+
+    \draw[arr] (G.south west) -- node[left, font=\scriptsize] {candidate $o$} (Admit.north);
+    \draw[arr] (Ver.west) -- node[below, font=\scriptsize] {receipt $\rE$} (Admit.east);
+    \draw[arr] (G.south east) -- node[right, font=\scriptsize] {exact SHA/$\ep_t$} (Ver.north);
+    \draw[arr] (Admit.north east) to[bend right=15] node[above left, font=\scriptsize, pos=0.58] {$(S_{t+1}, G_{t+1})$} (G.south);
+\end{tikzpicture}%
+}
+\caption{Coupled small-step epoch-transition architecture for Accountable Agentic Engineering. Heterogeneous transient agents $m_1, m_2 \in M_t$ project bounded context $\Sigma_{\mathrm{obs}}$ via downward feedback $\Gamma_\downarrow$ and propose typed operations $o$; only upward adjudication $\Gamma_\uparrow = \AdmitPhi$ backed by independent verifier receipts $\rE \in E_t$ advances $(S_t, G_t)$ to $(S_{t+1}, G_{t+1})$.}
+\label{fig:governing-architecture}
+\end{figure}
+
+\subsection{Turnover-Invariant Replayability and Five-Component State Minimality}
+
+A valid criticism of any five-tuple architecture is whether all five components are genuinely necessary or merely descriptive taxonomy. We prove next that under total actor turnover ($M_t \cap M_{t+1} = \varnothing$), the five-tuple $(\Int_t, K_t, A_t, T_t, E_t)$ is \emph{minimal}: removing any single component breaks a distinct continuity invariant even when the remaining four components and the full artifact tree $S_t$ are preserved verbatim.
+
+\begin{theorem}[Turnover-Invariant Replayability and Five-Component State Minimality]
+\label{thm:minimality}
+Assume (i)~the initial configuration $(S_0, G_0)$ satisfies INV-1 through INV-5; (ii)~every state mutation traverses Definition~\ref{def:transition} (Complete Mediation, Assumption~\ref{assump:authority-independence}); and (iii)~each SOS step executes atomically. Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Turnover-invariant replayability:} For every finite execution $(S_0, G_0) \xrightarrow{o_1} \dots \xrightarrow{o_k} (S_k, G_k)$ across arbitrary turning-over populations satisfying $M_t \cap M_{t+1} = \varnothing$ at every epoch, INV-1 through INV-5 hold at every $(S_t, G_t)$, and any cold-booting successor $m' \in M_{t+1}$ holding zero private conversational state from $M_0 \cup \dots \cup M_t$ can deterministically compute the exact admissible operation set $\{o \in \Op \mid \AdmitPhi(G_t, o) = \mathrm{Admit}\}$ and verify the admissibility of every historical transition up to epoch $t$ solely from $(S_t, G_t)$.
+    \item \textbf{Five-component state minimality (ablation):} For each component $X \in \{\Int, K, A, T, E\}$, let $\Gspace^{-X}$ be the ablated governing state space obtained by projecting out $X$ (retaining $S_t$ and the other four components). Under total turnover $M_t \cap M_{t+1} = \varnothing$, each ablated state space $\Gspace^{-X}$ admits two indistinguishable reachable configurations $(S_t, G_t^{-X}) = (S'_t, G'^{-X}_t)$ that violate a distinct continuity invariant:
+    \begin{enumerate}[label=(\alph*),leftmargin=1.5em,itemsep=1pt]
+        \item $\Gspace^{-\Int}$ breaks \emph{Intent Preservation};
+        \item $\Gspace^{-K}$ breaks \emph{Epistemic Non-Regression};
+        \item $\Gspace^{-A}$ breaks \emph{Custody Exclusivity and Policy Epoch Integrity};
+        \item $\Gspace^{-T}$ breaks \emph{Denial/Escalation Audit Replay and Cycle Accountability}; and
+        \item $\Gspace^{-E}$ breaks \emph{Non-Forgeable Candidate-Bound Admission}.
+    \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (1):} Inductive preservation of INV-1 through INV-5 follows by structural induction on $t \ge 0$ across the three SOS rules: \textsc{SOS-Deny} and \textsc{SOS-Escalate} leave $(S_t, \Int_t, K_t, A_t, E_t)$ intact while extending $T_t$ monotonically (preserving INV-4), and \textsc{SOS-Admit} enforces INV-1 through INV-5 by precondition checks in $\AdmitPhi$ and atomic state updates. Because $\AdmitPhi(G_t, o)$ is a deterministic function solely of $(G_t, o)$ and never references ephemeral agent transcripts in $M_t$, replacing $M_t$ with a disjoint population $M_{t+1}$ leaves the admissible transition set identical; historical replay follows from INV-4's append-only prefix property on $T_t$ and immutable content-addressed digests on $K_t$ and $S_t$.
+
+\emph{Part (2):} We construct five explicit separating execution pairs under $M_t \cap M_{t+1} = \varnothing$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{Ablating $\Int_t$ ($\Gspace^{-\Int}$):} Construct two undertakings sharing identical $(S_t, K_t, A_t, T_t, E_t)$ on the same repository tree $S_t$, where Undertaking~1 declares non-goal constraint $\psi(S) \equiv (\text{no external network egress})$ in $\Int_t$ and Undertaking~2 requires telemetry export. Without $\Int_t$, cold successor $m' \in M_{t+1}$ receives identical observable state in both undertakings and cannot distinguish admissible target states from forbidden mutations, breaking Intent Preservation.
+    \item \emph{Ablating $K_t$ ($\Gspace^{-K}$):} Construct two undertakings sharing identical $(S_t, \Int_t, A_t, T_t, E_t)$ where Undertaking~1 contains an active empirical contradiction or superseded staging-port observation in $K_t$ (not represented in source files $S_t$) and Undertaking~2 does not. Without $K_t$, $m'$ cannot distinguish settled facts from disputed or superseded claims, re-introducing refuted operational assumptions and breaking Epistemic Non-Regression.
+    \item \emph{Ablating $A_t$ ($\Gspace^{-A}$):} Construct two configurations sharing identical $(S_t, \Int_t, K_t, T_t, E_t)$ where in Configuration~1 an active exclusive lease $(m_0, \mathrm{excl}, t+50)$ holds on task $\tid$ under confinement policy $\mathrm{oci\_confined}$, whereas in Configuration~2 task $\tid$ is unleased under $\mathrm{host\_mediated}$ (note $T_t$ alone does not encode current wall-clock/epoch lease revocation unless replayed into the active custody projection $A_t$, and crucially without the active policy/workspace binding in $A_t$, $\AdmitPhi$ lacks the active boundary map $(L_t, D_t, W_t, \mathrm{Pol}_t)$). Without $A_t$, concurrent successor $m' \in M_{t+1}$ cannot prevent conflicting exclusive writes or policy downgrades, breaking Custody Exclusivity and Policy Epoch Integrity.
+    \item \emph{Ablating $T_t$ ($\Gspace^{-T}$):} Consider two histories reaching identical $(S_t, \Int_t, K_t, A_t, E_t)$: History~1 reaches epoch $t$ cleanly in one step, whereas History~2 reaches epoch $t$ after three rejected policy-downgrade probes (\textsc{SOS-Deny}) and an unresolved cyclic repair escalation (\textsc{SOS-Escalate}). Because \textsc{SOS-Deny} and \textsc{SOS-Escalate} leave $(S_t, \Int_t, K_t, A_t, E_t)$ unchanged, projecting out $T_t$ collapses both histories into identical states, destroying audit replay of adversarial probes and cycle-detection state for successor $m'$.
+    \item \emph{Ablating $E_t$ ($\Gspace^{-E}$):} Consider two configurations sharing identical $(S_t, \Int_t, K_t, A_t, T_t)$ with a candidate commit $c$ ready in workspace $\ws$: in Configuration~1 an independent verifier has executed over exact $(c, b, \mathrm{Pol}_t, \mathrm{Tool}_t)$ and produced signed receipt $\rE \in E_t$; in Configuration~2 no verification ran (only an untrusted self-report $n$ was emitted). Without $E_t$, $\AdmitPhi$ cannot certify candidate-bound freshness at admission without either trusting self-reports (violating Assumption~\ref{assump:authority-independence}) or discarding prior verification work at every query.
+\end{itemize}
+Hence every component of $(\Int_t, K_t, A_t, T_t, E_t)$ is strictly necessary for turnover-invariant continuity.
+\end{proof}
+
+\begin{counterexample}[Out-of-Band Host Mutation and Non-Atomic Multi-Store Crash]
+\label{ce:out-of-band}
+Theorem~\ref{thm:minimality}(1) fails immediately if either Hypothesis~(ii) (Complete Mediation) or Hypothesis~(iii) (Atomicity) is relaxed:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{Unmediated filesystem bypass:} Suppose an agent operating under cooperative mode executes an unmediated shell write directly in the working directory or runs \texttt{git push --force} against a remote lacking server-side branch protection. Because the write bypasses Definition~\ref{def:transition}, INV-2 and INV-3 are violated without $\AdmitPhi$ executing. Causal execution witnesses can detect such bypasses fail-closed at subsequent validation, converting silent drift into explicit denial---yet post-hoc detection is strictly weaker than syscall-level prevention~\citep{raber2026authority}.
+    \item \textbf{Non-atomic multi-store updates:} If task lease state $A_t$ resides in a local SQLite database while Git refs hold accepted commits $S_t$, a host crash between updating the Git ref and committing the lease/trajectory update can leave $T_t$ desynchronized from $S_t$. Recovering from split state requires content-addressed reconciliation against the authoritative Git commit graph rather than trusting cached local projections.
+\end{enumerate}
+\end{counterexample}
