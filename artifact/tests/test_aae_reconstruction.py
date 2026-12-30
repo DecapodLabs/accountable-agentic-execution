@@ -120,7 +120,17 @@ class AAEReconstructionTests(unittest.TestCase):
         self.assertIn(CANONICAL_TITLE, cff_text)
         self.assertIn("Alex H.", cff_text)
         self.assertIn("Decapod Labs", cff_text)
+        self.assertIn("ahr@decapodlabs.ai", cff_text)
+        self.assertNotIn("alexhraber@gmail.com", cff_text)
         self.assertIn(CANONICAL_CORPUS_URL, cff_text)
+
+        v2_tex_text = V2_TEX.read_text(encoding="utf-8")
+        self.assertIn("ahr@decapodlabs.ai", v2_tex_text)
+        self.assertNotIn("alexhraber@gmail.com", v2_tex_text)
+
+        pkg_text = AUTHOR_PKG.read_text(encoding="utf-8")
+        self.assertIn("ahr@decapodlabs.ai", pkg_text)
+        self.assertNotIn("alexhraber@gmail.com", pkg_text)
 
         for path in (ABSTRACT_MD, AUTHOR_PKG, CITATION_BIB):
             self.assertTrue(path.exists(), f"missing {path}")

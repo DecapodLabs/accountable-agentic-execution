@@ -56,13 +56,13 @@
   "artifacts": {
     "canonical_tex": {
       "path": "paper/Accountable_Agentic_Engineering.tex",
-      "sha256": "767e7484267026edf853792749d0ae5fa74bf51c2d1dfdc9407be23fbe5acb1c",
-      "bytes": 8129
+      "sha256": "8e0f9e11aa4ea7dabd6fdcd70c4325ab66742f01c7f22536b4e9e66e66eba624",
+      "bytes": 8127
     },
     "canonical_pdf": {
       "path": "paper/Accountable_Agentic_Engineering.pdf",
-      "sha256": "1fd3ec68577b9f068ce39007fa3413d422b0209333994523477b2b8ed66c0b4b",
-      "bytes": 367272
+      "sha256": "18dd474cfd56e070254ef2c40a57e02760960db00eb6424d5ce5f055db815bf8",
+      "bytes": 367275
     },
     "bibliography": {
       "path": "paper/aae_references.bib",
@@ -76,13 +76,13 @@
     },
     "author_review_package": {
       "path": "paper/AUTHOR_REVIEW_PACKAGE.md",
-      "sha256": "e404a6ffb55136fc7a1e934f1bcf4cc931fde84ec185fba104937f9804c5ea93",
-      "bytes": 3581
+      "sha256": "7d43ea16a9d14a3cd5f2754c4340125ae836c456c3f178c6896b2e132f32643f",
+      "bytes": 3577
     },
     "citation_cff": {
       "path": "CITATION.cff",
-      "sha256": "b04370b2ca7b625d0d6ac973ecddc910ef57bb86fe7a08e4481de060ce5a69da",
-      "bytes": 1748
+      "sha256": "ec16d204890bf3f4db45f2d96e7ce0e37627843e9b8346f8d5005a714a72e970",
+      "bytes": 1746
     },
     "citation_bib": {
       "path": "paper/citation.bib",

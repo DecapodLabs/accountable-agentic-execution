@@ -51,6 +51,11 @@
       "id": "cp-aae-32-pages-pdf-sync",
       "summary": "Sync byte-identical pages/Accountable_Agentic_Engineering.pdf so accepted base site-validate verifier passes (#32)",
       "input_digest": "sha256:15412b7257e3a51a6bb5549eb8331b577a4c5f6a2ef9d9f8a9954a652103d824"
+    },
+    {
+      "id": "cp-aae-32-author-email",
+      "summary": "Update author research email to ahr@decapodlabs.ai across canonical manuscript, PDF, CITATION.cff, review package, manifest, and unit tests (#32)",
+      "input_digest": "sha256:05906fe14061dc660390cce677a1cb2bc2525caa2e0dad41eb320217f693ea20"
     }
   ],
   "intents": {
@@ -94,33 +99,33 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Synced byte-identical pages/Accountable_Agentic_Engineering.pdf with paper/Accountable_Agentic_Engineering.pdf so accepted base site-validate and offline landing-page preview pass cleanly (#32).",
-          "reviewed_code_fingerprint": "845aad44a4af277a83b294b3088961c04309cd0952d6e0587e2d556dbcdc25d9",
-          "reviewed_diff_fingerprint": "6c23af3991f829baecba8ef7eb384f36990664f5c7d1d25553614353345c073c",
+          "reason": "Updated canonical author email to ahr@decapodlabs.ai across Accountable_Agentic_Engineering.tex/.pdf, pages/Accountable_Agentic_Engineering.pdf, CITATION.cff, AUTHOR_REVIEW_PACKAGE.md, REPRODUCIBILITY_MANIFEST.json, and test_aae_reconstruction.py (#32).",
+          "reviewed_code_fingerprint": "fbe4264fd9b80cabeaab73a795be86e17eaa0a586b8b069b29f6fcdefd9c22eb",
+          "reviewed_diff_fingerprint": "8a85d30b2940f29d660d72b50bd8c45bbef29527ddb59a8c0d4e6638524c2b2b",
           "spec_material_hash": "0a8857bb56c0c570a8f70c1f417d1715fdafae4a7975b129f1e55d666068fc37"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Synced byte-identical pages/Accountable_Agentic_Engineering.pdf with paper/Accountable_Agentic_Engineering.pdf so accepted base site-validate and offline landing-page preview pass cleanly (#32).",
-          "reviewed_code_fingerprint": "845aad44a4af277a83b294b3088961c04309cd0952d6e0587e2d556dbcdc25d9",
-          "reviewed_diff_fingerprint": "6c23af3991f829baecba8ef7eb384f36990664f5c7d1d25553614353345c073c",
+          "reason": "Updated canonical author email to ahr@decapodlabs.ai across Accountable_Agentic_Engineering.tex/.pdf, pages/Accountable_Agentic_Engineering.pdf, CITATION.cff, AUTHOR_REVIEW_PACKAGE.md, REPRODUCIBILITY_MANIFEST.json, and test_aae_reconstruction.py (#32).",
+          "reviewed_code_fingerprint": "fbe4264fd9b80cabeaab73a795be86e17eaa0a586b8b069b29f6fcdefd9c22eb",
+          "reviewed_diff_fingerprint": "8a85d30b2940f29d660d72b50bd8c45bbef29527ddb59a8c0d4e6638524c2b2b",
           "spec_material_hash": "38f9ea37197acfbcb7555a163ccbf25dde0d69ce8927b1e72be20c1e09de1928"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Synced byte-identical pages/Accountable_Agentic_Engineering.pdf with paper/Accountable_Agentic_Engineering.pdf so accepted base site-validate and offline landing-page preview pass cleanly (#32).",
-          "reviewed_code_fingerprint": "845aad44a4af277a83b294b3088961c04309cd0952d6e0587e2d556dbcdc25d9",
-          "reviewed_diff_fingerprint": "6c23af3991f829baecba8ef7eb384f36990664f5c7d1d25553614353345c073c",
+          "reason": "Updated canonical author email to ahr@decapodlabs.ai across Accountable_Agentic_Engineering.tex/.pdf, pages/Accountable_Agentic_Engineering.pdf, CITATION.cff, AUTHOR_REVIEW_PACKAGE.md, REPRODUCIBILITY_MANIFEST.json, and test_aae_reconstruction.py (#32).",
+          "reviewed_code_fingerprint": "fbe4264fd9b80cabeaab73a795be86e17eaa0a586b8b069b29f6fcdefd9c22eb",
+          "reviewed_diff_fingerprint": "8a85d30b2940f29d660d72b50bd8c45bbef29527ddb59a8c0d4e6638524c2b2b",
           "spec_material_hash": "5a70cbb2b55ceeb32896e9b274ad5fa67403e6b41177813b7606050b1ff776f3"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Synced byte-identical pages/Accountable_Agentic_Engineering.pdf with paper/Accountable_Agentic_Engineering.pdf so accepted base site-validate and offline landing-page preview pass cleanly (#32).",
-          "reviewed_code_fingerprint": "845aad44a4af277a83b294b3088961c04309cd0952d6e0587e2d556dbcdc25d9",
-          "reviewed_diff_fingerprint": "6c23af3991f829baecba8ef7eb384f36990664f5c7d1d25553614353345c073c",
+          "reason": "Updated canonical author email to ahr@decapodlabs.ai across Accountable_Agentic_Engineering.tex/.pdf, pages/Accountable_Agentic_Engineering.pdf, CITATION.cff, AUTHOR_REVIEW_PACKAGE.md, REPRODUCIBILITY_MANIFEST.json, and test_aae_reconstruction.py (#32).",
+          "reviewed_code_fingerprint": "fbe4264fd9b80cabeaab73a795be86e17eaa0a586b8b069b29f6fcdefd9c22eb",
+          "reviewed_diff_fingerprint": "8a85d30b2940f29d660d72b50bd8c45bbef29527ddb59a8c0d4e6638524c2b2b",
           "spec_material_hash": "50eecbe2bd7a4b2f3c9120243b5d6b3ebe3be3b9743ab44c72cf1e4bbd0cd964"
         }
       ],
@@ -132,7 +137,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798591463Z"
+      "updated_at": "1798594230Z"
     },
     "trajectory": {
       "active_boundaries": [

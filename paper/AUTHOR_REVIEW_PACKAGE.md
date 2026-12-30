@@ -1,7 +1,7 @@
 # Author Review Package and Pre-Submission Sign-Off Checklist
 
 **Manuscript:** *Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems*  
-**Author:** Alex H. Raber (`alexhraber@gmail.com`)  
+**Author:** Alex H. Raber (`ahr@decapodlabs.ai`)  
 **Affiliation:** Decapod Labs  
 **Source & Apparatus Repository:** `https://github.com/DecapodLabs/accountable-agentic-execution`  
 **Canonical Public Research Corpus:** `https://github.com/DecapodLabs/research` (`studies/DL-RES-001-accountable-agentic-engineering/`)  
@@ -11,7 +11,7 @@
 
 ## Mandatory Sign-Off Checklist Before alphaXiv / External Upload
 
-- [ ] **1. Author Identity and Affiliation Audit:** Confirm author line reads strictly `Alex H. Raber`, `Decapod Labs`, `alexhraber@gmail.com` with zero unverified degrees, titles, or institutional claims.
+- [ ] **1. Author Identity and Affiliation Audit:** Confirm author line reads strictly `Alex H. Raber`, `Decapod Labs`, `ahr@decapodlabs.ai` with zero unverified degrees, titles, or institutional claims.
 - [ ] **2. Mathematical Proofs and Counterexamples Review:** Verify every formal definition, theorem, proof, and *Boundary of Validity / Counterexample* in `paper/Accountable_Agentic_Engineering.pdf`:
   - Proposition 3.1 (Structural Failure of Self-Certification) + Voluntary/Compromised Host Counterexample
   - Theorem 4.1 (Inductive Preservation of Governing Invariants) + Out-of-Band Mutation / Partial-Write Counterexample
