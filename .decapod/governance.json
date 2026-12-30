@@ -36,6 +36,11 @@
       "id": "cp-aae-32-final",
       "summary": "Add four-layer discipline demarcation, 1200x630 Open Graph preview card and meta tags, expanded tests, and reconciled reviewed_sources_digest (#32)",
       "input_digest": "sha256:c374cf485d729ada004d2186a564dbf8c220daf966e56f0850615a3f23d51fb9"
+    },
+    {
+      "id": "cp-aae-32-no-ai-disclosure",
+      "summary": "Remove AI_DISCLOSURE.json and all AI-disclosure boilerplate from manuscript, PDF, manifests, Makefile, README, specs, and tests (#32)",
+      "input_digest": "sha256:2256e10134147e7630b57de88370cde070b058a00a7377592a5a54b507e61265"
     }
   ],
   "intents": {
@@ -79,33 +84,33 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Verified ARCHITECTURE.md covers four-layer computational organization of intelligence demarcation, 1200x630 Open Graph preview card and meta tags, reconciled reviewed_sources_digest, and Decapod 0.206.0 CI parity (#32).",
-          "reviewed_code_fingerprint": "d7d47fa3e4dead8b00870b65e044ddb57d74b0bffb46a1fc071a60ba2f85ae64",
-          "reviewed_diff_fingerprint": "4230e89043d334fd29783803713b4791aa27bab4fc0fac1e63483beb05ed953f",
-          "spec_material_hash": "738c6e35f58ed8646f946767240fcb269cb01eb95ba87c8cf7f64649f7d785fb"
+          "reason": "Removed AI_DISCLOSURE.json and all AI-disclosure boilerplate across manuscript, PDF, manifests, Makefile, README, specs, and tests per founder directive (#32).",
+          "reviewed_code_fingerprint": "b76a4d0bd89f2e561c26b077bd2599da1e4572b25dadb503f2377e3100e8e3fc",
+          "reviewed_diff_fingerprint": "678d542b4cfc8ce529af047d693014a84bf64294efddd421348627dc4fba0059",
+          "spec_material_hash": "0a8857bb56c0c570a8f70c1f417d1715fdafae4a7975b129f1e55d666068fc37"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Verified INTERFACES.md covers four-layer computational organization of intelligence demarcation, 1200x630 Open Graph preview card and meta tags, reconciled reviewed_sources_digest, and Decapod 0.206.0 CI parity (#32).",
-          "reviewed_code_fingerprint": "d7d47fa3e4dead8b00870b65e044ddb57d74b0bffb46a1fc071a60ba2f85ae64",
-          "reviewed_diff_fingerprint": "4230e89043d334fd29783803713b4791aa27bab4fc0fac1e63483beb05ed953f",
+          "reason": "Removed AI_DISCLOSURE.json and all AI-disclosure boilerplate across manuscript, PDF, manifests, Makefile, README, specs, and tests per founder directive (#32).",
+          "reviewed_code_fingerprint": "b76a4d0bd89f2e561c26b077bd2599da1e4572b25dadb503f2377e3100e8e3fc",
+          "reviewed_diff_fingerprint": "678d542b4cfc8ce529af047d693014a84bf64294efddd421348627dc4fba0059",
           "spec_material_hash": "38f9ea37197acfbcb7555a163ccbf25dde0d69ce8927b1e72be20c1e09de1928"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Verified OPERATIONS.md covers four-layer computational organization of intelligence demarcation, 1200x630 Open Graph preview card and meta tags, reconciled reviewed_sources_digest, and Decapod 0.206.0 CI parity (#32).",
-          "reviewed_code_fingerprint": "d7d47fa3e4dead8b00870b65e044ddb57d74b0bffb46a1fc071a60ba2f85ae64",
-          "reviewed_diff_fingerprint": "4230e89043d334fd29783803713b4791aa27bab4fc0fac1e63483beb05ed953f",
+          "reason": "Removed AI_DISCLOSURE.json and all AI-disclosure boilerplate across manuscript, PDF, manifests, Makefile, README, specs, and tests per founder directive (#32).",
+          "reviewed_code_fingerprint": "b76a4d0bd89f2e561c26b077bd2599da1e4572b25dadb503f2377e3100e8e3fc",
+          "reviewed_diff_fingerprint": "678d542b4cfc8ce529af047d693014a84bf64294efddd421348627dc4fba0059",
           "spec_material_hash": "5a70cbb2b55ceeb32896e9b274ad5fa67403e6b41177813b7606050b1ff776f3"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Verified SECURITY.md covers four-layer computational organization of intelligence demarcation, 1200x630 Open Graph preview card and meta tags, reconciled reviewed_sources_digest, and Decapod 0.206.0 CI parity (#32).",
-          "reviewed_code_fingerprint": "d7d47fa3e4dead8b00870b65e044ddb57d74b0bffb46a1fc071a60ba2f85ae64",
-          "reviewed_diff_fingerprint": "4230e89043d334fd29783803713b4791aa27bab4fc0fac1e63483beb05ed953f",
+          "reason": "Removed AI_DISCLOSURE.json and all AI-disclosure boilerplate across manuscript, PDF, manifests, Makefile, README, specs, and tests per founder directive (#32).",
+          "reviewed_code_fingerprint": "b76a4d0bd89f2e561c26b077bd2599da1e4572b25dadb503f2377e3100e8e3fc",
+          "reviewed_diff_fingerprint": "678d542b4cfc8ce529af047d693014a84bf64294efddd421348627dc4fba0059",
           "spec_material_hash": "50eecbe2bd7a4b2f3c9120243b5d6b3ebe3be3b9743ab44c72cf1e4bbd0cd964"
         }
       ],
@@ -117,7 +122,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798590196Z"
+      "updated_at": "1798590565Z"
     },
     "trajectory": {
       "active_boundaries": [

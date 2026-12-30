@@ -61,8 +61,8 @@
     },
     "canonical_pdf": {
       "path": "paper/Accountable_Agentic_Engineering.pdf",
-      "sha256": "3d82f24a5eb438911e85e3f46a37872425a751416496126886c407cc3b43fd25",
-      "bytes": 367277
+      "sha256": "1fd3ec68577b9f068ce39007fa3413d422b0209333994523477b2b8ed66c0b4b",
+      "bytes": 367272
     },
     "bibliography": {
       "path": "paper/aae_references.bib",
@@ -74,15 +74,10 @@
       "sha256": "3b922c2d21f66c94b604f4f6ee6aaafc7c357eff0058f8623f9898fa11583b2f",
       "bytes": 3318
     },
-    "ai_disclosure": {
-      "path": "paper/AI_DISCLOSURE.json",
-      "sha256": "7a262169e6d6bd013f81d321db1dbd5874684867b47a42391924e5458564789e",
-      "bytes": 4096
-    },
     "author_review_package": {
       "path": "paper/AUTHOR_REVIEW_PACKAGE.md",
-      "sha256": "74ed5beef166e7c881c9ca65feeef9b88e3470dec853e427e337c0c03f79b00d",
-      "bytes": 3965
+      "sha256": "e404a6ffb55136fc7a1e934f1bcf4cc931fde84ec185fba104937f9804c5ea93",
+      "bytes": 3581
     },
     "citation_cff": {
       "path": "CITATION.cff",
@@ -172,8 +167,8 @@
       },
       {
         "path": "paper/aae/14-implications-and-conclusion.tex",
-        "sha256": "097492e0566695f55599c18a13e767e9b286068b6fe70e6697acba11af4194ff",
-        "bytes": 6064
+        "sha256": "e3fd7bbf40516ab51bd9d467dfb949b5c287ee249be23f168e480321bbd03924",
+        "bytes": 6047
       }
     ],
     "og_preview_png": {

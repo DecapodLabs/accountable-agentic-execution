@@ -16,7 +16,6 @@ ARCHIVE_MANIFEST = ARCHIVE_DIR / "ARCHIVE_MANIFEST.json"
 V1_PDF = ROOT / "paper" / "Accountable_Agentic_Execution.pdf"
 V2_PDF = ROOT / "paper" / "Accountable_Agentic_Engineering.pdf"
 V2_TEX = ROOT / "paper" / "Accountable_Agentic_Engineering.tex"
-AI_DISCLOSURE = ROOT / "paper" / "AI_DISCLOSURE.json"
 REPRO_MANIFEST = ROOT / "paper" / "REPRODUCIBILITY_MANIFEST.json"
 CITATION_CFF = ROOT / "CITATION.cff"
 ABSTRACT_MD = ROOT / "paper" / "ABSTRACT.md"
@@ -99,23 +98,16 @@ class AAEReconstructionTests(unittest.TestCase):
         self.assertEqual(len(section_files), 14, "expected 14 modular section files under paper/aae/")
 
     def test_publication_metadata_and_manifests(self) -> None:
-        # AI_DISCLOSURE.json
-        disclosure = json.loads(AI_DISCLOSURE.read_text(encoding="utf-8"))
-        self.assertEqual(disclosure["manuscript_title"], CANONICAL_TITLE)
-        self.assertEqual(disclosure["author"], "Alex H. Raber")
-        self.assertEqual(disclosure["affiliation"], "Decapod Labs")
-        self.assertEqual(disclosure["canonical_corpus_url"], CANONICAL_CORPUS_URL)
-        self.assertEqual(disclosure["canonical_corpus_path"], CANONICAL_CORPUS_PATH)
-        ai = disclosure["ai_disclosure"]
-        for stage in ("idea", "literature", "experiments", "analysis", "writing", "tools"):
-            self.assertIn(stage, ai, f"missing AI disclosure stage: {stage}")
-        self.assertTrue(isinstance(ai["tools"], list) and len(ai["tools"]) >= 3)
+        # Ensure AI disclosure boilerplate has been completely removed
+        self.assertFalse((ROOT / "paper" / "AI_DISCLOSURE.json").exists(), "AI_DISCLOSURE.json must not exist")
 
         # REPRODUCIBILITY_MANIFEST.json
         repro = json.loads(REPRO_MANIFEST.read_text(encoding="utf-8"))
         self.assertEqual(repro["manuscript_title"], CANONICAL_TITLE)
         self.assertEqual(repro["canonical_corpus_url"], CANONICAL_CORPUS_URL)
         self.assertEqual(repro["canonical_corpus_path"], CANONICAL_CORPUS_PATH)
+        self.assertNotIn("ai_disclosure", repro.get("artifacts", {}))
+        self.assertNotIn("ai_disclosure", repro)
         self.assertEqual(repro["artifacts"]["canonical_pdf"]["sha256"], sha256_file(V2_PDF))
         self.assertEqual(repro["artifacts"]["canonical_pdf"]["bytes"], V2_PDF.stat().st_size)
         self.assertEqual(repro["artifacts"]["archival_v1_pdf"]["sha256"], EXPECTED_V1_PDF_SHA256)
@@ -139,7 +131,6 @@ class AAEReconstructionTests(unittest.TestCase):
             V2_TEX,
             ROOT / "paper" / "aae_references.bib",
             ABSTRACT_MD,
-            AI_DISCLOSURE,
             REPRO_MANIFEST,
             AUTHOR_PKG,
             CITATION_BIB,
@@ -161,7 +152,6 @@ class AAEReconstructionTests(unittest.TestCase):
             SITE_HTML,
             CITATION_CFF,
             ABSTRACT_MD,
-            AI_DISCLOSURE,
             REPRO_MANIFEST,
             AUTHOR_PKG,
             CITATION_BIB,

@@ -21,7 +21,7 @@
 - **Canonical Manuscript (v2, December 2026):** *Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems* — Alex H. Raber (Decapod Labs)
   - LaTeX source: [`paper/Accountable_Agentic_Engineering.tex`](paper/Accountable_Agentic_Engineering.tex) (modular sections in [`paper/aae/`](paper/aae/), verified bibliography in [`paper/aae_references.bib`](paper/aae_references.bib))
   - Compiled PDF: [`paper/Accountable_Agentic_Engineering.pdf`](paper/Accountable_Agentic_Engineering.pdf)
-  - Companion metadata: [`paper/ABSTRACT.md`](paper/ABSTRACT.md), [`paper/AI_DISCLOSURE.json`](paper/AI_DISCLOSURE.json), [`paper/REPRODUCIBILITY_MANIFEST.json`](paper/REPRODUCIBILITY_MANIFEST.json), [`paper/AUTHOR_REVIEW_PACKAGE.md`](paper/AUTHOR_REVIEW_PACKAGE.md), [`CITATION.cff`](CITATION.cff), [`paper/citation.bib`](paper/citation.bib)
+  - Companion metadata: [`paper/ABSTRACT.md`](paper/ABSTRACT.md), [`paper/REPRODUCIBILITY_MANIFEST.json`](paper/REPRODUCIBILITY_MANIFEST.json), [`paper/AUTHOR_REVIEW_PACKAGE.md`](paper/AUTHOR_REVIEW_PACKAGE.md), [`CITATION.cff`](CITATION.cff), [`paper/citation.bib`](paper/citation.bib)
 - **Canonical Public Research Corpus:** [`https://github.com/DecapodLabs/research`](https://github.com/DecapodLabs/research) (`studies/DL-RES-001-accountable-agentic-engineering/`)
 - **Archival Precursor (v1, July 13, 2026):** *Intent, Custody, Trajectory, and Proof: Toward Accountable Execution in Agentic Software Engineering*
   - Verbatim snapshot + SHA-256 manifest: [`archive/v1-accountable-agentic-execution/`](archive/v1-accountable-agentic-execution/) ([`ARCHIVE_MANIFEST.json`](archive/v1-accountable-agentic-execution/ARCHIVE_MANIFEST.json))
@@ -44,7 +44,6 @@
 │   ├── aae/                                  # Modular sections 01..14
 │   ├── aae_references.bib                    # Verified scholarly bibliography
 │   ├── ABSTRACT.md                           # Standalone abstract
-│   ├── AI_DISCLOSURE.json                    # Stage-by-stage alphaXiv AI disclosure
 │   ├── REPRODUCIBILITY_MANIFEST.json         # Checksums, apparatus pins, build commands
 │   ├── AUTHOR_REVIEW_PACKAGE.md              # Pre-submission author sign-off checklist
 │   ├── citation.bib                          # BibTeX entry

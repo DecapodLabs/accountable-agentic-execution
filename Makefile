@@ -48,7 +48,7 @@ artifact-check:
 	@python3 -B artifact/scripts/validate_artifact.py
 	@python3 -B -m unittest discover -s artifact/tests -p 'test_*.py'
 	@python3 -B artifact/proof/test_native_integration_design.py
-	@python3 -c 'import json, pathlib; [json.loads(p.read_text()) for p in pathlib.Path("artifact").rglob("*.json")]; json.loads(pathlib.Path("docs/protocol-manifest.json").read_text()); json.loads(pathlib.Path("archive/v1-accountable-agentic-execution/ARCHIVE_MANIFEST.json").read_text()); json.loads(pathlib.Path("paper/AI_DISCLOSURE.json").read_text()); json.loads(pathlib.Path("paper/REPRODUCIBILITY_MANIFEST.json").read_text()); print("validated JSON syntax")'
+	@python3 -c 'import json, pathlib; [json.loads(p.read_text()) for p in pathlib.Path("artifact").rglob("*.json")]; json.loads(pathlib.Path("docs/protocol-manifest.json").read_text()); json.loads(pathlib.Path("archive/v1-accountable-agentic-execution/ARCHIVE_MANIFEST.json").read_text()); json.loads(pathlib.Path("paper/REPRODUCIBILITY_MANIFEST.json").read_text()); print("validated JSON syntax")'
 
 site-check:
 	@echo "\n=== Validating Static Site ==="
