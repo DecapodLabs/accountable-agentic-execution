@@ -3,7 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems. Foundational paper, formal proofs, counterexamples, and reproducible evaluation apparatus.">
+    <meta name="description" content="Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems. Foundational paper establishing the computational organization of intelligence across distributed fleets of autonomous cognition.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Decapod Labs">
+    <meta property="og:title" content="Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems">
+    <meta property="og:description" content="Continuity of the undertaking, not continuity of intelligence. Formal foundations for externalized metacognition, epistemic custody, independent governance, candidate-bound verification, and cognitive coherence.">
+    <meta property="og:url" content="https://decapodlabs.ai/accountable-agentic-execution/">
+    <meta property="og:image" content="https://decapodlabs.ai/accountable-agentic-execution/og-accountable-agentic-engineering.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems by Alex H. Raber, Decapod Labs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems">
+    <meta name="twitter:description" content="Continuity of the undertaking, not continuity of intelligence. Architectural foundations of cognitive coherence in autonomous systems by Alex H. Raber (Decapod Labs).">
+    <meta name="twitter:image" content="https://decapodlabs.ai/accountable-agentic-execution/og-accountable-agentic-engineering.png">
+    <meta name="twitter:image:alt" content="Accountable Agentic Engineering: Architectural Foundations of Cognitive Coherence in Autonomous Systems by Alex H. Raber, Decapod Labs">
     <title>Accountable Agentic Engineering: Cognitive Coherence in Autonomous Systems</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -336,11 +350,11 @@
             <h2 class="section-title">Abstract</h2>
             <div class="abstract-card">
                 <p class="abstract-text">
-                    Contemporary architectures for autonomous artificial intelligence treat reasoning continuity as a property of individual sessions, expanding context windows, or long-lived conversational processes. Under realistic engineering conditions (long horizons, model turnover, harness heterogeneity, and concurrent modification of shared state), session-centered continuity collapses structurally. This paper advances a contrary architectural thesis: <strong>the architecture of autonomous intelligence must be designed for continuity of the undertaking, not continuity of intelligence.</strong>
+                    Contemporary architectures for autonomous artificial intelligence treat reasoning continuity as a property of individual sessions, expanding context windows, or long-lived conversational processes. Under realistic engineering conditions (long horizons, model turnover, harness heterogeneity, and concurrent modification of shared state), session-centered continuity collapses structurally. This paper establishes the architectural foundations of a distinct discipline (the <strong>computational organization of intelligence</strong>) built on a contrary thesis: <strong>the architecture of autonomous intelligence must be designed for continuity of the undertaking, not continuity of intelligence.</strong>
                 </p>
                 <br>
                 <p class="abstract-text">
-                    We formalize a versioned governing state <code>G_t = (I_t, K_t, A_t, T_t, E_t)</code> spanning Intent, Knowledge, Authority/Custody, Trajectory, and Evidence over a heterogeneous participant population <code>P_t = H_t U M_t</code> of human principals and transient autonomous agents. We separate generative capability from normative authority, prove why self-certification fails structurally, define <strong>Cognitive Coherence</strong> and prove its orthogonality to distributed consensus, data consistency, preference alignment, and pointwise correctness, and operationalize <strong>Spatial Intent</strong>, <strong>Externally Mediated Metacognition</strong>, and <strong>Epistemic Custody</strong> over a typed provenance lattice that preserves contradiction without erasing history.
+                    We explicitly demarcate the computational organization of intelligence (externally mediated metacognition, epistemic custody, independent governance, candidate-bound verification, and cognitive coherence across distributed fleets of autonomous cognition) from three adjacent infrastructure layers routinely conflated with it: <em>agent orchestration</em>, <em>tool connectivity</em>, and <em>authorization infrastructure</em>. Grounding the discipline formally, we define a versioned governing state <code>G_t = (I_t, K_t, A_t, T_t, E_t)</code> spanning Intent, Knowledge, Authority/Custody, Trajectory, and Evidence over a heterogeneous participant population <code>P_t = H_t U M_t</code> of human principals and transient autonomous agents. We separate generative capability from normative authority, prove why self-certification fails structurally, define <strong>Cognitive Coherence</strong> and prove its orthogonality to distributed consensus, data consistency, preference alignment, and pointwise correctness, and operationalize <strong>Spatial Intent</strong>, <strong>Externally Mediated Metacognition</strong>, and <strong>Epistemic Custody</strong> over a typed provenance lattice that preserves contradiction without erasing history.
                 </p>
                 <br>
                 <p class="abstract-text">
@@ -367,6 +381,32 @@
                         <div class="flow-node-title">E_t: Admission</div>
                         <div class="flow-node-desc">Candidate-Bound Proof</div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-discipline">
+            <h2 class="section-title">Demarcating the Discipline</h2>
+            <div class="primitives-grid">
+                <div class="primitive-card" id="card-layer-orch">
+                    <div class="primitive-icon">Layer 1: Adjacent</div>
+                    <h3 class="primitive-name">Agent Orchestration</h3>
+                    <p class="primitive-desc">Workflow routing, task schedulers, and multi-agent loop frameworks govern live control flow, not enduring external authority or compositional proof.</p>
+                </div>
+                <div class="primitive-card" id="card-layer-conn">
+                    <div class="primitive-icon">Layer 2: Adjacent</div>
+                    <h3 class="primitive-name">Tool Connectivity</h3>
+                    <p class="primitive-desc">MCP, A2A, JSON-RPC, and function-calling schemas standardize transport framing, not custody exclusivity, rank-gated epistemology, or stale-proof rejection.</p>
+                </div>
+                <div class="primitive-card" id="card-layer-authz">
+                    <div class="primitive-icon">Layer 3: Adjacent</div>
+                    <h3 class="primitive-name">Authorization Infrastructure</h3>
+                    <p class="primitive-desc">IAM, RBAC, credential brokers, and sandboxes govern resource access; an authorized principal can still break spatial intent or cross-patch invariants.</p>
+                </div>
+                <div class="primitive-card" id="card-layer-coi">
+                    <div class="primitive-icon">Discipline Focus</div>
+                    <h3 class="primitive-name">Computational Organization of Intelligence</h3>
+                    <p class="primitive-desc">Externalized metacognition, epistemic custody, independent governance over G_t, candidate-bound verification, and cognitive coherence across fleets P_t.</p>
                 </div>
             </div>
         </section>

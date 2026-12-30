@@ -56,13 +56,13 @@
   "artifacts": {
     "canonical_tex": {
       "path": "paper/Accountable_Agentic_Engineering.tex",
-      "sha256": "0a6e8454f0b450fed4eec410c39eac7d48bed8a4984cc2318ec87ab3c519c64e",
-      "bytes": 7806
+      "sha256": "767e7484267026edf853792749d0ae5fa74bf51c2d1dfdc9407be23fbe5acb1c",
+      "bytes": 8129
     },
     "canonical_pdf": {
       "path": "paper/Accountable_Agentic_Engineering.pdf",
-      "sha256": "980f8c14ea0684c9b8b40ea3de7d479840efb07a16fed7427b254cddc6d0bb05",
-      "bytes": 359514
+      "sha256": "3d82f24a5eb438911e85e3f46a37872425a751416496126886c407cc3b43fd25",
+      "bytes": 367277
     },
     "bibliography": {
       "path": "paper/aae_references.bib",
@@ -71,8 +71,8 @@
     },
     "abstract_md": {
       "path": "paper/ABSTRACT.md",
-      "sha256": "4d703b4e74fdf45e5e00befc364c627aca36b154222f7124ef1bd351a8e01e51",
-      "bytes": 2997
+      "sha256": "3b922c2d21f66c94b604f4f6ee6aaafc7c357eff0058f8623f9898fa11583b2f",
+      "bytes": 3318
     },
     "ai_disclosure": {
       "path": "paper/AI_DISCLOSURE.json",
@@ -107,8 +107,8 @@
     "sections": [
       {
         "path": "paper/aae/01-introduction.tex",
-        "sha256": "8b63a900c6a370169502e3196ea0b2e77984296d08a090b9e66bae57ec7bd560",
-        "bytes": 9500
+        "sha256": "4d5e32067c08be19868730beaeafc9a2434e5ba7cce074a4e67b57029281cc6a",
+        "bytes": 14325
       },
       {
         "path": "paper/aae/02-externalization.tex",
@@ -172,10 +172,15 @@
       },
       {
         "path": "paper/aae/14-implications-and-conclusion.tex",
-        "sha256": "d8b406c03713afa913697a881ba5ac5187fe96f6cc652db979121e32829a948e",
-        "bytes": 5505
+        "sha256": "097492e0566695f55599c18a13e767e9b286068b6fe70e6697acba11af4194ff",
+        "bytes": 6064
       }
-    ]
+    ],
+    "og_preview_png": {
+      "path": "pages/og-accountable-agentic-engineering.png",
+      "sha256": "1c43654d05f95380018676fa67099176a32a5da2aa0e20011f3649755f24c7b1",
+      "bytes": 57048
+    }
   },
   "verification_status": {
     "latex_errors": 0,

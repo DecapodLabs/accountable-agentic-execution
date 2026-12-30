@@ -39,12 +39,13 @@ jobs:
         run: |
           mkdir -p _site
           cp pages/index.html _site/index.html
+          cp pages/og-accountable-agentic-engineering.png _site/og-accountable-agentic-engineering.png
           if [ -d pages/assets ]; then
             cp -r pages/assets _site/assets
           fi
           cp paper/Accountable_Agentic_Engineering.pdf _site/Accountable_Agentic_Engineering.pdf
           cp paper/Accountable_Agentic_Execution.pdf _site/Accountable_Agentic_Execution.pdf
-          echo "Successfully structured _site/ with canonical Accountable_Agentic_Engineering.pdf and preserved archival Accountable_Agentic_Execution.pdf"
+          echo "Successfully structured _site/ with canonical Accountable_Agentic_Engineering.pdf, OG preview card, and preserved archival Accountable_Agentic_Execution.pdf"
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

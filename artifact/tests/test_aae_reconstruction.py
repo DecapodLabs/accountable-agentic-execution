@@ -6,6 +6,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import struct
 import unittest
 from pathlib import Path
 
@@ -22,6 +23,7 @@ ABSTRACT_MD = ROOT / "paper" / "ABSTRACT.md"
 AUTHOR_PKG = ROOT / "paper" / "AUTHOR_REVIEW_PACKAGE.md"
 CITATION_BIB = ROOT / "paper" / "citation.bib"
 SITE_HTML = ROOT / "pages" / "index.html"
+OG_IMAGE = ROOT / "pages" / "og-accountable-agentic-engineering.png"
 
 EXPECTED_V1_PDF_SHA256 = "d7ef845109e2093b113f0a6ba77b544ff7f12c1cc32e452d8091a40ce354c68d"
 EXPECTED_V1_PDF_BYTES = 222301
@@ -169,6 +171,44 @@ class AAEReconstructionTests(unittest.TestCase):
         for path in checked:
             text = path.read_text(encoding="utf-8")
             self.assertNotIn("\u2014", text, f"U+2014 em-dash found in {path.relative_to(ROOT)}")
+
+    def test_open_graph_preview_png_and_meta_tags(self) -> None:
+        self.assertTrue(OG_IMAGE.exists(), "missing pages/og-accountable-agentic-engineering.png")
+        raw = OG_IMAGE.read_bytes()
+        self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"), "OG image is not a valid PNG")
+        width, height = struct.unpack(">II", raw[16:24])
+        self.assertEqual((width, height), (1200, 630), f"expected 1200x630 PNG, got {width}x{height}")
+
+        html_text = SITE_HTML.read_text(encoding="utf-8")
+        for needle in (
+            'property="og:title"',
+            'property="og:description"',
+            'property="og:image"',
+            'property="og:image:width" content="1200"',
+            'property="og:image:height" content="630"',
+            'property="og:image:alt"',
+            'property="og:url"',
+            'name="twitter:card" content="summary_large_image"',
+            'name="twitter:image"',
+            'name="twitter:image:alt"',
+            "og-accountable-agentic-engineering.png",
+        ):
+            self.assertIn(needle, html_text, f"missing Open Graph / Twitter tag fragment: {needle}")
+
+    def test_discipline_demarcation_present_in_manuscript_and_site(self) -> None:
+        intro_tex = (ROOT / "paper" / "aae" / "01-introduction.tex").read_text(encoding="utf-8")
+        for term in (
+            "computational organization of intelligence",
+            "Agent Orchestration",
+            "Tool Connectivity",
+            "Authorization Infrastructure",
+        ):
+            self.assertIn(term, intro_tex, f"missing discipline demarcation term in 01-introduction.tex: {term}")
+        html_text = SITE_HTML.read_text(encoding="utf-8")
+        self.assertIn("Computational Organization of Intelligence", html_text)
+        self.assertIn("Agent Orchestration", html_text)
+        self.assertIn("Tool Connectivity", html_text)
+        self.assertIn("Authorization Infrastructure", html_text)
 
 
 if __name__ == "__main__":
