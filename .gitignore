@@ -6,6 +6,9 @@
 *.toc
 *.synctex.gz
 *.pdf
+!paper/Accountable_Agentic_Engineering.pdf
+!paper/Accountable_Agentic_Execution.pdf
+!archive/v1-accountable-agentic-execution/paper/Accountable_Agentic_Execution.pdf
 *.bbl
 *.blg
 *.out

@@ -26,6 +26,11 @@
       "id": "cp-aae-32-reconstruction",
       "summary": "Reconstruct Accountable Agentic Engineering v2 manuscript, archive v1 verbatim with SHA-256 manifest, update site/CI/specs, and add deterministic verification suite (#32)",
       "input_digest": "sha256:6c48ef0a3ff03276d07e9f9d421fee625476291889fd792129cfa05e708275f9"
+    },
+    {
+      "id": "cp-aae-32-track-pdfs",
+      "summary": "Track canonical v2 PDF and verbatim archived v1 PDF in Git via explicit .gitignore negations (#32)",
+      "input_digest": "sha256:426652d55d11615d21431c6b5b09c8791a6074b16132db6b68851f97a79eb56d"
     }
   ],
   "intents": {
@@ -69,33 +74,33 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Documented canonical v2 manuscript layer under paper/Accountable_Agentic_Engineering.tex and paper/aae/, verbatim v1 archive under archive/v1-accountable-agentic-execution/, test_aae_reconstruction.py, and updated Pages/validate CI topology.",
+          "reason": "Verified ARCHITECTURE.md reflects tracked canonical v2 PDF, verbatim archival v1 PDF, .gitignore negation rules, and Decapod 0.206.0 CI parity (#32).",
           "reviewed_code_fingerprint": "4ec58193de0daa666648fbdcbb77cde3807aeccd371347de2148e4e0fd9ba613",
-          "reviewed_diff_fingerprint": "a376492f883c37a018c73cd905a65fcc323e7d1b570cd44f440a082a24727091",
+          "reviewed_diff_fingerprint": "6f57177118f7a5837ef46687d21a67e57acc5a5feab725b44a827fc07d54c379",
           "spec_material_hash": "a35c083e028bee887924e8ccfa755f679f9f93b3b87d9581550fe3c4b5b70628"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Added test_aae_reconstruction.py and updated validate_site.py contracts, Tectonic 0.17.0 / latex-action compilation contract for Accountable_Agentic_Engineering.tex, and Decapod 0.206.0 CI parity.",
+          "reason": "Verified INTERFACES.md reflects tracked canonical v2 PDF, verbatim archival v1 PDF, .gitignore negation rules, and Decapod 0.206.0 CI parity (#32).",
           "reviewed_code_fingerprint": "4ec58193de0daa666648fbdcbb77cde3807aeccd371347de2148e4e0fd9ba613",
-          "reviewed_diff_fingerprint": "a376492f883c37a018c73cd905a65fcc323e7d1b570cd44f440a082a24727091",
+          "reviewed_diff_fingerprint": "6f57177118f7a5837ef46687d21a67e57acc5a5feab725b44a827fc07d54c379",
           "spec_material_hash": "a077ed2fcc313a9e4d1ff52fbf756438d112beb8702628679e062b2fa2269050"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Updated deploy-pages.yml and decapod-validate.yml (v0.206.0) operational workflows to build canonical Accountable_Agentic_Engineering.pdf while preserving original v1 Accountable_Agentic_Execution.pdf verbatim.",
+          "reason": "Verified OPERATIONS.md reflects tracked canonical v2 PDF, verbatim archival v1 PDF, .gitignore negation rules, and Decapod 0.206.0 CI parity (#32).",
           "reviewed_code_fingerprint": "4ec58193de0daa666648fbdcbb77cde3807aeccd371347de2148e4e0fd9ba613",
-          "reviewed_diff_fingerprint": "a376492f883c37a018c73cd905a65fcc323e7d1b570cd44f440a082a24727091",
+          "reviewed_diff_fingerprint": "6f57177118f7a5837ef46687d21a67e57acc5a5feab725b44a827fc07d54c379",
           "spec_material_hash": "15809902201bb9dd389e53b2e6dcd43be8dc4a9a0191ef257a6d096ea96d81eb"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Updated threat matrix for Decapod v0.206.0 CI binary SHA-256 verification and test_aae_reconstruction.py archival parity, canonical corpus URL, private-leak, and zero-U+2014 checks.",
+          "reason": "Verified SECURITY.md reflects tracked canonical v2 PDF, verbatim archival v1 PDF, .gitignore negation rules, and Decapod 0.206.0 CI parity (#32).",
           "reviewed_code_fingerprint": "4ec58193de0daa666648fbdcbb77cde3807aeccd371347de2148e4e0fd9ba613",
-          "reviewed_diff_fingerprint": "a376492f883c37a018c73cd905a65fcc323e7d1b570cd44f440a082a24727091",
+          "reviewed_diff_fingerprint": "6f57177118f7a5837ef46687d21a67e57acc5a5feab725b44a827fc07d54c379",
           "spec_material_hash": "50eecbe2bd7a4b2f3c9120243b5d6b3ebe3be3b9743ab44c72cf1e4bbd0cd964"
         }
       ],
@@ -107,7 +112,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798589306Z"
+      "updated_at": "1798589411Z"
     },
     "trajectory": {
       "active_boundaries": [
